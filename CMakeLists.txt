@@ -41,9 +41,12 @@ target_include_directories(haikurime_common PUBLIC
 	${CMAKE_CURRENT_SOURCE_DIR}/vendor/librime/include)
 
 if(HAIKURIME_WITH_RIME)
-	target_compile_definitions(haikurime_common PUBLIC
+	# Keep librime out of haikurime_common: the input_server add-on must
+	# never link the engine (process isolation, AGENTS.md 3.2).
+	add_library(haikurime_rime STATIC src/engine/RimeAdapter.cpp)
+	target_link_libraries(haikurime_rime PUBLIC haikurime_common)
+	target_compile_definitions(haikurime_rime PUBLIC
 		HAIKURIME_HAVE_RIME=1)
-	target_sources(haikurime_common PRIVATE src/engine/RimeAdapter.cpp)
 
 	# librime 1.18 installs a CMake config but no rime.pc; prefer pkg-config
 	# when a distribution provides it, otherwise use the installed headers
@@ -53,13 +56,13 @@ if(HAIKURIME_WITH_RIME)
 		pkg_check_modules(RIME QUIET IMPORTED_TARGET rime)
 	endif()
 	if(RIME_FOUND)
-		target_link_libraries(haikurime_common PUBLIC PkgConfig::RIME)
+		target_link_libraries(haikurime_rime PUBLIC PkgConfig::RIME)
 	else()
 		find_path(RIME_INCLUDE_DIR rime_api.h REQUIRED)
 		find_library(RIME_LIBRARY NAMES rime REQUIRED)
-		target_include_directories(haikurime_common PUBLIC
+		target_include_directories(haikurime_rime PUBLIC
 			${RIME_INCLUDE_DIR})
-		target_link_libraries(haikurime_common PUBLIC ${RIME_LIBRARY})
+		target_link_libraries(haikurime_rime PUBLIC ${RIME_LIBRARY})
 	endif()
 endif()
 
@@ -79,14 +82,26 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Haiku")
 	# BInputServerMethod itself is provided by input_server at load time;
 	# undefined symbols there are resolved by the host process.
 
-	add_executable(rime_engine src/engine/EngineService.cpp)
-	target_link_libraries(rime_engine PRIVATE haikurime_common
-		haikurime_platform be)
+	add_executable(rime_engine src/engine/EngineService.cpp
+		src/ui/CandidateWindow.cpp)
+	if(HAIKURIME_WITH_RIME)
+		target_link_libraries(rime_engine PRIVATE haikurime_rime
+			haikurime_platform be)
+	else()
+		target_link_libraries(rime_engine PRIVATE haikurime_common
+			haikurime_platform be)
+	endif()
+
+	add_executable(engine_ping tools/engine_ping.cpp)
+	target_link_libraries(engine_ping PRIVATE haikurime_platform be)
+
+	add_executable(ime_harness tools/ime_harness.cpp)
+	target_link_libraries(ime_harness PRIVATE be)
 endif()
 
 if(HAIKURIME_WITH_RIME)
 	add_executable(rime_smoke tools/rime_smoke.cpp)
-	target_link_libraries(rime_smoke PRIVATE haikurime_common)
+	target_link_libraries(rime_smoke PRIVATE haikurime_rime)
 endif()
 
 if(HAIKURIME_BUILD_TESTS)

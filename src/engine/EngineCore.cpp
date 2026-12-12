@@ -12,7 +12,8 @@ EngineCore::EngineCore(Engine& engine)
 	:
 	fEngine(engine),
 	fInitialized(false),
-	fSessionToken(0)
+	fSessionToken(0),
+	fHasPendingAnchor(false)
 {
 }
 
@@ -25,6 +26,17 @@ EngineCore::Initialize(std::string* version)
 	if (version != NULL)
 		*version = fVersion;
 	return error;
+}
+
+
+bool
+EngineCore::TakeAnchor(wire::Anchor* anchor)
+{
+	if (!fHasPendingAnchor || anchor == NULL)
+		return false;
+	*anchor = fPendingAnchor;
+	fHasPendingAnchor = false;
+	return true;
 }
 
 
@@ -155,6 +167,25 @@ EngineCore::Handle(const wire::Message& request, wire::Message* reply,
 
 		case wire::MessageType::kKey:
 			return _HandleKey(request, reply);
+
+		case wire::MessageType::kCancel:
+		{
+			if (fSessionToken != 0
+				&& request.sessionToken == fSessionToken) {
+				fEngine.ClearComposition(fSessionToken);
+			}
+			return _FailPong(reply, Error::kOk);
+		}
+
+		case wire::MessageType::kAnchor:
+		{
+			wire::Anchor anchor;
+			if (wire::DecodeAnchor(request, anchor) != Error::kOk)
+				return _FailPong(reply, Error::kInvalidArgument);
+			fPendingAnchor = anchor;
+			fHasPendingAnchor = true;
+			return _FailPong(reply, Error::kOk);
+		}
 
 		case wire::MessageType::kShutdown:
 		{

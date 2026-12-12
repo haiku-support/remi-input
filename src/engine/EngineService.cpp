@@ -28,6 +28,7 @@
 #include "../engine/EngineCore.h"
 #include "../engine/FakeEngine.h"
 #include "../platform/haiku/LocalTransport.h"
+#include "../ui/CandidateWindow.h"
 #ifdef HAIKURIME_HAVE_RIME
 #include "RimeAdapter.h"
 #endif
@@ -127,16 +128,23 @@ public:
 		(void)result;
 		return Error::kUnavailable;
 	}
+
+	Error ClearComposition(uint64_t sessionToken) override
+	{
+		(void)sessionToken;
+		return Error::kUnavailable;
+	}
 };
 
 
 class ServiceHandler : public BHandler {
 public:
-	ServiceHandler(Engine& engine)
+	ServiceHandler(Engine& engine, const BMessenger& candidates)
 		:
 		BHandler("HaikuRimeEngine"),
 		fCore(engine),
-		fShouldQuit(false)
+		fShouldQuit(false),
+		fCandidates(candidates)
 	{
 		std::string version;
 		fCore.Initialize(&version);
@@ -166,6 +174,76 @@ public:
 			wire::EncodePong(Error::kProtocolError, reply.payload);
 		} else {
 			fCore.Handle(request, &reply, &quit);
+			if (request.type == wire::MessageType::kCancel
+				|| request.type == wire::MessageType::kDeactivate
+				|| request.type == wire::MessageType::kShutdown) {
+				Snapshot empty;
+				if (fCandidates.IsValid())
+					CandidateWindow::PostSnapshot(fCandidates, empty);
+			}
+			if (request.type == wire::MessageType::kAnchor) {
+				wire::Anchor anchor;
+				if (fCore.TakeAnchor(&anchor) && fCandidates.IsValid()) {
+					CandidateWindow::PostAnchor(fCandidates,
+						BPoint(anchor.x, anchor.y), anchor.height);
+				}
+			}
+			if (request.type == wire::MessageType::kKey) {
+				wire::KeyReply keyReply;
+				if (wire::DecodeKeyReply(reply, keyReply) == Error::kOk
+					&& keyReply.hasSnapshot) {
+					fprintf(stderr, "engine: snapshot preedit=%d "
+						"candidates=%zu messenger=%d\n",
+						static_cast<int>(keyReply.snapshot.composition
+							.preedit.size()),
+						keyReply.snapshot.menu.candidates.size(),
+						fCandidates.IsValid() ? 1 : 0);
+					if (fCandidates.IsValid()) {
+						CandidateWindow::PostSnapshot(fCandidates,
+							keyReply.snapshot);
+					}
+				}
+			}
+			if (getenv("HAIKURIME_DEBUG") != NULL) {
+				fprintf(stderr, "engine: req=%d reqid=%llu gen=%llu "
+					"session=%llu -> reply=%d\n",
+					static_cast<int>(request.type),
+					static_cast<unsigned long long>(request.requestId),
+					static_cast<unsigned long long>(request.generation),
+					static_cast<unsigned long long>(request.sessionToken),
+					static_cast<int>(reply.type));
+				if (request.type == wire::MessageType::kCancel
+				|| request.type == wire::MessageType::kDeactivate
+				|| request.type == wire::MessageType::kShutdown) {
+				Snapshot empty;
+				if (fCandidates.IsValid())
+					CandidateWindow::PostSnapshot(fCandidates, empty);
+			}
+			if (request.type == wire::MessageType::kAnchor) {
+				wire::Anchor anchor;
+				if (fCore.TakeAnchor(&anchor) && fCandidates.IsValid()) {
+					CandidateWindow::PostAnchor(fCandidates,
+						BPoint(anchor.x, anchor.y), anchor.height);
+				}
+			}
+			if (request.type == wire::MessageType::kKey) {
+					wire::KeyRequest keyRequest;
+					wire::KeyReply keyReply;
+					if (wire::DecodeKeyRequest(request, keyRequest)
+							== Error::kOk
+						&& wire::DecodeKeyReply(reply, keyReply)
+							== Error::kOk) {
+						fprintf(stderr, "engine: key=%u mods=0x%x "
+							"consumed=%d preedit=%d commit=%d\n",
+							keyRequest.keycode, keyRequest.modifiers,
+							keyReply.consumed ? 1 : 0,
+							static_cast<int>(keyReply.snapshot.composition
+								.preedit.size()),
+							keyReply.hasCommit
+								? static_cast<int>(keyReply.commit.size()) : 0);
+					}
+				}
+			}
 		}
 
 		std::vector<uint8_t> frame;
@@ -192,6 +270,7 @@ public:
 private:
 	EngineCore	fCore;
 	bool		fShouldQuit;
+	BMessenger	fCandidates;
 };
 
 
@@ -201,12 +280,18 @@ public:
 		:
 		BApplication(haiku::LocalTransport::kEngineSignature),
 		fUseFakeEngine(useFakeEngine),
-		fHandler(NULL)
+		fHandler(NULL),
+		fCandidateWindow(NULL)
 	{
 	}
 
 	~EngineApplication() override
 	{
+		if (fCandidateWindow != NULL) {
+			fCandidateWindow->Lock();
+			fCandidateWindow->Quit();
+			fCandidateWindow = NULL;
+		}
 		delete fHandler;
 	}
 
@@ -226,7 +311,12 @@ public:
 			return;
 		}
 
-		fHandler = new(std::nothrow) ServiceHandler(*fEngine);
+		fCandidateWindow = new(std::nothrow) CandidateWindow();
+		BMessenger candidates;
+		if (fCandidateWindow != NULL)
+			candidates = BMessenger(fCandidateWindow);
+
+		fHandler = new(std::nothrow) ServiceHandler(*fEngine, candidates);
 		if (fHandler == NULL)
 			Quit();
 	}
@@ -252,6 +342,7 @@ private:
 	bool		fUseFakeEngine;
 	std::unique_ptr<Engine> fEngine;
 	ServiceHandler* fHandler;
+	CandidateWindow* fCandidateWindow;
 };
 
 

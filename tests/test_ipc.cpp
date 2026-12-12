@@ -330,6 +330,8 @@ HAR_TEST(EngineCoreWithoutEngineIsHonest)
 		Error ProcessKey(uint64_t, uint32_t, const KeyEvent&,
 			EngineResult*) override
 			{ return Error::kUnavailable; }
+		Error ClearComposition(uint64_t) override
+			{ return Error::kUnavailable; }
 	};
 
 	MissingEngine engine;

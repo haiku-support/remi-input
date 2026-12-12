@@ -177,7 +177,7 @@ KeysymForCodePoint(uint32_t codePoint)
 
 
 KeyMapping
-MapKey(const HaikuKeyInput& input)
+MapKey(const HaikuKeyInput& input, const KeymapInfo* keymap)
 {
 	KeyMapping result;
 
@@ -186,10 +186,50 @@ MapKey(const HaikuKeyInput& input)
 		modifiers |= kRimeReleaseMask;
 	result.event.released = !input.isKeyDown;
 
-	/* Decode the text produced by the key. A valid multi-code-point
-	   sequence (dead key composition) is represented by its first
-	   code point; the remaining text belongs to the text control's
-	   normal input path. */
+	/* Modifier keys must come from the active keymap: BeOS/Haiku keycodes
+	   are not USB HID ids. Rime needs modifier events (Shift release
+	   toggles ascii_mode), but they must never be consumed. */
+	uint32_t modifierKeysym = 0;
+	if (keymap != NULL && input.hasKey) {
+		const uint32_t key = input.key;
+		if (key == keymap->leftShift) modifierKeysym = keysym::kShiftLeft;
+		else if (key == keymap->rightShift) modifierKeysym = keysym::kShiftRight;
+		else if (key == keymap->leftControl) modifierKeysym = keysym::kControlLeft;
+		else if (key == keymap->rightControl) modifierKeysym = keysym::kControlRight;
+		else if (key == keymap->leftOption) modifierKeysym = keysym::kAltLeft;
+		else if (key == keymap->rightOption) modifierKeysym = keysym::kAltRight;
+		else if (key == keymap->leftCommand) modifierKeysym = keysym::kSuperLeft;
+		else if (key == keymap->rightCommand) modifierKeysym = keysym::kSuperRight;
+		else if (key == keymap->capsLock) modifierKeysym = keysym::kCapsLock;
+		else if (key == keymap->numLock) modifierKeysym = keysym::kNumLock;
+		else if (key == keymap->scrollLock) modifierKeysym = keysym::kScrollLock;
+	}
+	if (modifierKeysym == 0 && input.hasKey && IsModifierKey(input.key)) {
+		switch (input.key) {
+			case 0xe0: modifierKeysym = keysym::kControlLeft; break;
+			case 0xe1: modifierKeysym = keysym::kShiftLeft; break;
+			case 0xe2: modifierKeysym = keysym::kAltLeft; break;
+			case 0xe3: modifierKeysym = keysym::kSuperLeft; break;
+			case 0xe4: modifierKeysym = keysym::kControlRight; break;
+			case 0xe5: modifierKeysym = keysym::kShiftRight; break;
+			case 0xe6: modifierKeysym = keysym::kAltRight; break;
+			case 0xe7: modifierKeysym = keysym::kSuperRight; break;
+		}
+	}
+	if (modifierKeysym != 0) {
+		result.mapped = true;
+		result.modifier = true;
+		result.event.keycode = modifierKeysym;
+		result.event.modifiers = modifiers;
+		return result;
+	}
+
+	/* Command shortcuts belong to the focused application. The input method
+	   must never eat Cmd+C/V/X/A, Cmd+Tab, etc. */
+	if ((input.modifiers & modifier::kCommand) != 0)
+		return result;
+
+	/* Decode the text produced by the key. */
 	bool hasProduced = false;
 	uint32_t produced = 0;
 	if (input.hasBytes && !input.bytes.empty()
@@ -208,44 +248,18 @@ MapKey(const HaikuKeyInput& input)
 		& (modifier::kControl | modifier::kOption
 			| modifier::kCommand)) != 0;
 
-	const bool modifierKey = input.hasKey && IsModifierKey(input.key);
 	const bool keypadKey = input.hasKey
 		&& input.key >= 0x59 && input.key <= 0x63;
 	const uint32_t special = input.hasKey
 		? SpecialKeysym(input.key) : 0;
 
-	/* Command shortcuts belong to the focused application. The input method
-	   must never eat Cmd+C/V/X/A, Cmd+Tab, etc. */
-	if ((input.modifiers & modifier::kCommand) != 0 && !modifierKey)
-		return result;
-	/* Keypad digits and decimal point depend on NumLock; prefer the text
-	   the keymap produced when it is printable. With NumLock off the same
-	   keys navigate (Home, End, arrows, ...). */
-	if (keypadKey && producedControl) {
-		const uint32_t navigation = ControlCharKeysym(produced);
-		if (navigation != 0) {
-			result.mapped = true;
-			result.event.keycode = navigation;
-			result.event.modifiers = modifiers;
-			return result;
-		}
-	}
-
-	if (special != 0 && !(keypadKey && producedPrintable)) {
-		result.mapped = true;
-		result.modifier = modifierKey || input.key == 0x39
-			|| input.key == 0x53;
-		result.event.keycode = special;
-		result.event.modifiers = modifiers;
-		return result;
-	}
-
+	/* Printable text first. Haiku keycodes overlap the old HID table range
+	   (e.g. a keycode that looks like F3 can still produce 'a'), so the
+	   produced character is authoritative whenever there is one. */
 	if (producedPrintable) {
 		const bool producedDiffers = input.hasRawChar
 			&& produced != input.rawChar;
 		if (produced > 0x7e || (textModifiers && producedDiffers)) {
-			/* AltGr, dead keys, non-US layout characters: the produced
-			   code point already contains the effect of the modifiers. */
 			result.mapped = true;
 			result.event.keycode = KeysymForCodePoint(produced);
 			result.event.modifiers = modifiers & ~(kRimeShiftMask
@@ -254,8 +268,6 @@ MapKey(const HaikuKeyInput& input)
 			return result;
 		}
 		if (rawPrintable) {
-			/* Printable ASCII: keep the unmodified key and let Rime
-			   apply Shift to produce '!', 'A', etc. */
 			result.mapped = true;
 			result.event.keycode = input.rawChar;
 			result.event.modifiers = modifiers;
@@ -267,8 +279,7 @@ MapKey(const HaikuKeyInput& input)
 		return result;
 	}
 
-	/* Ctrl+letter and friends produce a control byte; use the raw
-	   character and keep the modifiers. */
+	/* Ctrl+letter and friends produce a control byte. */
 	if (rawPrintable) {
 		result.mapped = true;
 		result.event.keycode = input.rawChar;
@@ -276,11 +287,29 @@ MapKey(const HaikuKeyInput& input)
 		return result;
 	}
 
-	if (producedControl) {
-		const uint32_t keysym = ControlCharKeysym(produced);
-		if (keysym != 0) {
+	/* Keypad with NumLock off navigates. */
+	if (keypadKey && producedControl) {
+		const uint32_t navigation = ControlCharKeysym(produced);
+		if (navigation != 0) {
 			result.mapped = true;
-			result.event.keycode = keysym;
+			result.event.keycode = navigation;
+			result.event.modifiers = modifiers;
+			return result;
+		}
+	}
+
+	if (special != 0) {
+		result.mapped = true;
+		result.event.keycode = special;
+		result.event.modifiers = modifiers;
+		return result;
+	}
+
+	if (producedControl) {
+		const uint32_t navigation = ControlCharKeysym(produced);
+		if (navigation != 0) {
+			result.mapped = true;
+			result.event.keycode = navigation;
 			result.event.modifiers = modifiers;
 			return result;
 		}
@@ -289,7 +318,6 @@ MapKey(const HaikuKeyInput& input)
 	/* Nothing usable: the method must pass the original message. */
 	return result;
 }
-
 
 } // namespace haiku
 } // namespace haikurime

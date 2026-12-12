@@ -100,6 +100,16 @@ FakeEngine::_MakeSnapshot() const
 
 
 Error
+FakeEngine::ClearComposition(uint64_t sessionToken)
+{
+	if (fSessionToken == 0 || sessionToken != fSessionToken)
+		return Error::kStale;
+	fPreedit.clear();
+	return Error::kOk;
+}
+
+
+Error
 FakeEngine::ProcessKey(uint64_t sessionToken, uint32_t sequence,
 	const KeyEvent& key, EngineResult* result)
 {

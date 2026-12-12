@@ -33,6 +33,8 @@ enum class MessageType : uint8_t {
 	kPong			= 8,
 	kShutdown		= 9,
 	kStatus			= 10,
+	kAnchor			= 11,
+	kCancel			= 12,
 };
 
 enum WireFlags : uint8_t {
@@ -68,6 +70,13 @@ struct KeyReply {
 	std::string	commit;
 	bool		hasSnapshot = false;
 	Snapshot	snapshot;
+};
+
+
+struct Anchor {
+	float	x = 0;
+	float	y = 0;
+	float	height = 0;
 };
 
 
@@ -151,6 +160,9 @@ Error DecodeHelloReply(const Message& message, HelloReply& out);
 /*! Activate/Deactivate/Ping replies carry only an error code. */
 Error EncodePong(Error error, std::vector<uint8_t>& out);
 Error DecodePong(const Message& message, Error& error);
+
+Error EncodeAnchor(const Anchor& anchor, std::vector<uint8_t>& out);
+Error DecodeAnchor(const Message& message, Anchor& anchor);
 
 Error EncodeSnapshot(const Snapshot& snapshot, Writer& writer);
 Error DecodeSnapshot(Reader& reader, Snapshot& snapshot);

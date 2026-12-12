@@ -9,6 +9,8 @@
 #include "../src/common/Utf8.h"
 #include "../src/common/Wire.h"
 
+#include <cmath>
+
 
 using namespace haikurime;
 
@@ -331,6 +333,26 @@ HAR_TEST(WireHelloAndPong)
 	Error error;
 	HAR_CHECK(wire::DecodePong(message, error) == Error::kOk);
 	HAR_CHECK(error == Error::kStale);
+}
+
+
+HAR_TEST(WireAnchorRoundTrip)
+{
+	wire::Anchor anchor;
+	anchor.x = 321.25f;
+	anchor.y = -48.5f;
+	anchor.height = 18.0f;
+	std::vector<uint8_t> payload;
+	HAR_CHECK(wire::EncodeAnchor(anchor, payload) == Error::kOk);
+
+	wire::Message message;
+	message.type = wire::MessageType::kAnchor;
+	message.payload = payload;
+	wire::Anchor decoded;
+	HAR_CHECK(wire::DecodeAnchor(message, decoded) == Error::kOk);
+	HAR_CHECK(std::fabs(decoded.x - anchor.x) < 0.01f);
+	HAR_CHECK(std::fabs(decoded.y - anchor.y) < 0.01f);
+	HAR_CHECK(std::fabs(decoded.height - anchor.height) < 0.01f);
 }
 
 

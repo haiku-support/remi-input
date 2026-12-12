@@ -6,7 +6,11 @@
 
 #include "RimeAdapter.h"
 
+#include <cstdlib>
 #include <cstring>
+
+#include <OS.h>
+#include <unistd.h>
 
 #include <rime_api.h>
 
@@ -50,7 +54,8 @@ RimeAdapter::RimeAdapter(const RimePaths& paths)
 	fPaths(paths),
 	fInitialized(false),
 	fReady(false),
-	fGeneration(0),
+	fGeneration(static_cast<uint64_t>(system_time())
+		^ (static_cast<uint64_t>(getpid()) << 32)),
 	fSessionId(0),
 	fSessionToken(0),
 	fNextSessionToken(1)
@@ -154,6 +159,29 @@ RimeAdapter::CreateSession(uint64_t* sessionToken)
 		fLastError = "create_session failed";
 		return Error::kEngineError;
 	}
+	/* A fresh librime session has no schema selected; without one every
+	   key is passed through. The engine service does not yet expose schema
+	   management, so use the configured development default. */
+	const char* schema = getenv("HAIKURIME_SCHEMA");
+	if (schema == NULL || schema[0] == '\0')
+		schema = "luna_pinyin";
+	if (RIME_API_AVAILABLE(api, select_schema)
+		&& !api->select_schema(fSessionId, schema)) {
+		fLastError = "select_schema failed for the default schema";
+		api->destroy_session(fSessionId);
+		fSessionId = 0;
+		return Error::kEngineError;
+	}
+
+	/* luna_pinyin starts in traditional Chinese (zh_hant). The default
+	   build requests simplified output; this is a session option so it
+	   can later become a user setting. */
+	if (RIME_API_AVAILABLE(api, set_option)) {
+		api->set_option(fSessionId, "zh_hant", False);
+		api->set_option(fSessionId, "zh_hans", True);
+		api->set_option(fSessionId, "simplification", True);
+	}
+
 	fSessionToken = fNextSessionToken++;
 	*sessionToken = fSessionToken;
 	return Error::kOk;
@@ -237,6 +265,11 @@ RimeAdapter::ProcessKey(uint64_t sessionToken, uint32_t sequence,
 				if (context.select_labels != NULL
 					&& context.select_labels[i] != NULL) {
 					CopyString(context.select_labels[i], candidate.label, 64);
+				} else if (i < static_cast<int32_t>(
+						menu.selectKeys.size())) {
+					candidate.label.assign(1, menu.selectKeys[i]);
+				} else {
+					candidate.label = std::to_string(i + 1);
 				}
 				menu.candidates.push_back(candidate);
 			}
@@ -267,6 +300,21 @@ RimeAdapter::ProcessKey(uint64_t sessionToken, uint32_t sequence,
 		result->commit.clear();
 		return Error::kEngineError;
 	}
+	return Error::kOk;
+}
+
+
+Error
+RimeAdapter::ClearComposition(uint64_t sessionToken)
+{
+	if (fApi == NULL || fApi->api == NULL || fSessionId == 0)
+		return Error::kUnavailable;
+	if (sessionToken != fSessionToken)
+		return Error::kStale;
+	RimeApi* api = fApi->api;
+	if (!RIME_API_AVAILABLE(api, clear_composition))
+		return Error::kUnavailable;
+	api->clear_composition(fSessionId);
 	return Error::kOk;
 }
 

@@ -40,6 +40,8 @@ public:
 
 	virtual Error ProcessKey(uint64_t sessionToken, uint32_t sequence,
 		const KeyEvent& key, EngineResult* result) = 0;
+
+	virtual Error ClearComposition(uint64_t sessionToken) = 0;
 };
 
 

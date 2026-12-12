@@ -57,6 +57,7 @@ public:
 		const KeyEvent& key, EngineResult* result) override;
 
 	Error SelectSchema(const std::string& schemaId);
+	Error ClearComposition(uint64_t sessionToken) override;
 
 	/*! Deployment/synchronisation must be invoked only while no session is
 		active (the coordinator enforces this). */

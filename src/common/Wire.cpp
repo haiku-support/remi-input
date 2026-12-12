@@ -5,6 +5,7 @@
 #include "Wire.h"
 
 #include <algorithm>
+#include <cmath>
 #include <cstring>
 
 #include "Utf8.h"
@@ -31,6 +32,8 @@ IsKnownType(MessageType type)
 		case MessageType::kPong:
 		case MessageType::kShutdown:
 		case MessageType::kStatus:
+		case MessageType::kAnchor:
+		case MessageType::kCancel:
 			return true;
 	}
 	return false;
@@ -410,6 +413,44 @@ DecodeComposition(Reader& reader, Composition& composition)
 	if (composition.selectionStartByte > composition.selectionEndByte)
 		std::swap(composition.selectionStartByte,
 			composition.selectionEndByte);
+	return Error::kOk;
+}
+
+
+Error
+EncodeAnchor(const Anchor& anchor, std::vector<uint8_t>& out)
+{
+	Writer writer;
+	uint32_t x, y, height;
+	memcpy(&x, &anchor.x, sizeof(float));
+	memcpy(&y, &anchor.y, sizeof(float));
+	memcpy(&height, &anchor.height, sizeof(float));
+	writer.U32(x);
+	writer.U32(y);
+	writer.U32(height);
+	out = writer.Data();
+	return Error::kOk;
+}
+
+
+Error
+DecodeAnchor(const Message& message, Anchor& anchor)
+{
+	Reader reader(message.payload.data(), message.payload.size());
+	uint32_t x, y, height;
+	if (reader.U32(x) != Error::kOk || reader.U32(y) != Error::kOk
+		|| reader.U32(height) != Error::kOk || !reader.AtEnd()) {
+		return Error::kProtocolError;
+	}
+	memcpy(&anchor.x, &x, sizeof(float));
+	memcpy(&anchor.y, &y, sizeof(float));
+	memcpy(&anchor.height, &height, sizeof(float));
+	if (!std::isfinite(anchor.x) || !std::isfinite(anchor.y)
+		|| !std::isfinite(anchor.height) || anchor.height < 0
+		|| anchor.height > 1000
+		|| std::fabs(anchor.x) > 100000 || std::fabs(anchor.y) > 100000) {
+		return Error::kInvalidArgument;
+	}
 	return Error::kOk;
 }
 

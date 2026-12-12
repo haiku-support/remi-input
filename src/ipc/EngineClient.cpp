@@ -104,6 +104,64 @@ EngineClient::Hello(bool* ready, uint64_t* generation,
 
 
 Error
+EngineClient::CancelComposition(uint64_t sessionToken, int64_t timeoutMicros)
+{
+	if (fGeneration == 0)
+		return Error::kUnavailable;
+	wire::Message request;
+	request.type = wire::MessageType::kCancel;
+	request.requestId = _NextRequestId();
+	request.generation = fGeneration;
+	request.sessionToken = sessionToken;
+	wire::Message reply;
+	uint64_t requestId;
+	Error error = _Call(request, &reply, &requestId, timeoutMicros);
+	if (error != Error::kOk)
+		return error;
+	error = wire::ValidateReply(reply, requestId, fGeneration);
+	if (error != Error::kOk)
+		return error;
+	if (reply.type != wire::MessageType::kPong)
+		return Error::kProtocolError;
+	Error engineError;
+	if (wire::DecodePong(reply, engineError) != Error::kOk)
+		return Error::kProtocolError;
+	return engineError;
+}
+
+
+Error
+EngineClient::SetAnchor(const wire::Anchor& anchor, int64_t timeoutMicros)
+{
+	if (fGeneration == 0)
+		return Error::kUnavailable;
+
+	wire::Message request;
+	request.type = wire::MessageType::kAnchor;
+	request.requestId = _NextRequestId();
+	request.generation = fGeneration;
+	Error error = wire::EncodeAnchor(anchor, request.payload);
+	if (error != Error::kOk)
+		return error;
+
+	wire::Message reply;
+	uint64_t requestId;
+	error = _Call(request, &reply, &requestId, timeoutMicros);
+	if (error != Error::kOk)
+		return error;
+	error = wire::ValidateReply(reply, requestId, fGeneration);
+	if (error != Error::kOk)
+		return error;
+	if (reply.type != wire::MessageType::kPong)
+		return Error::kProtocolError;
+	Error engineError;
+	if (wire::DecodePong(reply, engineError) != Error::kOk)
+		return Error::kProtocolError;
+	return engineError;
+}
+
+
+Error
 EngineClient::Ping(uint64_t* generation, int64_t timeoutMicros)
 {
 	wire::Message request;

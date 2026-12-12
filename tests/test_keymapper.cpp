@@ -150,14 +150,34 @@ HAR_TEST(KeyMapperSpaceAndPunctuation)
 
 HAR_TEST(KeyMapperModifierKey)
 {
-	KeyMapping mapping = MapKey(MakeInput(0xe1, 0, modifier::kShift, ""));
+	/* Use a fixed keymap: the active system keymap must not decide whether
+	   this unit test passes. */
+	KeymapInfo keymap;
+	keymap.leftShift = 0x4b;
+	keymap.rightShift = 0x56;
+	keymap.leftControl = 0x5c;
+	keymap.rightControl = 0x60;
+	keymap.leftOption = 0x66;
+	keymap.rightOption = 0x67;
+	keymap.leftCommand = 0x5d;
+	keymap.rightCommand = 0x5f;
+	keymap.capsLock = 0x3b;
+	keymap.numLock = 0x22;
+
+	KeyMapping mapping = MapKey(MakeInput(0x4b, 0, modifier::kShift, ""),
+		&keymap);
 	HAR_CHECK(mapping.mapped);
 	HAR_CHECK(mapping.modifier);
 	HAR_CHECK_EQ(keysym::kShiftLeft, mapping.event.keycode);
 	HAR_CHECK_EQ(static_cast<uint32_t>(kRimeShiftMask),
 		mapping.event.modifiers);
 
-	mapping = MapKey(MakeInput(0x39, 0, modifier::kCapsLock, ""));
+	mapping = MapKey(MakeInput(0x56, 0, modifier::kShift, ""), &keymap);
+	HAR_CHECK(mapping.mapped);
+	HAR_CHECK(mapping.modifier);
+	HAR_CHECK_EQ(keysym::kShiftRight, mapping.event.keycode);
+
+	mapping = MapKey(MakeInput(0x3b, 0, modifier::kCapsLock, ""), &keymap);
 	HAR_CHECK(mapping.mapped);
 	HAR_CHECK(mapping.modifier);
 	HAR_CHECK_EQ(keysym::kCapsLock, mapping.event.keycode);

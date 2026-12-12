@@ -31,6 +31,7 @@ public:
 
 	Error ProcessKey(uint64_t sessionToken, uint32_t sequence,
 		const KeyEvent& key, EngineResult* result) override;
+	Error ClearComposition(uint64_t sessionToken) override;
 
 	void SetReady(bool ready) { fReady = ready; }
 	void SetGeneration(uint64_t generation) { fGeneration = generation; }

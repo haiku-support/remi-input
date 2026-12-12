@@ -28,6 +28,8 @@ public:
 	uint64_t Generation() const { return fEngine.Generation(); }
 	uint64_t SessionToken() const { return fSessionToken; }
 
+	bool TakeAnchor(wire::Anchor* anchor);
+
 	/*! Handles one decoded request and fills a reply. |shouldQuit| is set
 		for a clean shutdown request. Never throws. */
 	Error Handle(const wire::Message& request, wire::Message* reply,
@@ -43,6 +45,8 @@ private:
 	bool		fInitialized;
 	std::string	fVersion;
 	uint64_t	fSessionToken;
+	wire::Anchor fPendingAnchor;
+	bool		fHasPendingAnchor;
 };
 
 

@@ -65,6 +65,22 @@ struct HaikuKeyInput {
 };
 
 
+/*! Modifier keycodes from the active Haiku keymap (public key_map). */
+struct KeymapInfo {
+	uint32_t leftShift = 0;
+	uint32_t rightShift = 0;
+	uint32_t leftControl = 0;
+	uint32_t rightControl = 0;
+	uint32_t leftOption = 0;
+	uint32_t rightOption = 0;
+	uint32_t leftCommand = 0;
+	uint32_t rightCommand = 0;
+	uint32_t capsLock = 0;
+	uint32_t numLock = 0;
+	uint32_t scrollLock = 0;
+};
+
+
 struct KeyMapping {
 	/*! False when the event should be passed through untouched. */
 	bool		mapped = false;
@@ -92,7 +108,8 @@ struct KeyMapping {
 	- Function, navigation, keypad-with-NumLock-off and modifier keys are
 	  resolved through the HID usage table.
 */
-KeyMapping MapKey(const HaikuKeyInput& input);
+KeyMapping MapKey(const HaikuKeyInput& input,
+	const KeymapInfo* keymap = NULL);
 
 
 } // namespace haiku
