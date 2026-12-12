@@ -1,0 +1,101 @@
+# HaikuRime native build.
+#
+# Canonical build system. The current target machine does not have cmake
+# installed, so the checked-in Makefile is used for local verification until
+# the G0 dependency set is available; both build the same targets.
+
+cmake_minimum_required(VERSION 3.16)
+
+project(HaikuRime
+	VERSION 0.0.1
+	DESCRIPTION "Rime input method for Haiku"
+	LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+option(HAIKURIME_WITH_RIME "Build against the locked librime release" OFF)
+option(HAIKURIME_WERROR "Treat project warnings as errors" ON)
+option(HAIKURIME_BUILD_TESTS "Build unit/differential tests" ON)
+
+if(HAIKURIME_WERROR)
+	add_compile_options(-Wall -Wextra -Werror)
+else()
+	add_compile_options(-Wall -Wextra)
+endif()
+
+set(HAIKURIME_COMMON_SOURCES
+	src/common/Types.cpp
+	src/common/Utf8.cpp
+	src/common/Wire.cpp
+	src/platform/haiku/KeyMapper.cpp
+	src/platform/haiku/Composition.cpp
+	src/ipc/EngineClient.cpp
+	src/engine/EngineCore.cpp
+	src/engine/FakeEngine.cpp)
+
+add_library(haikurime_common STATIC ${HAIKURIME_COMMON_SOURCES})
+target_include_directories(haikurime_common PUBLIC
+	${CMAKE_CURRENT_SOURCE_DIR}/src
+	${CMAKE_CURRENT_SOURCE_DIR}/vendor/librime/include)
+
+if(HAIKURIME_WITH_RIME)
+	find_package(PkgConfig REQUIRED)
+	pkg_check_modules(RIME REQUIRED IMPORTED_TARGET rime)
+	target_compile_definitions(haikurime_common PUBLIC
+		HAIKURIME_HAVE_RIME=1)
+	target_sources(haikurime_common PRIVATE src/engine/RimeAdapter.cpp)
+	target_link_libraries(haikurime_common PUBLIC PkgConfig::RIME)
+endif()
+
+if(CMAKE_SYSTEM_NAME STREQUAL "Haiku")
+	add_library(haikurime_platform STATIC
+		src/platform/haiku/Protocol.cpp
+		src/platform/haiku/LocalTransport.cpp)
+	target_link_libraries(haikurime_platform PUBLIC haikurime_common be)
+
+	add_library(rime_method MODULE
+		src/platform/haiku/MethodAddOn.cpp)
+	target_link_libraries(rime_method PRIVATE haikurime_common
+		haikurime_platform be)
+	set_target_properties(rime_method PROPERTIES
+		PREFIX ""
+		OUTPUT_NAME "RimeMethod")
+	# BInputServerMethod itself is provided by input_server at load time;
+	# undefined symbols there are resolved by the host process.
+
+	add_executable(rime_engine src/engine/EngineService.cpp)
+	target_link_libraries(rime_engine PRIVATE haikurime_common
+		haikurime_platform be)
+endif()
+
+if(HAIKURIME_BUILD_TESTS)
+	enable_testing()
+
+	add_executable(portable_tests
+		tests/test_main.cpp
+		tests/test_common.cpp
+		tests/test_keymapper.cpp
+		tests/test_composition.cpp
+		tests/test_ipc.cpp)
+	target_link_libraries(portable_tests PRIVATE haikurime_common)
+	add_test(NAME portable COMMAND portable_tests)
+
+	if(CMAKE_SYSTEM_NAME STREQUAL "Haiku")
+		add_executable(haiku_tests
+			tests/test_main.cpp
+			tests/haiku/test_protocol.cpp)
+		target_link_libraries(haiku_tests PRIVATE haikurime_platform be)
+		add_test(NAME haiku_protocol COMMAND haiku_tests)
+	endif()
+endif()
+
+include(GNUInstallDirs)
+
+if(CMAKE_SYSTEM_NAME STREQUAL "Haiku")
+	install(TARGETS rime_method
+		DESTINATION add-ons/input_server/methods)
+	install(TARGETS rime_engine
+		DESTINATION servers)
+endif()

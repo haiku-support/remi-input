@@ -1,0 +1,40 @@
+# Environment captured 2026-12-12T01:31:52Z
+
+$ uname -a
+Haiku shredder R1~beta6 hrev59866+101 Nov 13 2026 16:49 x86_64 x86_64 Haiku
+
+$ getarch
+x86_64
+
+$ c++ --version
+c++ (2026_10_11) 15.3.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+
+$ make --version
+GNU Make 4.4.1
+Built for x86_64-unknown-haiku
+Copyright (C) 1988-2023 Free Software Foundation, Inc.
+
+$ python3 --version
+Python 3.14.11
+
+$ git --version
+git version 2.56.1
+
+$ command -v cmake haikuporter ninja
+rc=1
+
+$ pkgman list-repos
+        Haiku
+		base-url:  https://eu.hpkg.haiku-os.org/haiku/r1beta6/x86_64/current
+		identifier: tag:haiku-os.org,2001:repositories/haiku/r1beta6/x86_64
+		priority:  1
+        HaikuPorts
+		base-url:  https://eu.hpkg.haiku-os.org/haikuports/r1beta6/x86_64/current
+		identifier: tag:haikuports.org,2013:repositories/haikuports/master/x86_64
+		priority:  1
+
+$ git status --short
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).

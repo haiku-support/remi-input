@@ -1,0 +1,183 @@
+{
+  "gate": "G0/G1-prep",
+  "run_id": "2026-12-12-devbox",
+  "commit": null,
+  "commit_note": "The project directory is not a git repository. No commit SHA is available; tree contents are described by the file list and artifact hashes below.",
+  "haiku_revision": "hrev59866+101 (R1~beta6, 2026-11-13)",
+  "target": "Haiku x86_64, g++ 15.3.0, GNU Make 4.4.1, VM/dev box",
+  "engine_revision": "librime 1.18.0 tag commit 491793fed20e0fbcbcc29ade23348e3f12391f6f (header vendored only; not built)",
+  "status_values": [
+    "pass",
+    "fail",
+    "not_run",
+    "not_applicable_approved"
+  ],
+  "results": [
+    {
+      "test_id": "T0-environment",
+      "status": "pass",
+      "expected": "Target OS, compiler, toolchain and package availability recorded",
+      "observed": "Haiku R1~beta6 hrev59866+101 x86_64, g++ 15.3.0; cmake/haikuporter absent; project directory only",
+      "exit_code": 0,
+      "artifact_sha256": null,
+      "evidence": [
+        "environment.txt",
+        "commands.txt"
+      ],
+      "limitations": [
+        "No git repository, so no source SHA"
+      ]
+    },
+    {
+      "test_id": "T1-portable-unit",
+      "status": "pass",
+      "expected": "All portable unit tests pass",
+      "observed": "46 tests, 319 checks, 0 failures",
+      "exit_code": 0,
+      "artifact_sha256": "397a3b4b29f58431b56aeb80fc09d5fee547339498cec4d46428d2fcc80fab55",
+      "evidence": [
+        "raw/build-test.log",
+        "commands.txt"
+      ],
+      "limitations": [
+        "Runs on Haiku; not yet cross-run on the Linux reference machine"
+      ]
+    },
+    {
+      "test_id": "T1-haiku-protocol",
+      "status": "pass",
+      "expected": "Native BMessage protocol builders/parsers pass and constants match InterfaceDefs.h",
+      "observed": "6 tests, 78 checks, 0 failures",
+      "exit_code": 0,
+      "artifact_sha256": "bd46f419d8c7cd53fc1dd16990c466a970449c4dd2ebfd4bf2d35783d97fee97",
+      "evidence": [
+        "raw/build-test.log"
+      ],
+      "limitations": [
+        "Does not exercise input_server or a real BTextView"
+      ]
+    },
+    {
+      "test_id": "build-local",
+      "status": "pass",
+      "expected": "RimeMethod.so exports instantiate_input_method; rime_engine links",
+      "observed": "Both artifacts produced; add-on resolves BInputServerMethod symbols from input_server at load time",
+      "exit_code": 0,
+      "artifact_sha256": {
+        "build/RimeMethod.so": "3431c07ddf8629ecd8c2ba6b6843263fe9e0b8df9584b83d305fb5deaa345245",
+        "build/rime_engine": "e9275d4c0ba712ec4fbd35362068d92820ef47dfac842a29230f4e37616abd9e"
+      },
+      "evidence": [
+        "raw/build-test.log",
+        "commands.txt"
+      ],
+      "limitations": [
+        "Not installed; not loaded by input_server"
+      ]
+    },
+    {
+      "test_id": "U01",
+      "status": "not_run",
+      "expected": "Two clean CMake builds, all own tests pass, upstream librime tests 0 failures",
+      "observed": null,
+      "exit_code": null,
+      "artifact_sha256": null,
+      "evidence": [
+        "commands.txt"
+      ],
+      "limitations": [
+        "cmake is not installed and installing packages was out of scope; librime not built"
+      ]
+    },
+    {
+      "test_id": "G1-librime",
+      "status": "not_run",
+      "expected": "Unmodified librime 1.18.0 builds on Haiku; C API console works; 朙月/雾凇 CLI pass",
+      "observed": null,
+      "exit_code": null,
+      "artifact_sha256": null,
+      "evidence": [
+        "docs/dependencies.lock"
+      ],
+      "limitations": [
+        "librime, boost, leveldb, marisa, yaml-cpp, lua, opencc development packages are not installed; no network install performed"
+      ]
+    },
+    {
+      "test_id": "U02",
+      "status": "not_run",
+      "expected": ">=500 scenarios and >=10,000 key events byte-identical to the reference engine",
+      "observed": null,
+      "exit_code": null,
+      "artifact_sha256": null,
+      "evidence": [],
+      "limitations": [
+        "Requires a working librime build on both platforms"
+      ]
+    },
+    {
+      "test_id": "U04",
+      "status": "not_run",
+      "expected": "1000 native composition transactions with zero lost/duplicated/cross-window commits",
+      "observed": null,
+      "exit_code": null,
+      "artifact_sha256": null,
+      "evidence": [],
+      "limitations": [
+        "Requires input_server on a disposable VM and a native test client; not attempted"
+      ]
+    },
+    {
+      "test_id": "U06",
+      "status": "not_run",
+      "expected": ">=10,000 pass-through/shortcut/modifier events with zero loss/reorder/stuck modifier",
+      "observed": null,
+      "exit_code": null,
+      "artifact_sha256": null,
+      "evidence": [],
+      "limitations": [
+        "Key mapping unit cases pass, but no real keyboard/input_server run"
+      ]
+    },
+    {
+      "test_id": "U11",
+      "status": "not_run",
+      "expected": "8h endurance plus >=100,000 generated events",
+      "observed": null,
+      "exit_code": null,
+      "artifact_sha256": null,
+      "evidence": [],
+      "limitations": [
+        "No running engine or add-on yet"
+      ]
+    },
+    {
+      "test_id": "U15",
+      "status": "not_run",
+      "expected": "Clean VM HPKG install/use/uninstall x3, offline install, N-1 update/rollback",
+      "observed": null,
+      "exit_code": null,
+      "artifact_sha256": null,
+      "evidence": [],
+      "limitations": [
+        "No recipe, no haikuporter, no package"
+      ]
+    },
+    {
+      "test_id": "T3-pre-live-ipc",
+      "status": "pass",
+      "expected": "Engine service starts, registers its signature, serves Hello/Activate/Key/Deactivate and shuts down over the real BMessenger transport",
+      "observed": "5 consecutive runs pass; fake engine only (no librime); no leftover processes",
+      "exit_code": 0,
+      "artifact_sha256": "e257ae6547525bb76df4a4c4dcec9a2d16c607b0522bbda90cf36ac3d1531173",
+      "evidence": [
+        "raw/live-ipc.log"
+      ],
+      "limitations": [
+        "Uses the deterministic test engine, not librime",
+        "Exercises IPC only; input_server is not involved",
+        "Not part of the default test target because it needs a session/app_server"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+build/tests/portable_tests
+[ RUN      ] Utf8Validation
+[ RUN      ] Utf8Offsets
+[ RUN      ] WireFrameRoundTrip
+[ RUN      ] WireRejectsMalformedFrames
+[ RUN      ] WireKeyRequestRoundTrip
+[ RUN      ] WireKeyReplyRoundTrip
+[ RUN      ] WireClampsNonBoundaryOffsets
+[ RUN      ] WireRejectsInvalidProtocolPayloads
+[ RUN      ] WireReplyGenerationCheck
+[ RUN      ] WireHelloAndPong
+[ RUN      ] BoundedQueueFifo
+[ RUN      ] BoundedQueueReplacingOldest
+[ RUN      ] LatestValueCoalesces
+[ RUN      ] KeyMapperPlainLetter
+[ RUN      ] KeyMapperShiftedLetterKeepsShiftMask
+[ RUN      ] KeyMapperShiftedDigitKeepsUnshiftedKey
+[ RUN      ] KeyMapperControlLetter
+[ RUN      ] KeyMapperControlShiftLetter
+[ RUN      ] KeyMapperCommandShortcutsPassThrough
+[ RUN      ] KeyMapperSpecialKeys
+[ RUN      ] KeyMapperSpaceAndPunctuation
+[ RUN      ] KeyMapperModifierKey
+[ RUN      ] KeyMapperKeyUpSetsReleaseMask
+[ RUN      ] KeyMapperNonUsLayout
+[ RUN      ] KeyMapperKeypadDependsOnNumLock
+[ RUN      ] KeyMapperCtrlSpace
+[ RUN      ] KeyMapperUnmappedEvent
+[ RUN      ] CompositionStartsAndUpdates
+[ RUN      ] CompositionCommitsOnce
+[ RUN      ] CompositionSynthesizesStartedForBareCommit
+[ RUN      ] CompositionPassThroughCancels
+[ RUN      ] CompositionRejectsStaleGeneration
+[ RUN      ] CompositionRejectsInvalidCommit
+[ RUN      ] CompositionRejectsInvalidOffsets
+[ RUN      ] CompositionClientStoppedClearsWithoutEcho
+[ RUN      ] CompositionEngineLossAndRecovery
+[ RUN      ] CompositionDeactivateStops
+[ RUN      ] CompositionInlineOnlyPropagates
+[ RUN      ] CompositionEmptyPreeditIsNoOp
+[ RUN      ] EngineClientHello
+[ RUN      ] EngineClientTimeoutAndUnavailable
+[ RUN      ] EngineClientRejectsStaleReply
+[ RUN      ] EngineClientProcessKey
+[ RUN      ] EngineClientMalformedReply
+[ RUN      ] EngineRoundTripWithFakeEngine
+[ RUN      ] EngineCoreWithoutEngineIsHonest
+
+46 tests, 319 checks, 0 failures
+build/tests/haiku_tests
+[ RUN      ] ProtocolStartedRequiresValidMessenger
+[ RUN      ] ProtocolChangedFields
+[ RUN      ] ProtocolConfirmedCommit
+[ RUN      ] ProtocolStoppedAndLocationRequest
+[ RUN      ] ProtocolParseKeyMessage
+[ RUN      ] ProtocolParseLocationReply
+
+6 tests, 78 checks, 0 failures
+native targets built: build/RimeMethod.so build/rime_engine
