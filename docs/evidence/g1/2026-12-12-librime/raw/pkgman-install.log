@@ -1,0 +1,68 @@
+  100% repochecksum-1 [65 字节]
+验证 Haiku 校验码...done.
+  100% repochecksum-1 [64 字节]
+验证 HaikuPorts 校验码...done.
+The following changes will be made:
+  in system:
+    install package xorgproto-2022.2-1 from repository HaikuPorts
+    install package lua-5.4.9-1 from repository HaikuPorts
+    install package rhash-1.4.6-2 from repository HaikuPorts
+    install package boost1.83-1.83.0-5 from repository HaikuPorts
+    install package leveldb-1.23-2 from repository HaikuPorts
+    install package marisa-0.2.6-2 from repository HaikuPorts
+    install package opencc-1.1.4-2 from repository HaikuPorts
+    install package gflags-2.2.2-2 from repository HaikuPorts
+    install package gtest-1.17.0-1 from repository HaikuPorts
+    install package lua_devel-5.4.9-1 from repository HaikuPorts
+    install package cmake-4.5.0-1 from repository HaikuPorts
+    install package boost1.83_devel-1.83.0-5 from repository HaikuPorts
+    install package leveldb_devel-1.23-2 from repository HaikuPorts
+    install package marisa_devel-0.2.6-2 from repository HaikuPorts
+    install package opencc_devel-1.1.4-2 from repository HaikuPorts
+    install package glog-0.7.1-1 from repository HaikuPorts
+    install package gflags_devel-2.2.2-2 from repository HaikuPorts
+    install package gtest_devel-1.17.0-1 from repository HaikuPorts
+    install package glog_devel-0.7.1-1 from repository HaikuPorts
+Continue? [yes/no] (yes) : yes
+  100% xorgproto-2022.2-1-any.hpkg [1.20 MiB]
+Validating checksum for https://eu.hpkg.haiku-os.org/haikuports/r1beta6/x86_64/current/packages/xorgproto-2022.2-1-any.hpkg...done.
+  100% lua-5.4.9-1-x86_64.hpkg [349.18 KiB]
+Validating checksum for https://eu.hpkg.haiku-os.org/haikuports/r1beta6/x86_64/current/packages/lua-5.4.9-1-x86_64.hpkg...done.
+  100% rhash-1.4.6-2-x86_64.hpkg [185.08 KiB]
+Validating checksum for https://eu.hpkg.haiku-os.org/haikuports/r1beta6/x86_64/current/packages/rhash-1.4.6-2-x86_64.hpkg...done.
+  100% boost1.83-1.83.0-5-x86_64.hpkg [3.09 MiB]
+Validating checksum for https://eu.hpkg.haiku-os.org/haikuports/r1beta6/x86_64/current/packages/boost1.83-1.83.0-5-x86_64.hpkg...done.
+  100% leveldb-1.23-2-x86_64.hpkg [143.36 KiB]
+Validating checksum for https://eu.hpkg.haiku-os.org/haikuports/r1beta6/x86_64/current/packages/leveldb-1.23-2-x86_64.hpkg...done.
+  100% marisa-0.2.6-2-x86_64.hpkg [385.33 KiB]
+Validating checksum for https://eu.hpkg.haiku-os.org/haikuports/r1beta6/x86_64/current/packages/marisa-0.2.6-2-x86_64.hpkg...done.
+  100% opencc-1.1.4-2-x86_64.hpkg [895.66 KiB]
+Validating checksum for https://eu.hpkg.haiku-os.org/haikuports/r1beta6/x86_64/current/packages/opencc-1.1.4-2-x86_64.hpkg...done.
+  100% gflags-2.2.2-2-x86_64.hpkg [120.26 KiB]
+Validating checksum for https://eu.hpkg.haiku-os.org/haikuports/r1beta6/x86_64/current/packages/gflags-2.2.2-2-x86_64.hpkg...done.
+  100% gtest-1.17.0-1-x86_64.hpkg [222.77 KiB]
+Validating checksum for https://eu.hpkg.haiku-os.org/haikuports/r1beta6/x86_64/current/packages/gtest-1.17.0-1-x86_64.hpkg...done.
+  100% lua_devel-5.4.9-1-x86_64.hpkg [132.89 KiB]
+Validating checksum for https://eu.hpkg.haiku-os.org/haikuports/r1beta6/x86_64/current/packages/lua_devel-5.4.9-1-x86_64.hpkg...done.
+  100% cmake-4.5.0-1-x86_64.hpkg [32.56 MiB]
+Validating checksum for https://eu.hpkg.haiku-os.org/haikuports/r1beta6/x86_64/current/packages/cmake-4.5.0-1-x86_64.hpkg...done.
+  100% boost1.83_devel-1.83.0-5-x86_64.hpkg [14.79 MiB]
+Validating checksum for https://eu.hpkg.haiku-os.org/haikuports/r1beta6/x86_64/current/packages/boost1.83_devel-1.83.0-5-x86_64.hpkg...done.
+  100% leveldb_devel-1.23-2-x86_64.hpkg [21.60 KiB]
+Validating checksum for https://eu.hpkg.haiku-os.org/haikuports/r1beta6/x86_64/current/packages/leveldb_devel-1.23-2-x86_64.hpkg...done.
+  100% marisa_devel-0.2.6-2-x86_64.hpkg [6.26 KiB]
+Validating checksum for https://eu.hpkg.haiku-os.org/haikuports/r1beta6/x86_64/current/packages/marisa_devel-0.2.6-2-x86_64.hpkg...done.
+  100% opencc_devel-1.1.4-2-x86_64.hpkg [12.44 KiB]
+Validating checksum for https://eu.hpkg.haiku-os.org/haikuports/r1beta6/x86_64/current/packages/opencc_devel-1.1.4-2-x86_64.hpkg...done.
+  100% glog-0.7.1-1-x86_64.hpkg [118.70 KiB]
+Validating checksum for https://eu.hpkg.haiku-os.org/haikuports/r1beta6/x86_64/current/packages/glog-0.7.1-1-x86_64.hpkg...done.
+  100% gflags_devel-2.2.2-2-x86_64.hpkg [15.97 KiB]
+Validating checksum for https://eu.hpkg.haiku-os.org/haikuports/r1beta6/x86_64/current/packages/gflags_devel-2.2.2-2-x86_64.hpkg...done.
+  100% gtest_devel-1.17.0-1-x86_64.hpkg [229.36 KiB]
+Validating checksum for https://eu.hpkg.haiku-os.org/haikuports/r1beta6/x86_64/current/packages/gtest_devel-1.17.0-1-x86_64.hpkg...done.
+  100% glog_devel-0.7.1-1-x86_64.hpkg [29.64 KiB]
+Validating checksum for https://eu.hpkg.haiku-os.org/haikuports/r1beta6/x86_64/current/packages/glog_devel-0.7.1-1-x86_64.hpkg...done.
+[system] Applying changes ...
+[system] Changes applied. Old activation state backed up in "state_2026-12-12_00:56:55"
+[system] Cleaning up ...
+[system] Done.

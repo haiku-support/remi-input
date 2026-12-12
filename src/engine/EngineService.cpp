@@ -9,11 +9,14 @@
  * handled on one looper thread.
  */
 #include <Application.h>
+#include <FindDirectory.h>
 #include <Handler.h>
 #include <Looper.h>
 #include <Message.h>
+#include <Path.h>
 #include <Roster.h>
 
+#include <cstdlib>
 #include <new>
 #include <cstdio>
 #include <cstring>
@@ -25,6 +28,9 @@
 #include "../engine/EngineCore.h"
 #include "../engine/FakeEngine.h"
 #include "../platform/haiku/LocalTransport.h"
+#ifdef HAIKURIME_HAVE_RIME
+#include "RimeAdapter.h"
+#endif
 
 
 using namespace haikurime;
@@ -34,6 +40,54 @@ namespace {
 
 
 const uint32 kTransportMessage = 'HRIM';
+const char* kSharedDataOverride = "HAIKURIME_SHARED_DATA_DIR";
+const char* kUserDataOverride = "HAIKURIME_USER_DATA_DIR";
+
+
+std::string
+EnvOr(const char* name, const std::string& fallback)
+{
+	const char* value = getenv(name);
+	if (value != NULL && value[0] != '\0')
+		return std::string(value);
+	return fallback;
+}
+
+
+std::string
+FindDirectoryPath(directory_which which, const char* fallback)
+{
+	BPath path;
+	if (find_directory(which, &path) == B_OK)
+		return std::string(path.Path());
+	return std::string(fallback);
+}
+
+
+#ifdef HAIKURIME_HAVE_RIME
+RimePaths
+MakeRimePaths()
+{
+	RimePaths paths;
+	const std::string shared = EnvOr(kSharedDataOverride,
+		FindDirectoryPath(B_SYSTEM_DATA_DIRECTORY, "/boot/system/data")
+			+ "/rime-data");
+	const std::string user = EnvOr(kUserDataOverride,
+		FindDirectoryPath(B_USER_SETTINGS_DIRECTORY,
+			"/boot/home/config/settings") + "/HaikuRime/rime");
+
+	paths.sharedDataDir = shared;
+	paths.userDataDir = user;
+	paths.logDir = user + "/logs";
+	paths.prebuiltDataDir = shared + "/build";
+	paths.stagingDir = user + "/build";
+	paths.distributionName = "HaikuRime";
+	paths.distributionCodeName = "haikurime";
+	paths.distributionVersion = "0.0.1";
+	paths.appName = "rime.haikurime";
+	return paths;
+}
+#endif
 const char* kPayloadField = "payload";
 
 
@@ -156,9 +210,15 @@ public:
 
 	void ReadyToRun() override
 	{
-		fEngine.reset(fUseFakeEngine
-			? static_cast<Engine*>(new(std::nothrow) FakeEngine())
-			: static_cast<Engine*>(new(std::nothrow) UnavailableEngine()));
+		if (fUseFakeEngine) {
+			fEngine.reset(new(std::nothrow) FakeEngine());
+		} else {
+#ifdef HAIKURIME_HAVE_RIME
+			fEngine.reset(new(std::nothrow) RimeAdapter(MakeRimePaths()));
+#else
+			fEngine.reset(new(std::nothrow) UnavailableEngine());
+#endif
+		}
 		if (!fEngine) {
 			Quit();
 			return;
