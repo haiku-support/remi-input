@@ -40,6 +40,9 @@ namespace {
 
 
 const uint32 kTransportMessage = 'HRIM';
+
+
+#ifdef HAIKURIME_HAVE_RIME
 const char* kSharedDataOverride = "HAIKURIME_SHARED_DATA_DIR";
 const char* kUserDataOverride = "HAIKURIME_USER_DATA_DIR";
 
@@ -64,7 +67,6 @@ FindDirectoryPath(directory_which which, const char* fallback)
 }
 
 
-#ifdef HAIKURIME_HAVE_RIME
 RimePaths
 MakeRimePaths()
 {

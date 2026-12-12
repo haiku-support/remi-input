@@ -1,0 +1,569 @@
+Note: Google Test filter = -LoggingTest.FatalFlushesAndAborts
+[==========] Running 200 tests from 49 test suites.
+[----------] Global test environment set-up.
+[----------] 2 tests from RimeAlgebraTest
+[ RUN      ] RimeAlgebraTest.SpellingManipulation
+[       OK ] RimeAlgebraTest.SpellingManipulation (0 ms)
+[ RUN      ] RimeAlgebraTest.Projection
+[       OK ] RimeAlgebraTest.Projection (0 ms)
+[----------] 2 tests from RimeAlgebraTest (0 ms total)
+
+[----------] 12 tests from RimeCalculusTest
+[ RUN      ] RimeCalculusTest.Transliteration
+[       OK ] RimeCalculusTest.Transliteration (0 ms)
+[ RUN      ] RimeCalculusTest.Transformation
+[       OK ] RimeCalculusTest.Transformation (0 ms)
+[ RUN      ] RimeCalculusTest.Erasion
+[       OK ] RimeCalculusTest.Erasion (0 ms)
+[ RUN      ] RimeCalculusTest.Derivation
+[       OK ] RimeCalculusTest.Derivation (0 ms)
+[ RUN      ] RimeCalculusTest.Abbreviation
+[       OK ] RimeCalculusTest.Abbreviation (0 ms)
+[ RUN      ] RimeCalculusTest.ReorderBasicInversion
+[       OK ] RimeCalculusTest.ReorderBasicInversion (0 ms)
+[ RUN      ] RimeCalculusTest.ReorderAlreadyOrdered
+[       OK ] RimeCalculusTest.ReorderAlreadyOrdered (0 ms)
+[ RUN      ] RimeCalculusTest.ReorderWithDelimiter
+[       OK ] RimeCalculusTest.ReorderWithDelimiter (0 ms)
+[ RUN      ] RimeCalculusTest.ReorderDeduplication
+[       OK ] RimeCalculusTest.ReorderDeduplication (0 ms)
+[ RUN      ] RimeCalculusTest.ReorderNonOrderCharacters
+[       OK ] RimeCalculusTest.ReorderNonOrderCharacters (0 ms)
+[ RUN      ] RimeCalculusTest.ReorderNonOrderCharactersWithDedup
+[       OK ] RimeCalculusTest.ReorderNonOrderCharactersWithDedup (0 ms)
+[ RUN      ] RimeCalculusTest.ReorderParseValidation
+[       OK ] RimeCalculusTest.ReorderParseValidation (0 ms)
+[----------] 12 tests from RimeCalculusTest (0 ms total)
+
+[----------] 1 test from RimeCandidateTest
+[ RUN      ] RimeCandidateTest.GetGenuineCandidate
+[       OK ] RimeCandidateTest.GetGenuineCandidate (0 ms)
+[----------] 1 test from RimeCandidateTest (0 ms total)
+
+[----------] 8 tests from RimeCompileUnitTest
+[ RUN      ] RimeCompileUnitTest.EmptyGraph
+[       OK ] RimeCompileUnitTest.EmptyGraph (0 ms)
+[ RUN      ] RimeCompileUnitTest.RunsInDependencyOrder
+[       OK ] RimeCompileUnitTest.RunsInDependencyOrder (0 ms)
+[ RUN      ] RimeCompileUnitTest.SerializesUnitsSharingAnOutput
+[       OK ] RimeCompileUnitTest.SerializesUnitsSharingAnOutput (60 ms)
+[ RUN      ] RimeCompileUnitTest.DuplicateOutputsOnSameUnitDoNotCreateCycle
+[       OK ] RimeCompileUnitTest.DuplicateOutputsOnSameUnitDoNotCreateCycle (0 ms)
+[ RUN      ] RimeCompileUnitTest.SerializedUnitsRunOnCallingThread
+[       OK ] RimeCompileUnitTest.SerializedUnitsRunOnCallingThread (0 ms)
+[ RUN      ] RimeCompileUnitTest.FailureDoesNotBlockSuccessors
+[2026-12-12 21:27:21.183] [rime.test] [error] [compile_unit.cc:228] unit 'bad' failed to compile.
+[       OK ] RimeCompileUnitTest.FailureDoesNotBlockSuccessors (0 ms)
+[ RUN      ] RimeCompileUnitTest.RejectsInvalidUnits
+[2026-12-12 21:27:21.184] [rime.test] [error] [compile_unit.cc:181] invalid compile unit.
+[       OK ] RimeCompileUnitTest.RejectsInvalidUnits (0 ms)
+[ RUN      ] RimeCompileUnitTest.DeclarationOrderWinsOverContradictingDependency
+[       OK ] RimeCompileUnitTest.DeclarationOrderWinsOverContradictingDependency (0 ms)
+[----------] 8 tests from RimeCompileUnitTest (63 ms total)
+
+[----------] 2 tests from RimeComponentTest
+[ RUN      ] RimeComponentTest.UsingComponent
+[       OK ] RimeComponentTest.UsingComponent (0 ms)
+[ RUN      ] RimeComponentTest.UnknownComponent
+[       OK ] RimeComponentTest.UnknownComponent (0 ms)
+[----------] 2 tests from RimeComponentTest (0 ms total)
+
+[----------] 10 tests from ConditionalComponentTest
+[ RUN      ] ConditionalComponentTest.ProcessorCanBeEnabledAndDisabledByOption
+[       OK ] ConditionalComponentTest.ProcessorCanBeEnabledAndDisabledByOption (3 ms)
+[ RUN      ] ConditionalComponentTest.TranslatorAndFilterFollowOptionChanges
+[       OK ] ConditionalComponentTest.TranslatorAndFilterFollowOptionChanges (3 ms)
+[ RUN      ] ConditionalComponentTest.NegatedConditionIsSupported
+[       OK ] ConditionalComponentTest.NegatedConditionIsSupported (3 ms)
+[ RUN      ] ConditionalComponentTest.SegmentorCanBeSkippedByOption
+[       OK ] ConditionalComponentTest.SegmentorCanBeSkippedByOption (3 ms)
+[ RUN      ] ConditionalComponentTest.AllConditionRequiresEveryOption
+[       OK ] ConditionalComponentTest.AllConditionRequiresEveryOption (3 ms)
+[ RUN      ] ConditionalComponentTest.AnyConditionRequiresOneMatchingOption
+[       OK ] ConditionalComponentTest.AnyConditionRequiresOneMatchingOption (3 ms)
+[ RUN      ] ConditionalComponentTest.NestedConditionsAndNoneOfAreSupported
+[       OK ] ConditionalComponentTest.NestedConditionsAndNoneOfAreSupported (3 ms)
+[ RUN      ] ConditionalComponentTest.InvalidWhenTypeDoesNotEnableComponent
+[2026-12-12 21:27:21.211] [rime.test] [error] [engine.cc:520] invalid processor prescription at index 0 in 'engine/processors'
+[       OK ] ConditionalComponentTest.InvalidWhenTypeDoesNotEnableComponent (3 ms)
+[ RUN      ] ConditionalComponentTest.EmptyWhenDoesNotEnableComponent
+[2026-12-12 21:27:21.214] [rime.test] [error] [engine.cc:520] invalid processor prescription at index 0 in 'engine/processors'
+[       OK ] ConditionalComponentTest.EmptyWhenDoesNotEnableComponent (3 ms)
+[ RUN      ] ConditionalComponentTest.UnknownConditionKeyDoesNotEnableComponent
+[2026-12-12 21:27:21.218] [rime.test] [error] [engine.cc:520] invalid processor prescription at index 0 in 'engine/processors'
+[       OK ] ConditionalComponentTest.UnknownConditionKeyDoesNotEnableComponent (3 ms)
+[----------] 10 tests from ConditionalComponentTest (34 ms total)
+
+[----------] 6 tests from RimeConfigCompilerTest
+[ RUN      ] RimeConfigCompilerTest.IncludeLocalReference
+[       OK ] RimeConfigCompilerTest.IncludeLocalReference (5 ms)
+[ RUN      ] RimeConfigCompilerTest.IncludeExternalReference
+[       OK ] RimeConfigCompilerTest.IncludeExternalReference (5 ms)
+[ RUN      ] RimeConfigCompilerTest.IncludeExternalFile
+[       OK ] RimeConfigCompilerTest.IncludeExternalFile (6 ms)
+[ RUN      ] RimeConfigCompilerTest.PatchReference
+[       OK ] RimeConfigCompilerTest.PatchReference (5 ms)
+[ RUN      ] RimeConfigCompilerTest.PatchLiteral
+[       OK ] RimeConfigCompilerTest.PatchLiteral (5 ms)
+[ RUN      ] RimeConfigCompilerTest.PatchList
+[       OK ] RimeConfigCompilerTest.PatchList (14 ms)
+[----------] 6 tests from RimeConfigCompilerTest (43 ms total)
+
+[----------] 2 tests from RimeConfigDependencyTest
+[ RUN      ] RimeConfigDependencyTest.DependencyChaining
+[       OK ] RimeConfigDependencyTest.DependencyChaining (3 ms)
+[ RUN      ] RimeConfigDependencyTest.DependencyPriorities
+[       OK ] RimeConfigDependencyTest.DependencyPriorities (3 ms)
+[----------] 2 tests from RimeConfigDependencyTest (6 ms total)
+
+[----------] 1 test from RimeConfigOptionalReferenceTest
+[ RUN      ] RimeConfigOptionalReferenceTest.OptionalReference
+[       OK ] RimeConfigOptionalReferenceTest.OptionalReference (3 ms)
+[----------] 1 test from RimeConfigOptionalReferenceTest (3 ms total)
+
+[----------] 4 tests from RimeConfigMergeTest
+[ RUN      ] RimeConfigMergeTest.AppendWithInclude
+[       OK ] RimeConfigMergeTest.AppendWithInclude (4 ms)
+[ RUN      ] RimeConfigMergeTest.AppendWithPatch
+[       OK ] RimeConfigMergeTest.AppendWithPatch (5 ms)
+[ RUN      ] RimeConfigMergeTest.MergeTree
+[       OK ] RimeConfigMergeTest.MergeTree (4 ms)
+[ RUN      ] RimeConfigMergeTest.CreateListWithInplacePatch
+[       OK ] RimeConfigMergeTest.CreateListWithInplacePatch (4 ms)
+[----------] 4 tests from RimeConfigMergeTest (20 ms total)
+
+[----------] 1 test from RimeConfigCircularDependencyTest
+[ RUN      ] RimeConfigCircularDependencyTest.BestEffortResolution
+[       OK ] RimeConfigCircularDependencyTest.BestEffortResolution (1 ms)
+[----------] 1 test from RimeConfigCircularDependencyTest (1 ms total)
+
+[----------] 1 test from RimeConfigComponentTest
+[ RUN      ] RimeConfigComponentTest.RoundTrip
+[       OK ] RimeConfigComponentTest.RoundTrip (2 ms)
+[----------] 1 test from RimeConfigComponentTest (2 ms total)
+
+[----------] 1 test from RimeConfigItemTest
+[ RUN      ] RimeConfigItemTest.NullItem
+[       OK ] RimeConfigItemTest.NullItem (0 ms)
+[----------] 1 test from RimeConfigItemTest (0 ms total)
+
+[----------] 7 tests from RimeConfigTest
+[ RUN      ] RimeConfigTest.Config_IsNull
+[       OK ] RimeConfigTest.Config_IsNull (1 ms)
+[ RUN      ] RimeConfigTest.Config_GetBool
+[       OK ] RimeConfigTest.Config_GetBool (1 ms)
+[ RUN      ] RimeConfigTest.Config_GetInt
+[       OK ] RimeConfigTest.Config_GetInt (1 ms)
+[ RUN      ] RimeConfigTest.Config_GetDouble
+[       OK ] RimeConfigTest.Config_GetDouble (1 ms)
+[ RUN      ] RimeConfigTest.Config_GetString
+[       OK ] RimeConfigTest.Config_GetString (1 ms)
+[ RUN      ] RimeConfigTest.Config_GetList
+[       OK ] RimeConfigTest.Config_GetList (1 ms)
+[ RUN      ] RimeConfigTest.Config_GetMap
+[       OK ] RimeConfigTest.Config_GetMap (1 ms)
+[----------] 7 tests from RimeConfigTest (10 ms total)
+
+[----------] 1 test from RimeConfigWriterTest
+[ RUN      ] RimeConfigWriterTest.Greetings
+[2026-12-12 21:27:21.307] [rime.test] [error] [config_data.cc:175] copy on write failed; incompatible node type: home
+[2026-12-12 21:27:21.307] [rime.test] [error] [config_data.cc:194] while writing to zergs/going/home
+[       OK ] RimeConfigWriterTest.Greetings (2 ms)
+[----------] 1 test from RimeConfigWriterTest (2 ms total)
+
+[----------] 1 test from RimeConfigxxTest
+[ RUN      ] RimeConfigxxTest.Operations
+[       OK ] RimeConfigxxTest.Operations (1 ms)
+[----------] 1 test from RimeConfigxxTest (1 ms total)
+
+[----------] 1 test from RimeConfigListKeyPathTest
+[ RUN      ] RimeConfigListKeyPathTest.Greetings
+[       OK ] RimeConfigListKeyPathTest.Greetings (0 ms)
+[----------] 1 test from RimeConfigListKeyPathTest (0 ms total)
+
+[----------] 3 tests from RimeCorrectorSearchTest
+[ RUN      ] RimeCorrectorSearchTest.CaseNearSubstitute
+[       OK ] RimeCorrectorSearchTest.CaseNearSubstitute (4 ms)
+[ RUN      ] RimeCorrectorSearchTest.CaseFarSubstitute
+[       OK ] RimeCorrectorSearchTest.CaseFarSubstitute (0 ms)
+[ DISABLED ] RimeCorrectorSearchTest.DISABLED_CaseTranspose
+[ RUN      ] RimeCorrectorSearchTest.CaseCorrectionSyllabify
+[       OK ] RimeCorrectorSearchTest.CaseCorrectionSyllabify (1 ms)
+[----------] 3 tests from RimeCorrectorSearchTest (6 ms total)
+
+[----------] 1 test from RimeCorrectorTest
+[ RUN      ] RimeCorrectorTest.CaseMultipleEdges1
+[       OK ] RimeCorrectorTest.CaseMultipleEdges1 (0 ms)
+[----------] 1 test from RimeCorrectorTest (0 ms total)
+
+[----------] 2 tests from UserDictionary
+[ RUN      ] UserDictionary.UnweightedTableEntryIsNotDiscarded
+[       OK ] UserDictionary.UnweightedTableEntryIsNotDiscarded (0 ms)
+[ RUN      ] UserDictionary.VeryOldDecayedEntryIsDiscarded
+[       OK ] UserDictionary.VeryOldDecayedEntryIsDiscarded (0 ms)
+[----------] 2 tests from UserDictionary (0 ms total)
+
+[----------] 2 tests from RimeDeploymentTasksTest
+[ RUN      ] RimeDeploymentTasksTest.InstallationUpdate
+[       OK ] RimeDeploymentTasksTest.InstallationUpdate (6 ms)
+[ RUN      ] RimeDeploymentTasksTest.InstallationUpdateRecover
+[       OK ] RimeDeploymentTasksTest.InstallationUpdateRecover (4 ms)
+[----------] 2 tests from RimeDeploymentTasksTest (10 ms total)
+
+[----------] 9 tests from RimeDictionaryTest
+[ RUN      ] RimeDictionaryTest.Ready
+[       OK ] RimeDictionaryTest.Ready (185 ms)
+[ RUN      ] RimeDictionaryTest.SimpleLookup
+[       OK ] RimeDictionaryTest.SimpleLookup (0 ms)
+[ RUN      ] RimeDictionaryTest.PredictiveLookup
+[       OK ] RimeDictionaryTest.PredictiveLookup (0 ms)
+[ RUN      ] RimeDictionaryTest.ScriptLookup
+[       OK ] RimeDictionaryTest.ScriptLookup (0 ms)
+[ RUN      ] RimeDictionaryTest.ScriptLookupWithExclude
+[       OK ] RimeDictionaryTest.ScriptLookupWithExclude (0 ms)
+[ RUN      ] RimeDictionaryTest.PredictiveLookupOrder
+[       OK ] RimeDictionaryTest.PredictiveLookupOrder (15 ms)
+[ RUN      ] RimeDictionaryTest.CopiedIteratorsAreIndependent
+[       OK ] RimeDictionaryTest.CopiedIteratorsAreIndependent (2 ms)
+[ RUN      ] RimeDictionaryTest.SkipDropsCachedEntry
+[       OK ] RimeDictionaryTest.SkipDropsCachedEntry (0 ms)
+[ RUN      ] RimeDictionaryTest.TableLookupWithExclude
+[       OK ] RimeDictionaryTest.TableLookupWithExclude (0 ms)
+[----------] 9 tests from RimeDictionaryTest (206 ms total)
+
+[----------] 2 tests from CompactDictionaryTest
+[ RUN      ] CompactDictionaryTest.CompilesAndQueriesAllSingleSyllables
+[       OK ] CompactDictionaryTest.CompilesAndQueriesAllSingleSyllables (66 ms)
+[ RUN      ] CompactDictionaryTest.CompilesAllSingleSyllablePack
+[       OK ] CompactDictionaryTest.CompilesAllSingleSyllablePack (41 ms)
+[----------] 2 tests from CompactDictionaryTest (108 ms total)
+
+[----------] 4 tests from RimeEncoderTest
+[ RUN      ] RimeEncoderTest.Settings
+[       OK ] RimeEncoderTest.Settings (0 ms)
+[ RUN      ] RimeEncoderTest.ExcludePatterns
+[       OK ] RimeEncoderTest.ExcludePatterns (0 ms)
+[ RUN      ] RimeEncoderTest.Encode
+[       OK ] RimeEncoderTest.Encode (0 ms)
+[ RUN      ] RimeEncoderTest.TailAnchor
+[       OK ] RimeEncoderTest.TailAnchor (0 ms)
+[----------] 4 tests from RimeEncoderTest (0 ms total)
+
+[----------] 6 tests from RimeEntryCollectorTest
+[ RUN      ] RimeEntryCollectorTest.WithoutPresetDoesNotCollectWords
+[       OK ] RimeEntryCollectorTest.WithoutPresetDoesNotCollectWords (28 ms)
+[ RUN      ] RimeEntryCollectorTest.MultipleWordCodesAreSortedAndDeduplicated
+[       OK ] RimeEntryCollectorTest.MultipleWordCodesAreSortedAndDeduplicated (0 ms)
+[ RUN      ] RimeEntryCollectorTest.PreservesDistinctWhitespaceInCodes
+[       OK ] RimeEntryCollectorTest.PreservesDistinctWhitespaceInCodes (10 ms)
+[ RUN      ] RimeEntryCollectorTest.RuleBasedEncoderBuildsWordsLazily
+[       OK ] RimeEntryCollectorTest.RuleBasedEncoderBuildsWordsLazily (2 ms)
+[ RUN      ] RimeEntryCollectorTest.DeduplicatesEntriesAddedDuringEncoding
+[       OK ] RimeEntryCollectorTest.DeduplicatesEntriesAddedDuringEncoding (7 ms)
+[ RUN      ] RimeEntryCollectorTest.PresetWeightsDeduplicationAndRelease
+[       OK ] RimeEntryCollectorTest.PresetWeightsDeduplicationAndRelease (3 ms)
+[----------] 6 tests from RimeEntryCollectorTest (72 ms total)
+
+[----------] 1 test from RimeApiStdboolTest
+[ RUN      ] RimeApiStdboolTest.GetContext
+[       OK ] RimeApiStdboolTest.GetContext (1 ms)
+[----------] 1 test from RimeApiStdboolTest (1 ms total)
+
+[----------] 1 test from RimeLeversApiStdboolTest
+[ RUN      ] RimeLeversApiStdboolTest.CustomSettings
+[       OK ] RimeLeversApiStdboolTest.CustomSettings (0 ms)
+[----------] 1 test from RimeLeversApiStdboolTest (0 ms total)
+
+[----------] 9 tests from RimeKeyEventTest
+[ RUN      ] RimeKeyEventTest.KeyName
+[       OK ] RimeKeyEventTest.KeyName (0 ms)
+[ RUN      ] RimeKeyEventTest.HexKeyName
+[       OK ] RimeKeyEventTest.HexKeyName (0 ms)
+[ RUN      ] RimeKeyEventTest.BadKeyName
+[       OK ] RimeKeyEventTest.BadKeyName (0 ms)
+[ RUN      ] RimeKeyEventTest.ModifiedKeyEvent
+[       OK ] RimeKeyEventTest.ModifiedKeyEvent (0 ms)
+[ RUN      ] RimeKeyEventTest.ModifiedKeyEventRepresentation
+[       OK ] RimeKeyEventTest.ModifiedKeyEventRepresentation (0 ms)
+[ RUN      ] RimeKeyEventTest.ParseKeyEventRepresentation
+[       OK ] RimeKeyEventTest.ParseKeyEventRepresentation (0 ms)
+[ RUN      ] RimeKeyEventTest.ConstructKeyEventFromRepresentation
+[       OK ] RimeKeyEventTest.ConstructKeyEventFromRepresentation (0 ms)
+[ RUN      ] RimeKeyEventTest.Equality
+[       OK ] RimeKeyEventTest.Equality (0 ms)
+[ RUN      ] RimeKeyEventTest.Serialization
+[       OK ] RimeKeyEventTest.Serialization (0 ms)
+[----------] 9 tests from RimeKeyEventTest (0 ms total)
+
+[----------] 5 tests from RimeKeySequenceTest
+[ RUN      ] RimeKeySequenceTest.PlainString
+[       OK ] RimeKeySequenceTest.PlainString (0 ms)
+[ RUN      ] RimeKeySequenceTest.KeySequenceWithNamedKeys
+[       OK ] RimeKeySequenceTest.KeySequenceWithNamedKeys (0 ms)
+[ RUN      ] RimeKeySequenceTest.KeySequenceWithModifiedKeys
+[       OK ] RimeKeySequenceTest.KeySequenceWithModifiedKeys (0 ms)
+[ RUN      ] RimeKeySequenceTest.Stringification
+[       OK ] RimeKeySequenceTest.Stringification (0 ms)
+[ RUN      ] RimeKeySequenceTest.Serialization
+[       OK ] RimeKeySequenceTest.Serialization (0 ms)
+[----------] 5 tests from RimeKeySequenceTest (0 ms total)
+
+[----------] 2 tests from RimeKeyTableTest
+[ RUN      ] RimeKeyTableTest.KeycodeLookup
+[       OK ] RimeKeyTableTest.KeycodeLookup (0 ms)
+[ RUN      ] RimeKeyTableTest.ModifierLookup
+[       OK ] RimeKeyTableTest.ModifierLookup (0 ms)
+[----------] 2 tests from RimeKeyTableTest (0 ms total)
+
+[----------] 8 tests from LoggingTest
+[ RUN      ] LoggingTest.WritesSeverityThresholdFilesAndLinks
+[2026-12-12 21:27:21.757] [rime.logging.test] [error] [logging_test.cc:142] error-message
+[       OK ] LoggingTest.WritesSeverityThresholdFilesAndLinks (47 ms)
+[ RUN      ] LoggingTest.FiltersSeveritiesBelowMinLevel
+[2026-12-12 21:27:21.774] [rime.logging.test] [error] [logging_test.cc:223] kept-error
+[       OK ] LoggingTest.FiltersSeveritiesBelowMinLevel (11 ms)
+[ RUN      ] LoggingTest.LogIfDoesNotEvaluateDisabledBranch
+[       OK ] LoggingTest.LogIfDoesNotEvaluateDisabledBranch (7 ms)
+[ RUN      ] LoggingTest.LogEveryNEvaluatesOnSchedule
+[       OK ] LoggingTest.LogEveryNEvaluatesOnSchedule (22 ms)
+[ RUN      ] LoggingTest.VlogIsOffUntilEnabled
+[       OK ] LoggingTest.VlogIsOffUntilEnabled (15 ms)
+[ RUN      ] LoggingTest.MirrorsErrorsToStderrWhenLoggingToFile
+[       OK ] LoggingTest.MirrorsErrorsToStderrWhenLoggingToFile (9 ms)
+[ RUN      ] LoggingTest.EmptyLogDirLogsToStderr
+[       OK ] LoggingTest.EmptyLogDirLogsToStderr (13 ms)
+[ RUN      ] LoggingTest.NullLogDirReportsCandidates
+[       OK ] LoggingTest.NullLogDirReportsCandidates (7 ms)
+[----------] 8 tests from LoggingTest (136 ms total)
+
+[----------] 1 test from RimeMenuTest
+[ RUN      ] RimeMenuTest.RecipeAlphaBeta
+[       OK ] RimeMenuTest.RecipeAlphaBeta (0 ms)
+[----------] 1 test from RimeMenuTest (0 ms total)
+
+[----------] 2 tests from PoetTest
+[ RUN      ] PoetTest.FullBeamKeepsEarlierTiesAndAcceptsBetterDuplicates
+[       OK ] PoetTest.FullBeamKeepsEarlierTiesAndAcceptsBetterDuplicates (0 ms)
+[ RUN      ] PoetTest.EqualWeightDuplicateKeepsEarlierSegmentation
+[       OK ] PoetTest.EqualWeightDuplicateKeepsEarlierSegmentation (0 ms)
+[----------] 2 tests from PoetTest (0 ms total)
+
+[----------] 9 tests from RimePrismTest
+[ RUN      ] RimePrismTest.SaveAndLoad
+[       OK ] RimePrismTest.SaveAndLoad (14 ms)
+[ RUN      ] RimePrismTest.Metadata
+[       OK ] RimePrismTest.Metadata (8 ms)
+[ RUN      ] RimePrismTest.HasKey
+[       OK ] RimePrismTest.HasKey (1 ms)
+[ RUN      ] RimePrismTest.GetValue
+[       OK ] RimePrismTest.GetValue (1 ms)
+[ RUN      ] RimePrismTest.CommonPrefixMatch
+[       OK ] RimePrismTest.CommonPrefixMatch (1 ms)
+[ RUN      ] RimePrismTest.ExpandSearch
+[       OK ] RimePrismTest.ExpandSearch (0 ms)
+[ RUN      ] RimePrismTest.ExpandSearchLimit
+[       OK ] RimePrismTest.ExpandSearchLimit (1 ms)
+[ RUN      ] RimePrismTest.CommonPrefixSearchWithLength
+[       OK ] RimePrismTest.CommonPrefixSearchWithLength (10 ms)
+[ RUN      ] RimePrismTest.ExpandSearchWithLength
+[       OK ] RimePrismTest.ExpandSearchWithLength (1 ms)
+[----------] 9 tests from RimePrismTest (41 ms total)
+
+[----------] 2 tests from RimeResourceResolverTest
+[ RUN      ] RimeResourceResolverTest.ResolvePath
+[       OK ] RimeResourceResolverTest.ResolvePath (0 ms)
+[ RUN      ] RimeResourceResolverTest.FallbackRootPath
+[       OK ] RimeResourceResolverTest.FallbackRootPath (47 ms)
+[----------] 2 tests from RimeResourceResolverTest (47 ms total)
+
+[----------] 2 tests from ReverseLookupDictionary
+[ RUN      ] ReverseLookupDictionary.BuildsAndReloadsEntriesAndStems
+[       OK ] ReverseLookupDictionary.BuildsAndReloadsEntriesAndStems (38 ms)
+[ RUN      ] ReverseLookupDictionary.BuildsCompactEntriesAndStems
+[       OK ] ReverseLookupDictionary.BuildsCompactEntriesAndStems (34 ms)
+[----------] 2 tests from ReverseLookupDictionary (73 ms total)
+
+[----------] 1 test from ReverseLookupTranslator
+[ RUN      ] ReverseLookupTranslator.HonorsSchemaDelimiter
+[       OK ] ReverseLookupTranslator.HonorsSchemaDelimiter (156 ms)
+[----------] 1 test from ReverseLookupTranslator (156 ms total)
+
+[----------] 3 tests from AbcSegmentorTest
+[ RUN      ] AbcSegmentorTest.NoMatch
+[       OK ] AbcSegmentorTest.NoMatch (0 ms)
+[ RUN      ] AbcSegmentorTest.FullMatch
+[       OK ] AbcSegmentorTest.FullMatch (0 ms)
+[ RUN      ] AbcSegmentorTest.PrefixMatch
+[       OK ] AbcSegmentorTest.PrefixMatch (0 ms)
+[----------] 3 tests from AbcSegmentorTest (1 ms total)
+
+[----------] 14 tests from OpenccTest
+[ RUN      ] OpenccTest.ConvertWord_ExactMatch
+[       OK ] OpenccTest.ConvertWord_ExactMatch (86 ms)
+[ RUN      ] OpenccTest.ConvertWord_MultipleValues
+[       OK ] OpenccTest.ConvertWord_MultipleValues (277 ms)
+[ RUN      ] OpenccTest.ConvertWord_NoMatch
+[       OK ] OpenccTest.ConvertWord_NoMatch (16 ms)
+[ RUN      ] OpenccTest.ConvertWord_ChainExpansion
+[       OK ] OpenccTest.ConvertWord_ChainExpansion (219 ms)
+[ RUN      ] OpenccTest.ConvertWord_NoChange_ReturnsFalse
+[       OK ] OpenccTest.ConvertWord_NoChange_ReturnsFalse (16 ms)
+[ RUN      ] OpenccTest.ConvertText_FullSentence
+[       OK ] OpenccTest.ConvertText_FullSentence (15 ms)
+[ RUN      ] OpenccTest.ConvertText_NoChange_ReturnsFalse
+[       OK ] OpenccTest.ConvertText_NoChange_ReturnsFalse (15 ms)
+[ RUN      ] OpenccTest.ConvertWord_PhraseEntry_s2twp
+[       OK ] OpenccTest.ConvertWord_PhraseEntry_s2twp (216 ms)
+[ RUN      ] OpenccTest.ConvertWord_NoPhraseEntry_s2tw
+[       OK ] OpenccTest.ConvertWord_NoPhraseEntry_s2tw (211 ms)
+[ RUN      ] OpenccTest.ConvertText_CharLevel_s2tw
+[       OK ] OpenccTest.ConvertText_CharLevel_s2tw (211 ms)
+[ RUN      ] OpenccTest.ConvertWord_PhraseEntry_tw2sp
+[       OK ] OpenccTest.ConvertWord_PhraseEntry_tw2sp (18 ms)
+[ RUN      ] OpenccTest.ConvertText_CharLevel_t2s
+[       OK ] OpenccTest.ConvertText_CharLevel_t2s (15 ms)
+[ RUN      ] OpenccTest.ConvertText_s2twp_NoMechanicalReplacement
+[       OK ] OpenccTest.ConvertText_s2twp_NoMechanicalReplacement (216 ms)
+[ RUN      ] OpenccTest.Initialize_InvalidConfigPath
+[2026-12-12 21:27:23.728] [rime.test] [error] [opencc.cc:33] opencc config not found: /nonexistent/invalid.json
+[       OK ] OpenccTest.Initialize_InvalidConfigPath (7 ms)
+[----------] 14 tests from OpenccTest (1547 ms total)
+
+[----------] 4 tests from SimplifierConvertTest
+[ RUN      ] SimplifierConvertTest.ConvertWord_PushesConvertedForm
+[       OK ] SimplifierConvertTest.ConvertWord_PushesConvertedForm (0 ms)
+[ RUN      ] SimplifierConvertTest.ConvertWord_UnchangedFormPushesOriginalCandidate
+[       OK ] SimplifierConvertTest.ConvertWord_UnchangedFormPushesOriginalCandidate (0 ms)
+[ RUN      ] SimplifierConvertTest.ConvertWord_Fails_FallsBackToConvertText
+[       OK ] SimplifierConvertTest.ConvertWord_Fails_FallsBackToConvertText (0 ms)
+[ RUN      ] SimplifierConvertTest.AllConversionsFail_ReturnsFalse
+[       OK ] SimplifierConvertTest.AllConversionsFail_ReturnsFalse (0 ms)
+[----------] 4 tests from SimplifierConvertTest (0 ms total)
+
+[----------] 8 tests from StreamingChordDualRoleTest
+[ RUN      ] StreamingChordDualRoleTest.SoloTapWithReleaseSemicolon
+[       OK ] StreamingChordDualRoleTest.SoloTapWithReleaseSemicolon (1 ms)
+[ RUN      ] StreamingChordDualRoleTest.SoloTapWithoutReleaseStreamingReplay
+[       OK ] StreamingChordDualRoleTest.SoloTapWithoutReleaseStreamingReplay (72 ms)
+[ RUN      ] StreamingChordDualRoleTest.ForwardChordTone
+[       OK ] StreamingChordDualRoleTest.ForwardChordTone (2 ms)
+[ RUN      ] StreamingChordDualRoleTest.ReverseChordToneWithPendingRecovery
+[       OK ] StreamingChordDualRoleTest.ReverseChordToneWithPendingRecovery (1 ms)
+[ RUN      ] StreamingChordDualRoleTest.UnmappedKeyBypassesDualRole
+[       OK ] StreamingChordDualRoleTest.UnmappedKeyBypassesDualRole (1 ms)
+[ RUN      ] StreamingChordDualRoleTest.DoubleTapSpaceCommitsCandidateAndSwallowsSecondSpace
+[       OK ] StreamingChordDualRoleTest.DoubleTapSpaceCommitsCandidateAndSwallowsSecondSpace (302 ms)
+[ RUN      ] StreamingChordDualRoleTest.TimeoutBeforeChordStartingWithDualRoleKeyInsertsDelimiter
+[       OK ] StreamingChordDualRoleTest.TimeoutBeforeChordStartingWithDualRoleKeyInsertsDelimiter (152 ms)
+[ RUN      ] StreamingChordDualRoleTest.BackSpaceCancelsPendingSoloKeyWithoutReplaying
+[       OK ] StreamingChordDualRoleTest.BackSpaceCancelsPendingSoloKeyWithoutReplaying (152 ms)
+[----------] 8 tests from StreamingChordDualRoleTest (687 ms total)
+
+[----------] 9 tests from RimeSyllabifierTest
+[ RUN      ] RimeSyllabifierTest.CaseAlpha
+[       OK ] RimeSyllabifierTest.CaseAlpha (42 ms)
+[ RUN      ] RimeSyllabifierTest.CaseFailure
+[       OK ] RimeSyllabifierTest.CaseFailure (2 ms)
+[ RUN      ] RimeSyllabifierTest.CaseChangan
+[       OK ] RimeSyllabifierTest.CaseChangan (0 ms)
+[ RUN      ] RimeSyllabifierTest.CaseTuan
+[       OK ] RimeSyllabifierTest.CaseTuan (0 ms)
+[ RUN      ] RimeSyllabifierTest.CaseChainingAmbiguity
+[       OK ] RimeSyllabifierTest.CaseChainingAmbiguity (0 ms)
+[ RUN      ] RimeSyllabifierTest.TransposedSyllableGraph
+[       OK ] RimeSyllabifierTest.TransposedSyllableGraph (0 ms)
+[ RUN      ] RimeSyllabifierTest.TrimLeadingDelimiters
+[       OK ] RimeSyllabifierTest.TrimLeadingDelimiters (0 ms)
+[ RUN      ] RimeSyllabifierTest.TrimTrailingDelimiters
+[       OK ] RimeSyllabifierTest.TrimTrailingDelimiters (0 ms)
+[ RUN      ] RimeSyllabifierTest.TrimBothLeadingAndTrailingDelimiters
+[       OK ] RimeSyllabifierTest.TrimBothLeadingAndTrailingDelimiters (0 ms)
+[----------] 9 tests from RimeSyllabifierTest (49 ms total)
+
+[----------] 4 tests from CanonicalizeSyllabifierTest
+[ RUN      ] CanonicalizeSyllabifierTest.BasicInversion
+[       OK ] CanonicalizeSyllabifierTest.BasicInversion (32 ms)
+[ RUN      ] CanonicalizeSyllabifierTest.CrossHandInterleaving
+[       OK ] CanonicalizeSyllabifierTest.CrossHandInterleaving (1 ms)
+[ RUN      ] CanonicalizeSyllabifierTest.MultiSyllableStreaming
+[       OK ] CanonicalizeSyllabifierTest.MultiSyllableStreaming (1 ms)
+[ RUN      ] CanonicalizeSyllabifierTest.NullCanonicalizerFallback
+[       OK ] CanonicalizeSyllabifierTest.NullCanonicalizerFallback (1 ms)
+[----------] 4 tests from CanonicalizeSyllabifierTest (36 ms total)
+
+[----------] 1 test from TableBuilder
+[ RUN      ] TableBuilder.CompactSingleSyllableOutputMatchesVocabulary
+[       OK ] TableBuilder.CompactSingleSyllableOutputMatchesVocabulary (66 ms)
+[----------] 1 test from TableBuilder (67 ms total)
+
+[----------] 4 tests from RimeTableTest
+[ RUN      ] RimeTableTest.IntegrityTest
+[       OK ] RimeTableTest.IntegrityTest (27 ms)
+[ RUN      ] RimeTableTest.BuilderReleasedAfterSuccessfulRetry
+[2026-12-12 21:27:24.597] [rime.test] [error] [table.cc:402] Error creating table index.
+[       OK ] RimeTableTest.BuilderReleasedAfterSuccessfulRetry (3 ms)
+[ RUN      ] RimeTableTest.SimpleQuery
+[       OK ] RimeTableTest.SimpleQuery (0 ms)
+[ RUN      ] RimeTableTest.QueryWithSyllableGraph
+[       OK ] RimeTableTest.QueryWithSyllableGraph (0 ms)
+[----------] 4 tests from RimeTableTest (31 ms total)
+
+[----------] 4 tests from RimeUserDbTest
+[ RUN      ] RimeUserDbTest.AccessRecordByKey
+[       OK ] RimeUserDbTest.AccessRecordByKey (1 ms)
+[ RUN      ] RimeUserDbTest.Query
+[       OK ] RimeUserDbTest.Query (0 ms)
+[ RUN      ] RimeUserDbTest.RecoverFromCorruptedDb
+[       OK ] RimeUserDbTest.RecoverFromCorruptedDb (161 ms)
+[ RUN      ] RimeUserDbTest.SkipRecoveryWhenDbIsLocked
+[2026-12-12 21:27:24.772] [rime.test] [error] [level_db.cc:299] Error opening db 'user_db_locked': IO error: lock /boot/home/workspace/project/sofware/input/build/librime/test/./user_db_locked.userdb/LOCK: already held by process
+[       OK ] RimeUserDbTest.SkipRecoveryWhenDbIsLocked (67 ms)
+[----------] 4 tests from RimeUserDbTest (231 ms total)
+
+[----------] 1 test from RimeUserDbValueTest
+[ RUN      ] RimeUserDbValueTest.Denormal
+[       OK ] RimeUserDbValueTest.Denormal (0 ms)
+[----------] 1 test from RimeUserDbValueTest (0 ms total)
+
+[----------] 2 tests from UserDictionarySharedCacheTest
+[ RUN      ] UserDictionarySharedCacheTest.SecondInstanceDoesNotRescanDb
+[       OK ] UserDictionarySharedCacheTest.SecondInstanceDoesNotRescanDb (86 ms)
+[ RUN      ] UserDictionarySharedCacheTest.TransactionUpdatesAndRollbackAcrossInstances
+[       OK ] UserDictionarySharedCacheTest.TransactionUpdatesAndRollbackAcrossInstances (55 ms)
+[----------] 2 tests from UserDictionarySharedCacheTest (141 ms total)
+
+[----------] 13 tests from UserDictionaryTest
+[ RUN      ] UserDictionaryTest.RefreshCacheAcrossInstances
+[       OK ] UserDictionaryTest.RefreshCacheAcrossInstances (1 ms)
+[ RUN      ] UserDictionaryTest.ExactMatchFields
+[       OK ] UserDictionaryTest.ExactMatchFields (1 ms)
+[ RUN      ] UserDictionaryTest.ExactMatchMultipleEntries
+[       OK ] UserDictionaryTest.ExactMatchMultipleEntries (1 ms)
+[ RUN      ] UserDictionaryTest.UpdateEntryAfterLookup
+[       OK ] UserDictionaryTest.UpdateEntryAfterLookup (1 ms)
+[ RUN      ] UserDictionaryTest.AddNewEntryViaUpdateEntry
+[       OK ] UserDictionaryTest.AddNewEntryViaUpdateEntry (0 ms)
+[ RUN      ] UserDictionaryTest.DeleteEntry
+[       OK ] UserDictionaryTest.DeleteEntry (1 ms)
+[ RUN      ] UserDictionaryTest.DeleteThenRevive
+[       OK ] UserDictionaryTest.DeleteThenRevive (0 ms)
+[ RUN      ] UserDictionaryTest.PredictiveLookup
+[       OK ] UserDictionaryTest.PredictiveLookup (6 ms)
+[ RUN      ] UserDictionaryTest.BatchAddThenLookup
+[       OK ] UserDictionaryTest.BatchAddThenLookup (4 ms)
+[ RUN      ] UserDictionaryTest.MultipleCodeSyllables
+[       OK ] UserDictionaryTest.MultipleCodeSyllables (1 ms)
+[ RUN      ] UserDictionaryTest.DeleteThenRecommitRevivesEntry
+[       OK ] UserDictionaryTest.DeleteThenRecommitRevivesEntry (1 ms)
+[ RUN      ] UserDictionaryTest.DeleteFromAnotherInstanceInvalidatesCache
+[       OK ] UserDictionaryTest.DeleteFromAnotherInstanceInvalidatesCache (0 ms)
+[ RUN      ] UserDictionaryTest.UpdateEntryRoundTrip
+[       OK ] UserDictionaryTest.UpdateEntryRoundTrip (1 ms)
+[----------] 13 tests from UserDictionaryTest (24 ms total)
+
+[----------] Global test environment tear-down
+[==========] 200 tests from 49 test suites ran. (3959 ms total)
+[  PASSED  ] 200 tests.
+
+  YOU HAVE 1 DISABLED TEST
+

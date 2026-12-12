@@ -65,6 +65,22 @@ vendor_sources:
     tarball: https://codeload.github.com/gabime/spdlog/tar.gz/refs/tags/v1.15.3
     sha256: 15a04e69c222eb6c01094b5c7ff8a249b36bb22788d72519646fb85feb267e67
     build: bundled static library required by librime's CMake
+  rime_data:
+    rime-prelude:
+      commit: cdda3e9a58eb8e980004c69daecd7692df48c02b
+      tarball: https://codeload.github.com/rime/rime-prelude/tar.gz/refs/heads/master
+      sha256: 4a44eadb42817a775d0acc2aa5d64fcc488a6ae9bd1c04a1c561b556d2b574ca
+    rime-essay:
+      commit: d66bbe56e9a48dc54032fc6bbb514fb9a805b603
+      tarball: https://codeload.github.com/rime/rime-essay/tar.gz/refs/heads/master
+      sha256: 5e2bd4db146634f8f84353077e09789abb921348b6415a5ea1c1a9419e89aa16
+    rime-luna-pinyin:
+      commit: 84685a7e7793e43278ca29368977b79d74d37a03
+      tarball: https://codeload.github.com/rime/rime-luna-pinyin/tar.gz/refs/heads/master
+      sha256: 93903f517e41c4f9b031a9aeecbd373092e1c378e4f2f66afc5ccf85d37adb34
+    merged_into: build/data/rime-data (build-only)
+    status: smoke tested with luna_pinyin only
+
   librime_lua:
     repository: https://github.com/hchunhui/librime-lua
     master_inspected: 40a921789af817afbd8691a2f2a08b63812f1cc0
@@ -96,6 +112,8 @@ build_flags_librime:
     -DYamlCpp_LIBRARY=.../lib/libyaml-cpp.so
   opencc_dict: -DOpencc_DICT_DIR=/boot/system/data/opencc
   boost: system Boost 1.83 via /boot/system/lib/cmake/Boost-1.83.0
+  rpath: -DCMAKE_INSTALL_RPATH=<project>/build/deps/prefix/lib
+    -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON
   script: scripts/build-librime.sh
 
 runtime_dependencies:
@@ -109,11 +127,15 @@ runtime_dependencies:
     - xorgproto 2022.2 (X11/keysym.h at compile time)
     - yaml-cpp 0.8.0 (project-local)
     - spdlog 1.15.3 (static, bundled into librime build)
-  status: librime build result recorded under docs/evidence/g1/
+  status: librime 1.18.0 built unmodified; upstream suite 201/201 in one
+    run and 200/200 excluding the flaky gtest death test; luna_pinyin
+    smoke commits 你; real engine works over BMessenger IPC.
+    Evidence: docs/evidence/g1/2026-12-12-librime/
 
 unverified:
-  - librime upstream test results on Haiku (see evidence)
-  - CLI with real 朙月/雾凇 data
+  - death test LoggingTest.FatalFlushesAndAborts hangs on Haiku
+  - full upstream suite repeatability
+  - 雾凇 + Lua, double pinyin and Wubi data
   - librime-lua + rime-ice compatibility
   - input_server add-on load/unload and focus behaviour
   - password field detection capability

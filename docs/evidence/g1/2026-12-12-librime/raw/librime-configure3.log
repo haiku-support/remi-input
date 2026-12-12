@@ -1,0 +1,20 @@
+CMake Warning (policy) at CMakeLists.txt:67 (find_package):
+  Policy CMP0167 is not set: The FindBoost module is removed.  Run "cmake
+  --help-policy CMP0167" for policy details.  Use the cmake_policy command to
+  set the policy and suppress this warning.
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+-- Build spdlog: 1.15.3
+-- Build type: Release
+-- Found yaml-cpp: /boot/home/workspace/project/sofware/input/build/deps/prefix/lib/libyaml-cpp.so
+-- Found leveldb: /boot/system/develop/lib/libleveldb.so
+-- Found marisa: /boot/system/develop/lib/libmarisa.so
+-- Found opencc: /boot/system/develop/lib/libopencc.so
+-- Found opencc dict dir: /boot/system/data/opencc
+-- Found X11/keysym.h at /boot/home/workspace/project/sofware/input/build/vendor/librime-1.18.0/include
+-- rime_plugins_libs: 
+-- rime_plugins_modules: 
+-- Configuring done (0.4s)
+-- Generating done (0.7s)
+-- Build files have been written to: /boot/home/workspace/project/sofware/input/build/librime

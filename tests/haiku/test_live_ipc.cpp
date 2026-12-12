@@ -81,17 +81,22 @@ main(int argc, char** argv)
 {
 	if (argc < 2)
 		return Fail("engine path argument missing");
+	const bool realEngine = argc >= 3 && strcmp(argv[2], "--real") == 0;
 
-	Step("starting engine process");
+	Step(realEngine ? "starting real engine process"
+		: "starting engine process");
 	pid_t child = fork();
 	if (child < 0)
 		return Fail("fork failed");
 	if (child == 0) {
-		execl(argv[1], argv[1], "--fake-engine", (char*)NULL);
+		if (realEngine)
+			execl(argv[1], argv[1], (char*)NULL);
+		else
+			execl(argv[1], argv[1], "--fake-engine", (char*)NULL);
 		_exit(127);
 	}
 
-	if (!WaitForEngine(5)) {
+	if (!WaitForEngine(realEngine ? 20 : 5)) {
 		kill(child, SIGKILL);
 		waitpid(child, NULL, 0);
 		return Fail("engine did not register its signature");
@@ -104,7 +109,8 @@ main(int argc, char** argv)
 	bool ready = false;
 	uint64_t generation = 0;
 	std::string version;
-	Error error = client.Hello(&ready, &generation, &version, 2000000);
+	Error error = client.Hello(&ready, &generation, &version,
+		realEngine ? 15000000 : 2000000);
 	if (error != Error::kOk || !ready || generation == 0) {
 		kill(child, SIGKILL);
 		return Fail("hello handshake failed");
@@ -138,7 +144,8 @@ main(int argc, char** argv)
 
 	error = client.ProcessKey(77, session, 3,
 		KeyEvent{ ' ', 0, false, 3 }, &result, 2000000);
-	if (error != Error::kOk || !result.hasCommit || result.commit != "ni") {
+	if (error != Error::kOk || !result.hasCommit || result.commit.empty()
+		|| (!realEngine && result.commit != "ni")) {
 		kill(child, SIGKILL);
 		return Fail("commit failed");
 	}

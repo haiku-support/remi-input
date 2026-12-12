@@ -1,0 +1,7 @@
+Note: Google Test filter = LoggingTest.FatalFlushesAndAborts
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LoggingTest
+[ RUN      ] LoggingTest.FatalFlushesAndAborts
+
+[WARNING] /sources/googletest-1.17.0/googletest/src/gtest-death-test.cc:1104:: Death tests use fork(), which is unsafe particularly in a threaded context. For this test, Google Test couldn't detect the number of threads. See https://github.com/google/googletest/blob/main/docs/advanced.md#death-tests-and-threads for more explanation and suggested solutions, especially if this is the last message you see before your test times out.

@@ -1,0 +1,124 @@
+# Commands executed for G1
+
+All commands were run under
+`/boot/home/workspace/project/sofware/input`. Package installation was
+explicitly authorized for this session.
+
+## 1. Dependency packages
+
+```
+pkgman install -y cmake boost1.83_devel leveldb_devel marisa_devel \
+  opencc_devel glog_devel gflags_devel gtest_devel xorgproto lua lua_devel
+```
+
+Exit code 0. Log: `raw/pkgman-install.log`.
+`yaml-cpp` has no package in this repository snapshot, so 0.8.0 is built
+from source into `build/deps/prefix` (see scripts/build-librime.sh).
+
+## 2. yaml-cpp 0.8.0 (project-local)
+
+```
+cmake -S build/vendor/yaml-cpp-0.8.0 -B build/deps/yaml-cpp \
+  -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$PWD/build/deps/prefix \
+  -DYAML_BUILD_SHARED_LIBS=ON -DYAML_CPP_BUILD_TESTS=OFF \
+  -DYAML_CPP_BUILD_TOOLS=OFF -DYAML_CPP_BUILD_CONTRIB=OFF \
+  -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+cmake --build build/deps/yaml-cpp --parallel 2
+cmake --install build/deps/yaml-cpp
+```
+
+## 3. librime 1.18.0 (unmodified source)
+
+Source tarball SHA-256 recorded in `docs/dependencies.lock`; no source
+patch was applied. Bundled spdlog 1.15.3 is used as required by upstream.
+
+```
+cmake -S build/vendor/librime-1.18.0 -B build/librime \
+  -DCMAKE_INSTALL_PREFIX=$PWD/build/deps/prefix \
+  -DCMAKE_INSTALL_RPATH=$PWD/build/deps/prefix/lib \
+  -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON \
+  -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TEST=ON \
+  -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+  -DCMAKE_PREFIX_PATH=$PWD/build/deps/prefix \
+  -DYamlCpp_INCLUDE_PATH=$PWD/build/deps/prefix/include \
+  -DYamlCpp_LIBRARY=$PWD/build/deps/prefix/lib/libyaml-cpp.so \
+  -DBoost_INCLUDE_DIR=/boot/system/develop/headers \
+  -DBoost_LIBRARY_DIRS=/boot/system/develop/lib \
+  -DBoost_LIBRARIES=/boot/system/develop/lib/libboost_regex.so \
+  -DOpencc_DICT_DIR=/boot/system/data/opencc
+cmake --build build/librime --parallel 2
+cmake --install build/librime
+```
+
+Result: build and link succeeded (librime.so.1.18.0, tools, rime_test).
+
+## 4. Upstream tests
+
+```
+ctest --test-dir build/librime -V
+```
+
+One run: **201/201 passed** (`raw/librime-ctest-verbose.log`, 9.8 s).
+
+A later repeat hung in `LoggingTest.FatalFlushesAndAborts` (gtest death
+test using fork in a threaded process). Characterization:
+
+```
+timeout 25 ./rime_test --gtest_filter=LoggingTest.FatalFlushesAndAborts
+# exit 124 (timeout); gtest prints its fork/thread warning
+```
+
+Repeatable run excluding that single death test:
+
+```
+./rime_test --gtest_filter=-LoggingTest.FatalFlushesAndAborts
+# 200 tests from 49 suites, PASSED; 1 disabled
+```
+
+Log: `raw/librime-gtest-filtered.log`. This is recorded as an upstream
+death-test environment limitation, not as a pass for U01.
+
+## 5. Real schema smoke test
+
+Data: rime-prelude, rime-essay, rime-luna-pinyin master snapshots merged
+into `build/data/rime-data`.
+
+```
+./build/cmake/rime_smoke \
+  $PWD/build/data/rime-data $PWD/build/data/user
+```
+
+Output: deployed, selected `luna_pinyin`, keys n/i/space consumed,
+commit `你`, PASS. Log: `raw/rime-smoke.log`.
+
+## 6. Engine service over real IPC
+
+```
+HAIKURIME_SHARED_DATA_DIR=$PWD/build/data/rime-data \
+HAIKURIME_USER_DATA_DIR=$PWD/build/data/user \
+./build/tests/live_ipc ./build/cmake/rime_engine --real
+```
+
+Exit 0: Hello, Activate, keys, commit, Deactivate, Shutdown over the real
+BMessenger transport with librime. Log: `raw/live-real.log`.
+
+## 7. Project build with librime
+
+```
+cmake -S . -B build/cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+  -DHAIKURIME_WITH_RIME=ON -DCMAKE_PREFIX_PATH=$PWD/build/deps/prefix
+cmake --build build/cmake --parallel 2
+ctest --test-dir build/cmake --output-on-failure
+```
+
+Result: add-on, engine (linked to librime.so.1), smoke tool and both test
+suites pass. Logs: `raw/cmake-*.log`.
+
+## Incidents
+
+- The VM crashed once during the session (after 20:50 local time). On
+  restart the git repository, package set and build tree were intact;
+  `build/tests/live_ipc` had been truncated to zero bytes and was
+  rebuilt from source. All results above were re-run after the restart
+  except the single 201/201 ctest run, which is retained as evidence and
+  is reproducible only when the death test does not hang.

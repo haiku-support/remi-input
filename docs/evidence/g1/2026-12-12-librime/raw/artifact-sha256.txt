@@ -1,0 +1,7 @@
+5e2bd4db146634f8f84353077e09789abb921348b6415a5ea1c1a9419e89aa16  build/data/rime-essay.tar.gz
+93903f517e41c4f9b031a9aeecbd373092e1c378e4f2f66afc5ccf85d37adb34  build/data/rime-luna-pinyin.tar.gz
+4a44eadb42817a775d0acc2aa5d64fcc488a6ae9bd1c04a1c561b556d2b574ca  build/data/rime-prelude.tar.gz
+34f18768e01523b31be99e5ed9d7e561ff3f0244e0ba5fbc50ec9b35250767df  build/deps/prefix/lib/librime.so.1.18.0
+a038a45d1a1935311e9624325c0b6f0f5ee7bfabe536fc912b3797ecac7af20e  build/cmake/rime_engine
+39707672f5539a62c659bcbb031a550691f18ac06e6df92cb2f0e92bd479337f  build/cmake/rime_smoke
+2b4dbec27de17d213939d5ea2c3662b0dd787f89357d548db2168bf6146c8783  build/cmake/RimeMethod.so

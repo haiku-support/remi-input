@@ -41,12 +41,26 @@ target_include_directories(haikurime_common PUBLIC
 	${CMAKE_CURRENT_SOURCE_DIR}/vendor/librime/include)
 
 if(HAIKURIME_WITH_RIME)
-	find_package(PkgConfig REQUIRED)
-	pkg_check_modules(RIME REQUIRED IMPORTED_TARGET rime)
 	target_compile_definitions(haikurime_common PUBLIC
 		HAIKURIME_HAVE_RIME=1)
 	target_sources(haikurime_common PRIVATE src/engine/RimeAdapter.cpp)
-	target_link_libraries(haikurime_common PUBLIC PkgConfig::RIME)
+
+	# librime 1.18 installs a CMake config but no rime.pc; prefer pkg-config
+	# when a distribution provides it, otherwise use the installed headers
+	# and shared library directly.
+	find_package(PkgConfig QUIET)
+	if(PkgConfig_FOUND)
+		pkg_check_modules(RIME QUIET IMPORTED_TARGET rime)
+	endif()
+	if(RIME_FOUND)
+		target_link_libraries(haikurime_common PUBLIC PkgConfig::RIME)
+	else()
+		find_path(RIME_INCLUDE_DIR rime_api.h REQUIRED)
+		find_library(RIME_LIBRARY NAMES rime REQUIRED)
+		target_include_directories(haikurime_common PUBLIC
+			${RIME_INCLUDE_DIR})
+		target_link_libraries(haikurime_common PUBLIC ${RIME_LIBRARY})
+	endif()
 endif()
 
 if(CMAKE_SYSTEM_NAME STREQUAL "Haiku")
@@ -70,6 +84,11 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Haiku")
 		haikurime_platform be)
 endif()
 
+if(HAIKURIME_WITH_RIME)
+	add_executable(rime_smoke tools/rime_smoke.cpp)
+	target_link_libraries(rime_smoke PRIVATE haikurime_common)
+endif()
+
 if(HAIKURIME_BUILD_TESTS)
 	enable_testing()
 
@@ -86,6 +105,7 @@ if(HAIKURIME_BUILD_TESTS)
 		add_executable(haiku_tests
 			tests/test_main.cpp
 			tests/haiku/test_protocol.cpp)
+		target_include_directories(haiku_tests PRIVATE tests)
 		target_link_libraries(haiku_tests PRIVATE haikurime_platform be)
 		add_test(NAME haiku_protocol COMMAND haiku_tests)
 	endif()

@@ -3,10 +3,12 @@
 ## Current verified environment
 
 - Haiku R1~beta6 `hrev59866+101`, x86_64
-- g++ 15.3.0, GNU Make 4.4.1
-- cmake and haikuporter are **not installed**; no packages were installed
-  during this run
-- All builds and tests write only below this project directory
+- g++ 15.3.0, GNU Make 4.4.1, CMake 4.5.0
+- Installed with `pkgman install -y`: cmake, boost 1.83,
+  leveldb 1.23, marisa 0.2.6, opencc 1.1.4, glog 0.7.1, gflags 2.2.2,
+  gtest 1.17.0, lua 5.4.9, xorgproto 2022.2
+- yaml-cpp 0.8.0 and librime 1.18.0 are built below `build/` only
+- haikuporter is still missing; no HPKG exists yet
 
 ## Local build (works today)
 
@@ -32,27 +34,36 @@ add-on exports `instantiate_input_method`. Last run: exit 0 (see
 Note: `BInputServerMethod` symbols are intentionally undefined in the
 add-on; input_server provides them at load time, exactly like BeCJK.
 
-## CMake build (not executed here)
-
-The canonical build is CMake:
+## librime + real CMake build
 
 ```sh
-cmake -S . -B build/haiku -DCMAKE_BUILD_TYPE=RelWithDebInfo
-cmake --build build/haiku --parallel 2
-ctest --test-dir build/haiku --output-on-failure
+scripts/build-librime.sh
+cmake -S . -B build/cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo   -DHAIKURIME_WITH_RIME=ON -DCMAKE_PREFIX_PATH=$PWD/build/deps/prefix
+cmake --build build/cmake --parallel 2
+ctest --test-dir build/cmake --output-on-failure
 ```
 
-It was not run because cmake is missing. Do not record it as passing until
-it has been executed with the real toolchain.
+`scripts/build-librime.sh` downloads and verifies the pinned tarballs,
+builds yaml-cpp 0.8.0 locally, copies the bundled spdlog 1.15.3 into the
+librime tree, configures/builds unmodified librime 1.18.0 and installs it
+into `build/deps/prefix`.
+
+Verified upstream result: `ctest --test-dir build/librime -V` passed
+201/201 once. A repeat hung in the gtest death test
+`LoggingTest.FatalFlushesAndAborts`; the other 200 tests pass with
+`--gtest_filter=-LoggingTest.FatalFlushesAndAborts`. This upstream
+fork/death-test limitation must be approved or fixed before U01.
+
+Real-engine smoke (luna_pinyin data): `rime_smoke` commits `你`; the live
+IPC test `live_ipc <rime_engine> --real` also passes.
 
 ## Enabling the real engine
 
-`HAIKURIME_WITH_RIME=ON` makes `RimeAdapter.cpp` compile and links
-`librime` through `pkg-config rime`. It requires the fixed dependency set
-in `docs/dependencies.lock` and has not been attempted. Without it the
-service builds an `UnavailableEngine` and the add-on passes every key
-through; that is an honest "engine not available" state, not a fake
-success.
+`HAIKURIME_WITH_RIME=ON` compiles `RimeAdapter.cpp` and links librime.
+librime 1.18 installs a CMake config but no `rime.pc`, so the project
+falls back to `find_path`/`find_library`. Without the option the service
+builds an `UnavailableEngine` and every key passes through; that is an
+honest "engine not available" state, not a fake success.
 
 ## Not implemented yet
 

@@ -9,7 +9,7 @@ not a pass. No feature is claimed complete until it has target evidence in
 | ID | Feature | Status | Evidence / gap |
 |---|---|---|---|
 | F01 | input_server registration, activation, coexistence, English passthrough | not_run | add-on compiles; never loaded |
-| F02 | full pinyin, abbreviations, sentences, learning | not_run | requires librime build |
+| F02 | full pinyin, abbreviations, sentences, learning | not_run | luna_pinyin smoke commits `你`; no session/app integration or learning UAT |
 | F03 | double pinyin, Wubi, OpenCC, punctuation | not_run | requires schemas/Lua/OpenCC |
 | F04 | inline preedit, selection, paging, candidate click | not_run | state machine + protocol tests only |
 | F05 | schema menu, options, custom key bindings | not_run | not implemented |
@@ -23,7 +23,7 @@ not a pass. No feature is claimed complete until it has target evidence in
 
 | Item | Status | Note |
 |---|---|---|
-| 朙月拼音 | not_run | not built |
+| 朙月拼音 | partial | deployed from source data; `ni` + space commits `你` in the smoke test |
 | 雾凇拼音 + Lua | not_run | Lua plugin not built |
 | 小鹤双拼 | not_run | not built |
 | 五笔 | not_run | not built |
@@ -56,7 +56,7 @@ has been driven through this add-on.
 | Gate | Status |
 |---|---|
 | G0 dependency/target lock | partial: environment and protocol sources pinned; package set incomplete |
-| G1 librime build + CLI | not_run |
+| G1 librime build + tests | pass (project-local, unmodified 1.18.0; 201/201 once, 1 death test flaky) | `docs/evidence/g1/2026-12-12-librime/` |
 | G2 system protocol | not_run |
 | G3 daily features | not_run |
 | G4 productization | not_run |

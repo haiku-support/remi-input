@@ -3,14 +3,14 @@
 Rime (中州韵) input method for Haiku, implemented as a native
 `BInputServerMethod` add-on with an out-of-process engine service.
 
-> **Status: experimental skeleton, not usable for daily input yet.**
-> The portable core, the native method add-on, the IPC protocol and the
-> engine service skeleton build and pass their own tests on Haiku
-> x86_64 (hrev59866+101). The real librime engine is **not built or
-> tested** on this machine: cmake and the librime dependency set are not
-> installed. Nothing in this tree has been validated against a real
-> input_server or real applications yet. Do not install this add-on on a
-> working system. See `docs/evidence/` for what was actually executed.
+> **Status: experimental, not usable for daily input yet.**
+> The portable core, native add-on, IPC protocol and engine service build
+> and pass their own tests on Haiku x86_64 (hrev59866+101). librime 1.18.0
+> now builds unmodified on this machine, its upstream suite passes (201/201
+> in one run; 200/200 excluding one flaky gtest death test), and the real
+> engine codes Chinese through the IPC service. **Nothing has been loaded
+> into a real input_server or real applications yet.** Do not install this
+> add-on on a working system. See `docs/evidence/` for what was executed.
 
 ## What exists
 
@@ -37,13 +37,17 @@ Rime (中州韵) input method for Haiku, implemented as a native
 ## Build and test (current machine)
 
 ```sh
-make test
+scripts/build-librime.sh        # project-local librime + yaml-cpp
+cmake -S . -B build/cmake -DHAIKURIME_WITH_RIME=ON   -DCMAKE_PREFIX_PATH=$PWD/build/deps/prefix
+cmake --build build/cmake --parallel 2
+ctest --test-dir build/cmake --output-on-failure
+
+make test                       # dependency-free fallback build
 ```
 
-This builds inside `build/` only. It produces `build/RimeMethod.so`,
-`build/rime_engine` and runs both test suites. The canonical CMake build
-(`CMakeLists.txt`) exists but has not been executed on this machine
-because cmake is not installed.
+Everything is written below `build/`. The CMake build (with
+`HAIKURIME_WITH_RIME=ON`) links the project-local librime; the Makefile
+build remains the portable fallback without librime.
 
 ## Layout
 

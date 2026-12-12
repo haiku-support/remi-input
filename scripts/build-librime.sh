@@ -40,7 +40,7 @@ check_sha() {
 }
 
 if [ ! -f "$vendor/librime-$librime_version.tar.gz" ]; then
-	curl -fL "https://github.com/rime/librime/archive/refs/tags/$librime_version.tar.gz" \
+	curl -fL "https://codeload.github.com/rime/librime/tar.gz/refs/tags/$librime_version" \
 		-o "$vendor/librime-$librime_version.tar.gz"
 fi
 check_sha "$vendor/librime-$librime_version.tar.gz" "$librime_sha"
@@ -93,6 +93,9 @@ opencc_dict=/boot/system/data/opencc
 
 cmake -S "$vendor/librime-$librime_version" -B build/librime \
 	-DCMAKE_BUILD_TYPE=Release \
+	-DCMAKE_INSTALL_PREFIX="$prefix" \
+	-DCMAKE_INSTALL_RPATH="$prefix/lib" \
+	-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON \
 	-DBUILD_SHARED_LIBS=ON \
 	-DBUILD_TEST=ON \
 	-DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
@@ -105,8 +108,11 @@ cmake -S "$vendor/librime-$librime_version" -B build/librime \
 	-DOpencc_DICT_DIR="$opencc_dict"
 
 cmake --build build/librime --parallel 2
+cmake --install build/librime
 
 echo
-echo "librime built below build/librime."
-echo "Run the upstream tests with:"
+echo "librime built and installed into $prefix."
+echo "Upstream tests (the death test may hang on Haiku):"
 echo "  ctest --test-dir build/librime --output-on-failure"
+echo "  build/librime/test/rime_test"
+echo "    --gtest_filter=-LoggingTest.FatalFlushesAndAborts"

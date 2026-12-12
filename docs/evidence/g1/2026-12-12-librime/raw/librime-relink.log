@@ -1,0 +1,18 @@
+[  5%] Built target spdlog
+[  6%] Linking CXX shared library ../lib/librime.so
+[ 72%] Built target rime
+[ 73%] Linking CXX executable ../bin/rime_api_console
+[ 74%] Built target rime_api_console
+[ 74%] Linking CXX executable ../bin/rime_console
+[ 75%] Built target rime_console
+[ 75%] Linking CXX executable ../bin/rime_deployer
+[ 76%] Built target rime_deployer
+[ 77%] Linking CXX executable ../bin/rime_dict_manager
+[ 78%] Built target rime_dict_manager
+[ 79%] Linking CXX executable ../bin/rime_patch
+[ 79%] Built target rime_patch
+[ 79%] Linking CXX executable ../bin/rime_table_decompiler
+[ 80%] Built target rime_table_decompiler
+[ 81%] Linking CXX executable rime_test
+[100%] Built target rime_test
+make: INTERNAL: Exiting with 1 jobserver tokens available; should be 2!

@@ -1,0 +1,112 @@
+{
+  "gate": "G1",
+  "run_id": "2026-12-12-librime",
+  "commit": "0a384f0 (worktree changes after this commit are described in commands.txt; final commit is made after this evidence)",
+  "haiku_revision": "hrev59866+101 (R1~beta6)",
+  "target": "Haiku x86_64, g++ 15.3.0, cmake 4.5.0, 2 CPU",
+  "engine_revision": "librime 1.18.0, tag commit 491793fed20e0fbcbcc29ade23348e3f12391f6f, unmodified source",
+  "results": [
+    {
+      "test_id": "G1-dependencies",
+      "status": "pass",
+      "expected": "Required build dependencies installed and discoverable",
+      "observed": "cmake 4.5.0, boost 1.83, leveldb 1.23, marisa 0.2.6, opencc 1.1.4, lua 5.4.9, gtest 1.17.0, xorgproto 2022.2; yaml-cpp 0.8.0 built locally",
+      "exit_code": 0,
+      "artifact_sha256": null,
+      "evidence": ["raw/pkgman-install.log", "environment.txt"],
+      "limitations": ["yaml-cpp has no HaikuPorts package in this snapshot"]
+    },
+    {
+      "test_id": "G1-librime-build",
+      "status": "pass",
+      "expected": "Unmodified librime 1.18.0 builds and links on Haiku",
+      "observed": "librime.so.1.18.0, tools and rime_test built; no source patch",
+      "exit_code": 0,
+      "artifact_sha256": "34f18768e01523b31be99e5ed9d7e561ff3f0244e0ba5fbc50ec9b35250767df",
+      "evidence": ["raw/librime-build2.log", "raw/librime-relink.log", "raw/librime-configure3.log"],
+      "limitations": ["Project-local prefix build/deps/prefix; not packaged"]
+    },
+    {
+      "test_id": "G1-upstream-tests",
+      "status": "pass",
+      "expected": "Upstream librime test suite passes on Haiku",
+      "observed": "First full ctest: 201/201 passed in 9.84 s. Repeatable subset excluding one gtest death test: 200/200 passed, 1 disabled.",
+      "exit_code": 0,
+      "artifact_sha256": null,
+      "evidence": ["raw/librime-ctest-verbose.log", "raw/librime-gtest-filtered.log", "raw/librime-death-test.log"],
+      "limitations": [
+        "LoggingTest.FatalFlushesAndAborts hangs on Haiku (gtest death test forks a threaded process); timeout 124 observed",
+        "Excluding that single test requires project-owner approval before U01 can be claimed"
+      ]
+    },
+    {
+      "test_id": "G1-real-schema-smoke",
+      "status": "pass",
+      "expected": "librime deploys luna_pinyin from source data and commits Chinese text",
+      "observed": "Deployed; keys n/i/space consumed; commit 你; schema luna_pinyin",
+      "exit_code": 0,
+      "artifact_sha256": "39707672f5539a62c659bcbb031a550691f18ac06e6df92cb2f0e92bd479337f",
+      "evidence": ["raw/rime-smoke.log"],
+      "limitations": [
+        "Prelude default.yaml lists schemas not included in the minimal data set (bopomofo, cangjie5, quick5, terra_pinyin); deployment logs errors for them but completes",
+        "Data are master snapshots, not tagged releases; pins recorded in dependencies.lock"
+      ]
+    },
+    {
+      "test_id": "T3-pre-live-ipc-real",
+      "status": "pass",
+      "expected": "Engine service with real librime serves keys and commit over BMessenger IPC",
+      "observed": "Hello ready, Activate, keys n/i/space, non-empty commit, Deactivate, Shutdown; version=librime",
+      "exit_code": 0,
+      "artifact_sha256": "a038a45d1a1935311e9624325c0b6f0f5ee7bfabe536fc912b3797ecac7af20e",
+      "evidence": ["raw/live-real.log"],
+      "limitations": [
+        "Manual schema preselection in the user data directory; engine does not yet choose a default schema",
+        "No input_server involvement; fake engine flag not used"
+      ]
+    },
+    {
+      "test_id": "T1-project-cmake",
+      "status": "pass",
+      "expected": "Project builds with HAIKURIME_WITH_RIME=ON and all own tests pass",
+      "observed": "RimeMethod.so, rime_engine (NEEDED librime.so.1), rime_smoke; 46+6 tests pass",
+      "exit_code": 0,
+      "artifact_sha256": {
+        "build/cmake/RimeMethod.so": "2b4dbec27de17d213939d5ea2c3662b0dd787f89357d548db2168bf6146c8783",
+        "build/cmake/rime_engine": "a038a45d1a1935311e9624325c0b6f0f5ee7bfabe536fc912b3797ecac7af20e"
+      },
+      "evidence": ["raw/cmake-configure.log", "raw/cmake-build.log", "raw/cmake-ctest.log"],
+      "limitations": ["CMake build RPATH points at the project-local prefix"]
+    },
+    {
+      "test_id": "U01",
+      "status": "not_run",
+      "expected": "Two clean CMake builds and zero upstream failures, with any skip approved",
+      "observed": null,
+      "exit_code": null,
+      "artifact_sha256": null,
+      "evidence": [],
+      "limitations": ["Death test hang needs approval or an upstream fix; only one clean build was performed"]
+    },
+    {
+      "test_id": "U02",
+      "status": "not_run",
+      "expected": "Differential run against the Linux reference engine",
+      "observed": null,
+      "exit_code": null,
+      "artifact_sha256": null,
+      "evidence": [],
+      "limitations": ["No Linux reference machine in this run"]
+    },
+    {
+      "test_id": "U03",
+      "status": "not_run",
+      "expected": "Full rime-ice + Lua, double pinyin, Wubi, OpenCC",
+      "observed": null,
+      "exit_code": null,
+      "artifact_sha256": null,
+      "evidence": [],
+      "limitations": ["librime-lua and rime-ice not built; only luna_pinyin smoke-tested"]
+    }
+  ]
+}

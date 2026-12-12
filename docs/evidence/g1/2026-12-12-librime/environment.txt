@@ -1,0 +1,29 @@
+# G1 environment (2026-12-12T13:29:04Z)
+
+Haiku shredder R1~beta6 hrev59866+101 Nov 13 2026 16:49 x86_64 x86_64 Haiku
+
+c++ (2026_10_11) 15.3.0
+cmake version 4.5.0
+GNU Make 4.4.1
+
+Installed packages:
+boost1.83-1.83.0-5-x86_64.hpkg
+cmake-4.5.0-1-x86_64.hpkg
+gflags-2.2.2-2-x86_64.hpkg
+glog-0.7.1-1-x86_64.hpkg
+gtest-1.17.0-1-x86_64.hpkg
+leveldb-1.23-2-x86_64.hpkg
+lua-5.4.9-1-x86_64.hpkg
+marisa-0.2.6-2-x86_64.hpkg
+opencc-1.1.4-2-x86_64.hpkg
+xorgproto-2022.2-1-any.hpkg
+
+librime build:
+  tag 1.18.0, commit 491793fed20e0fbcbcc29ade23348e3f12391f6f
+  tarball sha256 5768b3ac14b9b033891771d48d78fdb399860672cb864a937c5a1050068ab72c
+  project-local prefix build/deps/prefix
+
+Data (master snapshots, merged into build/data/rime-data):
+  rime-prelude      cdda3e9a58eb8e980004c69daecd7692df48c02b
+  rime-essay        d66bbe56e9a48dc54032fc6bbb514fb9a805b603
+  rime-luna-pinyin  84685a7e7793e43278ca29368977b79d74d37a03

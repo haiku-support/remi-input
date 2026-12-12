@@ -1,0 +1,13 @@
+initializing librime...
+librime ready: librime
+deploying...
+[2026-12-12 21:10:38.363] [rime.haikurime-smoke] [error] [deployment_tasks.cc:217] missing input schema: bopomofo
+[2026-12-12 21:10:38.365] [rime.haikurime-smoke] [error] [deployment_tasks.cc:217] missing input schema: cangjie5
+[2026-12-12 21:10:38.366] [rime.haikurime-smoke] [error] [deployment_tasks.cc:217] missing input schema: quick5
+[2026-12-12 21:10:38.367] [rime.haikurime-smoke] [error] [deployment_tasks.cc:217] missing input schema: terra_pinyin
+deployed
+selected schema: luna_pinyin
+key 110: consumed=1 commit=(none) preedit=n
+key 105: consumed=1 commit=(none) preedit=ni
+key 32: consumed=1 commit=你 preedit=
+PASS: commit=你 schema=luna_pinyin

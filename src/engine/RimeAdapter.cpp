@@ -107,11 +107,6 @@ RimeAdapter::Initialize(std::string* version)
 	api->initialize(&fApi->traits);
 	fInitialized = true;
 	fGeneration++;
-
-	Error error = CreateSession(&fSessionToken);
-	if (error != Error::kOk)
-		return error;
-
 	fReady = true;
 	if (version != NULL) {
 #ifdef RIME_VERSION
@@ -270,6 +265,22 @@ RimeAdapter::ProcessKey(uint64_t sessionToken, uint32_t sequence,
 		|| result->commit.size() > limits::kMaxCommitBytes) {
 		result->hasCommit = false;
 		result->commit.clear();
+		return Error::kEngineError;
+	}
+	return Error::kOk;
+}
+
+
+Error
+RimeAdapter::SelectSchema(const std::string& schemaId)
+{
+	if (fApi == NULL || fApi->api == NULL || fSessionId == 0)
+		return Error::kUnavailable;
+	RimeApi* api = fApi->api;
+	if (!RIME_API_AVAILABLE(api, select_schema))
+		return Error::kUnavailable;
+	if (!api->select_schema(fSessionId, schemaId.c_str())) {
+		fLastError = "select_schema failed";
 		return Error::kEngineError;
 	}
 	return Error::kOk;

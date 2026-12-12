@@ -56,6 +56,8 @@ public:
 	Error ProcessKey(uint64_t sessionToken, uint32_t sequence,
 		const KeyEvent& key, EngineResult* result) override;
 
+	Error SelectSchema(const std::string& schemaId);
+
 	/*! Deployment/synchronisation must be invoked only while no session is
 		active (the coordinator enforces this). */
 	Error Deploy(bool fullCheck);

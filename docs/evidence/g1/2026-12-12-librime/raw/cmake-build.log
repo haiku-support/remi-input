@@ -1,0 +1,110 @@
+[  3%] Building CXX object CMakeFiles/haikurime_common.dir/src/common/Types.cpp.o
+[  7%] Building CXX object CMakeFiles/haikurime_common.dir/src/common/Utf8.cpp.o
+[ 15%] Building CXX object CMakeFiles/haikurime_common.dir/src/platform/haiku/KeyMapper.cpp.o
+[ 11%] Building CXX object CMakeFiles/haikurime_common.dir/src/common/Wire.cpp.o
+[ 19%] Building CXX object CMakeFiles/haikurime_common.dir/src/platform/haiku/Composition.cpp.o
+[ 23%] Building CXX object CMakeFiles/haikurime_common.dir/src/ipc/EngineClient.cpp.o
+[ 26%] Building CXX object CMakeFiles/haikurime_common.dir/src/engine/EngineCore.cpp.o
+[ 30%] Building CXX object CMakeFiles/haikurime_common.dir/src/engine/FakeEngine.cpp.o
+[ 34%] Building CXX object CMakeFiles/haikurime_common.dir/src/engine/RimeAdapter.cpp.o
+[ 38%] Linking CXX static library libhaikurime_common.a
+[ 38%] Built target haikurime_common
+[ 46%] Building CXX object CMakeFiles/portable_tests.dir/tests/test_main.cpp.o
+[ 42%] Building CXX object CMakeFiles/haikurime_platform.dir/src/platform/haiku/Protocol.cpp.o
+[ 53%] Building CXX object CMakeFiles/haikurime_platform.dir/src/platform/haiku/LocalTransport.cpp.o
+[ 57%] Linking CXX static library libhaikurime_platform.a
+[ 57%] Built target haikurime_platform
+[ 50%] Building CXX object CMakeFiles/portable_tests.dir/tests/test_common.cpp.o
+[ 61%] Building CXX object CMakeFiles/rime_method.dir/src/platform/haiku/MethodAddOn.cpp.o
+[ 69%] Linking CXX shared module RimeMethod.so
+[ 69%] Built target rime_method
+[ 65%] Building CXX object CMakeFiles/portable_tests.dir/tests/test_keymapper.cpp.o
+[ 73%] Building CXX object CMakeFiles/rime_engine.dir/src/engine/EngineService.cpp.o
+[ 80%] Linking CXX executable rime_engine
+[ 80%] Built target rime_engine
+[ 76%] Building CXX object CMakeFiles/portable_tests.dir/tests/test_composition.cpp.o
+[ 88%] Building CXX object CMakeFiles/haiku_tests.dir/tests/test_main.cpp.o
+[ 92%] Building CXX object CMakeFiles/haiku_tests.dir/tests/haiku/test_protocol.cpp.o
+/boot/home/workspace/project/sofware/input/tests/haiku/test_protocol.cpp:8:10: fatal error: TestHarness.h: No such file or directory
+    8 | #include "TestHarness.h"
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+make[2]: *** [CMakeFiles/haiku_tests.dir/build.make:96: CMakeFiles/haiku_tests.dir/tests/haiku/test_protocol.cpp.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:268: CMakeFiles/haiku_tests.dir/all] Error 2
+make[1]: *** Waiting for unfinished jobs....
+[ 84%] Building CXX object CMakeFiles/portable_tests.dir/tests/test_ipc.cpp.o
+[ 96%] Linking CXX executable portable_tests
+[ 96%] Built target portable_tests
+make: *** [Makefile:149: all] Error 2
+-- Configuring done (0.1s)
+-- Generating done (0.2s)
+-- Build files have been written to: /boot/home/workspace/project/sofware/input/build/cmake
+[ 38%] Built target haikurime_common
+[ 50%] Built target haikurime_platform
+[ 73%] Built target portable_tests
+[ 80%] Built target rime_method
+[ 88%] Built target rime_engine
+[ 96%] Building CXX object CMakeFiles/haiku_tests.dir/tests/test_main.cpp.o
+[ 92%] Building CXX object CMakeFiles/haiku_tests.dir/tests/haiku/test_protocol.cpp.o
+[100%] Linking CXX executable haiku_tests
+[100%] Built target haiku_tests
+[ 35%] Built target haikurime_common
+[ 50%] Built target haikurime_platform
+[ 53%] Linking CXX executable portable_tests
+[ 71%] Built target portable_tests
+[ 39%] Building CXX object CMakeFiles/rime_smoke.dir/tools/rime_smoke.cpp.o
+[ 75%] Linking CXX executable haiku_tests
+[ 85%] Built target haiku_tests
+[ 78%] Linking CXX executable rime_smoke
+[ 85%] Built target rime_smoke
+[ 89%] Linking CXX shared module RimeMethod.so
+[ 96%] Built target rime_method
+[ 92%] Linking CXX executable rime_engine
+[100%] Built target rime_engine
+[  3%] Building CXX object CMakeFiles/haikurime_common.dir/src/engine/RimeAdapter.cpp.o
+[  7%] Linking CXX static library libhaikurime_common.a
+[ 35%] Built target haikurime_common
+[ 46%] Built target haikurime_platform
+[ 50%] Building CXX object CMakeFiles/rime_smoke.dir/tools/rime_smoke.cpp.o
+/boot/home/workspace/project/sofware/input/tools/rime_smoke.cpp: In function 'int main(int, char**)':
+/boot/home/workspace/project/sofware/input/tools/rime_smoke.cpp:74:24: error: 'class haikurime::RimeAdapter' has no member named 'SelectSchema'
+   74 |         error = engine.SelectSchema(schema);
+      |                        ^~~~~~~~~~~~
+make[2]: *** [CMakeFiles/rime_smoke.dir/build.make:82: CMakeFiles/rime_smoke.dir/tools/rime_smoke.cpp.o] Error 1
+[ 53%] Linking CXX executable portable_tests
+make[1]: *** [CMakeFiles/Makefile2:238: CMakeFiles/rime_smoke.dir/all] Error 2
+make[1]: *** Waiting for unfinished jobs....
+[ 71%] Built target portable_tests
+make: *** [Makefile:149: all] Error 2
+[  3%] Building CXX object CMakeFiles/haikurime_common.dir/src/engine/RimeAdapter.cpp.o
+[  7%] Linking CXX static library libhaikurime_common.a
+[ 35%] Built target haikurime_common
+[ 46%] Built target haikurime_platform
+[ 53%] Linking CXX executable portable_tests
+[ 71%] Built target portable_tests
+[ 50%] Building CXX object CMakeFiles/rime_smoke.dir/tools/rime_smoke.cpp.o
+[ 78%] Linking CXX executable rime_smoke
+/boot/system/develop/tools/bin/../lib/gcc/x86_64-unknown-haiku/15.3.0/../../../../x86_64-unknown-haiku/bin/ld: CMakeFiles/rime_smoke.dir/tools/rime_smoke.cpp.o: in function `main':
+/boot/home/workspace/project/sofware/input/tools/rime_smoke.cpp:74:(.text.startup+0x24a): undefined reference to `haikurime::RimeAdapter::SelectSchema(std::string const&)'
+collect2: error: ld returned 1 exit status
+make[2]: *** [CMakeFiles/rime_smoke.dir/build.make:105: rime_smoke] Error 1
+make[1]: *** [CMakeFiles/Makefile2:238: CMakeFiles/rime_smoke.dir/all] Error 2
+make[1]: *** Waiting for unfinished jobs....
+[ 75%] Linking CXX executable haiku_tests
+[ 85%] Built target haiku_tests
+make: *** [Makefile:149: all] Error 2
+[  3%] Building CXX object CMakeFiles/haikurime_common.dir/src/engine/RimeAdapter.cpp.o
+[  7%] Linking CXX static library libhaikurime_common.a
+[ 35%] Built target haikurime_common
+[ 46%] Built target haikurime_platform
+[ 50%] Linking CXX executable rime_smoke
+[ 57%] Built target rime_smoke
+[ 53%] Linking CXX executable portable_tests
+[ 75%] Built target portable_tests
+[ 82%] Linking CXX shared module RimeMethod.so
+[ 78%] Linking CXX executable haiku_tests
+[ 85%] Built target rime_method
+[ 92%] Built target haiku_tests
+[ 96%] Building CXX object CMakeFiles/rime_engine.dir/src/engine/EngineService.cpp.o
+[100%] Linking CXX executable rime_engine
+[100%] Built target rime_engine

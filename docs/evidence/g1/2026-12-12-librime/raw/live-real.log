@@ -1,0 +1,7 @@
+live_ipc: starting real engine process
+live_ipc: engine registered; hello
+live_ipc: activate
+live_ipc: commit
+live_ipc: shutdown
+live_ipc: engine exited
+live_ipc PASS: generation=1 session=1 version=librime
