@@ -54,6 +54,28 @@ EngineCore::SelectSchema(const std::string& schemaId)
 }
 
 
+Error
+EngineCore::Deploy(bool fullCheck)
+{
+	if (!IsReady())
+		return Error::kUnavailable;
+	Error error = fEngine.Deploy(fullCheck);
+	fSessionToken = 0;
+	return error;
+}
+
+
+Error
+EngineCore::SyncUserData()
+{
+	if (!IsReady())
+		return Error::kUnavailable;
+	Error error = fEngine.SyncUserData();
+	fSessionToken = 0;
+	return error;
+}
+
+
 bool
 EngineCore::TakeAnchor(wire::Anchor* anchor)
 {

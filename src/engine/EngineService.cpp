@@ -11,6 +11,9 @@
 #include <Application.h>
 #include <FindDirectory.h>
 #include <Handler.h>
+#include <filesystem>
+#include <chrono>
+#include <ctime>
 #include <Looper.h>
 #include <Message.h>
 #include <Path.h>
@@ -174,6 +177,51 @@ public:
 };
 
 
+static Error
+BackupUserData()
+{
+	const RimePaths paths = MakeRimePaths();
+	const std::filesystem::path source(paths.userDataDir);
+	if (!std::filesystem::is_directory(source))
+		return Error::kIoError;
+	const std::filesystem::path backupRoot =
+		std::filesystem::path(paths.userDataDir).parent_path() / "backups";
+	std::error_code ec;
+	std::filesystem::create_directories(backupRoot, ec);
+	if (ec)
+		return Error::kIoError;
+	char stamp[32];
+	const std::time_t now = std::time(NULL);
+	std::strftime(stamp, sizeof(stamp), "%Y%m%d-%H%M%S", std::localtime(&now));
+	const std::filesystem::path destination = backupRoot / stamp;
+	std::filesystem::create_directories(destination, ec);
+	if (ec)
+		return Error::kIoError;
+	for (std::filesystem::recursive_directory_iterator it(source, ec), end;
+			!ec && it != end; it.increment(ec)) {
+		const std::filesystem::path relative =
+			std::filesystem::relative(it->path(), source, ec);
+		if (ec)
+			return Error::kIoError;
+		const std::string first = relative.begin() != relative.end()
+			? relative.begin()->string() : std::string();
+		if (first == "build" || first == "logs")
+			continue;
+		const std::filesystem::path target = destination / relative;
+		if (it->is_directory()) {
+			std::filesystem::create_directories(target, ec);
+		} else if (it->is_regular_file()) {
+			std::filesystem::create_directories(target.parent_path(), ec);
+			std::filesystem::copy_file(it->path(), target,
+				std::filesystem::copy_options::overwrite_existing, ec);
+		}
+		if (ec)
+			return Error::kIoError;
+	}
+	return ec ? Error::kIoError : Error::kOk;
+}
+
+
 class ServiceHandler : public BHandler {
 public:
 	ServiceHandler(Engine& engine, const BMessenger& candidates,
@@ -193,6 +241,8 @@ public:
 	{
 		if (message == NULL)
 			return;
+		fprintf(stderr, "service message %.4s\n",
+			message != NULL ? (char*)&message->what : "null");
 		if (message->what == kMsgMenuRequestSchemas) {
 			std::vector<SchemaInfo> schemas;
 			fCore.GetSchemaList(&schemas);
@@ -202,6 +252,20 @@ public:
 				reply.AddString("name", schemas[i].name.c_str());
 			}
 			message->SendReply(&reply);
+			return;
+		}
+		if (message->what == 'HRpd'
+			|| message->what == 'HRpy'
+			|| message->what == 'HRpk') {
+			Error error = Error::kUnavailable;
+			if (message->what == 'HRpd')
+				error = fCore.Deploy(true);
+			else if (message->what == 'HRpy')
+				error = fCore.SyncUserData();
+			else
+				error = BackupUserData();
+			fprintf(stderr, "prefs maintenance what=%.4s error=%d\n",
+				(char*)&message->what, static_cast<int>(error));
 			return;
 		}
 		if (message->what == kMsgSetOption) {
@@ -472,6 +536,9 @@ public:
 
 	void MessageReceived(BMessage* message) override
 	{
+		fprintf(stderr, "app message %.4s handler=%p\n",
+			message != NULL ? (char*)&message->what : "null",
+			(void*)fHandler);
 		if (message != NULL && message->what == kMsgShowPreferences) {
 			if (fPreferencesWindow == NULL) {
 				fPreferencesWindow = new(std::nothrow)
@@ -490,9 +557,20 @@ public:
 		if (message != NULL && fHandler != NULL
 			&& (message->what == kMsgMenuRequestSchemas
 				|| message->what == kMsgSetOption
+				|| message->what == 'HRpd'
+				|| message->what == 'HRpy'
+				|| message->what == 'HRpk'
 				|| message->what == 'RTsc'
 				|| message->what == kMsgToolbarRequestSchemas)) {
 			fHandler->MessageReceived(message);
+			return;
+		}
+		if (message != NULL && message->what == kMsgPreferencesClosed) {
+			/* The window is already quitting (and will delete itself).
+			   Only forget the pointer; do not call Quit() again. */
+			fPreferencesWindow = NULL;
+			if (fHandler != NULL)
+				fHandler->SetPreferences(BMessenger());
 			return;
 		}
 		if (message != NULL && message->what == kMsgClosePreferences) {

@@ -24,9 +24,13 @@ namespace haikurime {
 
 
 const uint32 kMsgShowPreferences = 'HRps';
+const uint32 kMsgPreferencesClosed = 'HRpX';
 const uint32 kMsgPrefsRequestSchemas = 'HRpq';
 const uint32 kMsgPrefsSchemaList = 'HRpl';
 const uint32 kMsgPrefsSelectSchema = 'HRpc';
+const uint32 kMsgPrefsDeploy = 'HRpd';
+const uint32 kMsgPrefsSync = 'HRpy';
+const uint32 kMsgPrefsBackup = 'HRpk';
 
 
 PreferencesWindow::PreferencesWindow(const BMessenger& engine)
@@ -36,7 +40,6 @@ PreferencesWindow::PreferencesWindow(const BMessenger& engine)
 		B_NOT_ZOOMABLE | B_NOT_RESIZABLE | B_ASYNCHRONOUS_CONTROLS),
 	fEngine(engine),
 	fSchemaButton(NULL),
-	fSchemaMenu(NULL),
 	fStatus(NULL)
 {
 	BStringView* heading = new(std::nothrow) BStringView("heading",
@@ -44,25 +47,34 @@ PreferencesWindow::PreferencesWindow(const BMessenger& engine)
 	BStringView* hint = new(std::nothrow) BStringView("hint",
 		"设置由引擎进程保存；不会直接修改活动用户词典。");
 	fStatus = new(std::nothrow) BStringView("status", "正在读取方案…");
-	fSchemaMenu = new(std::nothrow) BPopUpMenu("方案");
 	fSchemaButton = new(std::nothrow) BButton("选择方案",
 		new BMessage('HRpb'));
-	if (fSchemaMenu != NULL)
-		fSchemaMenu->AddItem(new BMenuItem("加载中", NULL));
 
 	BButton* openUserData = new(std::nothrow) BButton("打开用户目录",
 		new BMessage('HRpo'));
+	BButton* deploy = new(std::nothrow) BButton("重新部署",
+		new BMessage(kMsgPrefsDeploy));
+	BButton* sync = new(std::nothrow) BButton("手动同步",
+		new BMessage(kMsgPrefsSync));
+	BButton* backup = new(std::nothrow) BButton("备份用户数据",
+		new BMessage(kMsgPrefsBackup));
 	BButton* close = new(std::nothrow) BButton("关闭",
 		new BMessage(B_QUIT_REQUESTED));
 
 	if (heading != NULL && hint != NULL && fStatus != NULL
-		&& fSchemaButton != NULL && openUserData != NULL && close != NULL) {
+		&& fSchemaButton != NULL && openUserData != NULL && deploy != NULL
+		&& sync != NULL && backup != NULL && close != NULL) {
 		BLayoutBuilder::Group<>(this, B_VERTICAL, 8)
 			.SetInsets(16, 16, 16, 16)
 			.Add(heading)
 			.Add(hint)
 			.Add(fSchemaButton)
 			.Add(fStatus)
+			.AddGroup(B_HORIZONTAL, 8)
+				.Add(deploy)
+				.Add(sync)
+				.Add(backup)
+				.End()
 			.AddGroup(B_HORIZONTAL, 8)
 				.Add(openUserData)
 				.AddGlue()
@@ -86,14 +98,18 @@ PreferencesWindow::RequestSchemas()
 
 PreferencesWindow::~PreferencesWindow()
 {
-	delete fSchemaMenu;
-	fSchemaMenu = NULL;
 }
 
 
 bool
 PreferencesWindow::QuitRequested()
 {
+	/* BWindow deletes itself after QuitRequested returns. Tell the engine
+	   before that happens so it does not keep a stale window pointer. */
+	if (fEngine.IsValid()) {
+		BMessage closed(kMsgPreferencesClosed);
+		fEngine.SendMessage(&closed);
+	}
 	return true;
 }
 
@@ -106,32 +122,22 @@ PreferencesWindow::MessageReceived(BMessage* message)
 
 	if (message->what == kMsgPrefsSchemaList) {
 		fprintf(stderr, "prefs: schema list received\n");
-		if (fSchemaMenu == NULL)
-			return;
-		while (fSchemaMenu->CountItems() > 0) {
-			BMenuItem* item = fSchemaMenu->RemoveItem(static_cast<int32>(0));
-			delete item;
-		}
+		fSchemas.clear();
 		const char* id = NULL;
 		const char* name = NULL;
-		int32 count = 0;
 		for (int32 i = 0; message->FindString("id", i, &id) == B_OK; i++) {
 			if (message->FindString("name", i, &name) != B_OK)
 				name = id;
-			BMessage select(kMsgPrefsSelectSchema);
-			select.AddString("id", id);
-			BMenuItem* item = new(std::nothrow) BMenuItem(name, &select);
-			if (item != NULL) {
-				fSchemaMenu->AddItem(item);
-				count++;
-			}
+			SchemaEntry entry;
+			entry.id = id;
+			entry.name = name;
+			fSchemas.push_back(entry);
 		}
 		if (fStatus != NULL) {
-			fStatus->SetText(count > 0 ? "选择方案后立即切换到该方案。"
+			fStatus->SetText(!fSchemas.empty()
+				? "选择方案后立即切换到该方案。"
 				: "没有可用方案；请先部署 Rime 数据。");
 		}
-		if (count > 0)
-			fSchemaMenu->ItemAt(0)->SetMarked(true);
 		return;
 	}
 
@@ -148,10 +154,47 @@ PreferencesWindow::MessageReceived(BMessage* message)
 	}
 
 	if (message->what == 'HRpb') {
-		if (fSchemaButton != NULL && fSchemaMenu != NULL) {
-			BPoint where = fSchemaButton->ConvertToScreen(
-				BPoint(0, fSchemaButton->Bounds().bottom + 1));
-			fSchemaMenu->Go(where, true, true, false);
+		if (fSchemaButton == NULL)
+			return;
+		/* The popup is deliberately local: BWindow does not own it, and a
+		   persistent menu made the window destructor double-free it on
+		   this Haiku revision. */
+		BPopUpMenu menu("方案");
+		for (size_t i = 0; i < fSchemas.size(); i++) {
+			BMessage* select = new(std::nothrow) BMessage(
+				kMsgPrefsSelectSchema);
+			if (select == NULL)
+				continue;
+			if (select->AddString("id", fSchemas[i].id.c_str()) != B_OK) {
+				delete select;
+				continue;
+			}
+			BMenuItem* item = new(std::nothrow) BMenuItem(
+				fSchemas[i].name.c_str(), select);
+			if (item == NULL) {
+				delete select;
+				continue;
+			}
+			menu.AddItem(item);
+		}
+		if (menu.CountItems() == 0)
+			return;
+		menu.SetTargetForItems(this);
+		BPoint where = fSchemaButton->ConvertToScreen(
+			BPoint(0, fSchemaButton->Bounds().bottom + 1));
+		menu.Go(where, true, true, false);
+		return;
+	}
+
+	if (message->what == kMsgPrefsDeploy
+		|| message->what == kMsgPrefsSync
+		|| message->what == kMsgPrefsBackup) {
+		BMessage request(message->what);
+		fEngine.SendMessage(&request);
+		if (fStatus != NULL) {
+			fStatus->SetText(message->what == kMsgPrefsDeploy
+				? "正在重新部署…" : (message->what == kMsgPrefsSync
+					? "正在同步…" : "正在创建备份…"));
 		}
 		return;
 	}

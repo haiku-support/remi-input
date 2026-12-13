@@ -300,6 +300,7 @@ RimeMethod::RimeMethod()
 		fHeldKeys[i] = 0;
 		fHeldCounts[i] = 0;
 	}
+	LogKey("addon constructed name=%s\n", HAIKURIME_METHOD_NAME);
 }
 
 
@@ -314,6 +315,7 @@ RimeMethod::InitCheck()
 {
 	/* Constructing the add-on must not deploy dictionaries, load Lua or
 	   block on the engine service. */
+	LogKey("addon InitCheck\n");
 	return B_OK;
 }
 
@@ -665,6 +667,10 @@ RimeMethod::SelectCandidate(int32 pageNumber, int32 index)
 	}
 	std::vector<haikurime::haiku::Action> actions
 		= fComposition.ApplyEngineResult(generation, result);
+	LogKey("select candidate page=%d index=%d consumed=%d commit=%d "
+		"actions=%zu\n", static_cast<int>(pageNumber),
+		static_cast<int>(index), result.consumed ? 1 : 0,
+		result.hasCommit ? 1 : 0, actions.size());
 	if (!_EnqueueActions(actions))
 		_AbortTransaction();
 }
@@ -1025,6 +1031,7 @@ RimeMethod::_ClearHeldKeys()
 		fHeldKeys[i] = 0;
 		fHeldCounts[i] = 0;
 	}
+	LogKey("addon constructed name=%s\n", HAIKURIME_METHOD_NAME);
 }
 
 

@@ -32,6 +32,8 @@ public:
 	Error SetOption(const std::string& name, bool value);
 	Error GetSchemaList(std::vector<SchemaInfo>* schemas);
 	Error SelectSchema(const std::string& schemaId);
+	Error Deploy(bool fullCheck);
+	Error SyncUserData();
 
 	/*! Handles one decoded request and fills a reply. |shouldQuit| is set
 		for a clean shutdown request. Never throws. */

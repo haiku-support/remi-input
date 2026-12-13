@@ -52,6 +52,11 @@ public:
 
 	virtual Error GetSchemaList(std::vector<SchemaInfo>* schemas) = 0;
 	virtual Error SelectSchema(const std::string& schemaId) = 0;
+
+	/*! Maintenance is serialized with all other engine calls. The adapter
+		must close its session before rebuilding or syncing user data. */
+	virtual Error Deploy(bool fullCheck) { (void)fullCheck; return Error::kUnavailable; }
+	virtual Error SyncUserData() { return Error::kUnavailable; }
 };
 
 

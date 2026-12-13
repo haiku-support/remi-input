@@ -1,0 +1,5 @@
+run: 2026-12-14-uat-v2
+date: 2026-12-13T18:28:08Z
+package: build/packages/haikurime-0.0.1-3-x86_64.hpkg
+input_server: 10345
+status: pass
