@@ -100,6 +100,10 @@ LogKey(const char* format, ...)
 
 #define B_TRANSLATION_CONTEXT "RimeMethod"
 
+#ifndef HAIKURIME_METHOD_NAME
+#define HAIKURIME_METHOD_NAME "Rime"
+#endif
+
 const uint32 kMsgOpenPreferences = 'HRPF';
 const uint32 kMsgRegisterFrontend = 'HRrg';
 const uint32 kMsgSelectCandidate = 'HRsc';
@@ -273,7 +277,7 @@ MethodReplyHandler::MessageReceived(BMessage* message)
 
 RimeMethod::RimeMethod()
 	:
-	BInputServerMethod("Rime", kRimeIcon),
+	BInputServerMethod(HAIKURIME_METHOD_NAME, kRimeIcon),
 	fComposition(),
 	fActive(false),
 	fStopThread(false),
@@ -395,9 +399,9 @@ RimeMethod::MethodActivated(bool active)
 	fReplyLooper->Run();
 	fReplyMessenger = BMessenger(fReplyHandler);
 
-	/* Runtime actions are attached to the Deskbar method item as a menu.
-	   No persistent toolbar is needed. */
-	_BuildMenu();
+	/* The menu is built after the engine activation succeeds: the schema
+	   submenu needs a live engine, and building it before the connection
+	   would permanently mark it as done with an empty/partial menu. */
 	_StartConnectionThread();
 	return B_OK;
 }
@@ -617,8 +621,11 @@ RimeMethod::_BuildMenu()
 	/* _BMethodAddOn_ takes ownership of the menu and deletes it in its
 	   destructor. Do not delete it here: doing so creates a dangling
 	   fMenu and the double free reported by debug_server. */
-	SetMenu(menu, fReplyMessenger);
-	fMenuBuilt = true;
+	status_t menuStatus = SetMenu(menu, fReplyMessenger);
+	fMenuBuilt = menuStatus == B_OK;
+	LogKey("menu build status=%d built=%d schemas=%ld\n",
+		static_cast<int>(menuStatus), fMenuBuilt ? 1 : 0,
+		static_cast<long>(schemas == NULL ? 0 : schemas->CountItems()));
 }
 
 

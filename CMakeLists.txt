@@ -18,6 +18,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 option(HAIKURIME_WITH_RIME "Build against the locked librime release" OFF)
 option(HAIKURIME_WERROR "Treat project warnings as errors" ON)
 option(HAIKURIME_BUILD_TESTS "Build unit/differential tests" ON)
+option(HAIKURIME_TEST_METHOD "Label the add-on as Rime-test for side-by-side UAT" OFF)
 
 if(HAIKURIME_WERROR)
 	add_compile_options(-Wall -Wextra -Werror)
@@ -76,6 +77,14 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Haiku")
 		src/platform/haiku/MethodAddOn.cpp)
 	target_link_libraries(rime_method PRIVATE haikurime_common
 		haikurime_platform be)
+	# input_server does not export the RTTI for its private BInputServerMethod
+	# implementation to add-ons on this Haiku revision. The add-on uses no
+	# dynamic_cast/typeid, so omit RTTI and avoid an unresolved _ZTI symbol.
+	target_compile_options(rime_method PRIVATE -fno-rtti)
+	if(HAIKURIME_TEST_METHOD)
+		target_compile_definitions(rime_method PRIVATE
+			HAIKURIME_METHOD_NAME="Rime-test")
+	endif()
 	set_target_properties(rime_method PROPERTIES
 		PREFIX ""
 		OUTPUT_NAME "RimeMethod")

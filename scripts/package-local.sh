@@ -11,10 +11,20 @@ cd "$root"
 
 version=0.0.1-1
 out=${1:-build/packages}
-stage=$out/stage-haikurime
-package=$out/haikurime-$version-x86_64.hpkg
+if [ "${HAIKURIME_TEST_PACKAGE:-0}" = "1" ]; then
+	package_name=haikurime
+	version=0.0.1-2
+	method_binary=build/cmake-test/RimeMethod.so
+	package=$out/$package_name-$version-x86_64.hpkg
+	stage=$out/stage-haikurime-test
+else
+	package_name=haikurime
+	method_binary=build/cmake/RimeMethod.so
+	package=$out/$package_name-$version-x86_64.hpkg
+	stage=$out/stage-haikurime
+fi
 
-[ -f build/cmake/RimeMethod.so ] || { echo "missing add-on; build first" >&2; exit 1; }
+[ -f "$method_binary" ] || { echo "missing add-on $method_binary; build first" >&2; exit 1; }
 [ -f build/cmake/rime_engine ] || { echo "missing engine; build first" >&2; exit 1; }
 [ -d build/data/rime-ice ] || { echo "missing rime-ice data" >&2; exit 1; }
 
@@ -22,7 +32,7 @@ rm -rf "$stage"
 mkdir -p "$stage/add-ons/input_server/methods" \
 	"$stage/servers" "$stage/lib" "$stage/data/rime-data"
 
-cp build/cmake/RimeMethod.so "$stage/add-ons/input_server/methods/"
+cp "$method_binary" "$stage/add-ons/input_server/methods/RimeMethod.so"
 cp build/cmake/rime_engine "$stage/servers/"
 cp -a build/deps/prefix/lib/librime.so* "$stage/lib/"
 cp -a build/deps/prefix/lib/libyaml-cpp.so* "$stage/lib/"
@@ -43,7 +53,7 @@ if [ -d "$root/build/data/user-ice/build" ]; then
 fi
 
 cat > "$stage/.PackageInfo" <<INFO
-name			haikurime
+name			$package_name
 version			$version
 architecture		x86_64
 summary			"Rime input method for Haiku (UAT snapshot)"
@@ -58,8 +68,8 @@ copyrights {
 	"2026 HaikuRime contributors"
 }
 provides {
-	haikurime = 0.0.1
-	addon:haikurime = 0.0.1
+	$package_name = 0.0.1
+	addon:$package_name = 0.0.1
 }
 requires {
 	haiku
