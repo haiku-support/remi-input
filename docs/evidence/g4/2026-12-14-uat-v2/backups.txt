@@ -1,0 +1,6 @@
+/boot/home/config/settings/HaikuRime/backups
+/boot/home/config/settings/HaikuRime/backups/20261214-021323
+/boot/home/config/settings/HaikuRime/backups/20261214-021323/rime_ice.userdb
+/boot/home/config/settings/HaikuRime/backups/20261214-022841
+/boot/home/config/settings/HaikuRime/backups/20261214-022841/rime_ice.userdb
+96K	/boot/home/config/settings/HaikuRime/backups

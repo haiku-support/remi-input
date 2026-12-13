@@ -1,0 +1,4 @@
+Haiku shredder R1~beta6 hrev59866+101 Nov 13 2026 16:49 x86_64 x86_64 Haiku
+x86_64
+a32252fc43b12a1b9d2cada3b3a2ffb4db1c07b1
+s       haikurime  Rime input method for Haiku (UAT snapshot)

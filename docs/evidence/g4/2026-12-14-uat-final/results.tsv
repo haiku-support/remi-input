@@ -1,0 +1,12 @@
+package	pass	build/packages/haikurime-0.0.1-3-x86_64.hpkg
+package_addon	pass	/boot/system/add-ons/input_server/methods/RimeMethod.so
+dev_addon_absent	pass	no non-packaged add-on
+loaded	pass	input_server pid=9455
+activation	pass	/boot/home/workspace/project/sofware/input/docs/evidence/g4/2026-12-14-uat-final/activate.txt
+menu_build	fail	menu build/schema count missing
+preedit	pass	/boot/home/workspace/project/sofware/input/docs/evidence/g4/2026-12-14-uat-final/preedit.png
+commit	pass	/boot/home/workspace/project/sofware/input/docs/evidence/g4/2026-12-14-uat-final/commit.png
+paging	pass	/boot/home/workspace/project/sofware/input/docs/evidence/g4/2026-12-14-uat-final/page.png
+candidate_click	pass	/boot/home/workspace/project/sofware/input/docs/evidence/g4/2026-12-14-uat-final/candidate-click.png
+preferences	pass	/boot/home/workspace/project/sofware/input/docs/evidence/g4/2026-12-14-uat-final/preferences.png
+method_menu	pass	/boot/home/workspace/project/sofware/input/docs/evidence/g4/2026-12-14-uat-final/method-menu.png

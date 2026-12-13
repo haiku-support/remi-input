@@ -1,0 +1,5 @@
+run: 2026-12-14-uat-clean
+date: 2026-12-13T18:24:22Z
+package: build/packages/haikurime-0.0.1-3-x86_64.hpkg
+input_server: 9926
+status: pass

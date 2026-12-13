@@ -1,0 +1,236 @@
+15738814266 connection hello error=0 ready=1 gen=41212865424134 activated=1 activeGen=41212865424134
+15739817719 connection hello error=0 ready=1 gen=41212865424134 activated=1 activeGen=41212865424134
+15740819228 connection hello error=0 ready=1 gen=41212865424134 activated=1 activeGen=41212865424134
+15741822164 connection hello error=0 ready=1 gen=41212865424134 activated=1 activeGen=41212865424134
+15742823918 connection hello error=0 ready=1 gen=41212865424134 activated=1 activeGen=41212865424134
+15743825347 connection hello error=0 ready=1 gen=41212865424134 activated=1 activeGen=41212865424134
+15744826618 connection hello error=0 ready=1 gen=41212865424134 activated=1 activeGen=41212865424134
+15745828188 connection hello error=0 ready=1 gen=41212865424134 activated=1 activeGen=41212865424134
+15746829500 connection hello error=0 ready=1 gen=41212865424134 activated=1 activeGen=41212865424134
+15747830828 connection hello error=0 ready=1 gen=41212865424134 activated=1 activeGen=41212865424134
+15748832309 connection hello error=0 ready=1 gen=41212865424134 activated=1 activeGen=41212865424134
+15749837483 connection hello error=0 ready=1 gen=41212865424134 activated=1 activeGen=41212865424134
+15750839089 connection hello error=0 ready=1 gen=41212865424134 activated=1 activeGen=41212865424134
+15751840608 connection hello error=0 ready=1 gen=41212865424134 activated=1 activeGen=41212865424134
+15764344661 HAIKU MethodActivated(true) ts=15764344622 thread=9926 methodGen=1
+15769346482 connection hello error=0 ready=1 gen=42793635165727 activated=0 activeGen=0
+15769599218 connection activate error=0 session=1
+15770360212 menu build status=0 built=1 schemas=9
+15771361260 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15772362556 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15773364446 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15774366207 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15775367419 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15776368767 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15777369941 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15778378585 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15779379935 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15780381230 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15781382422 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15782383707 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15783389249 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15783559086 raw key=81 raw=110 mods=0x0 bytes=1 down=1
+15783559248 map mapped=1 sym=110 mods=0x0 modifier=0
+15783643449 result key=110 consumed=1 actions=2
+15783645439 raw key=81 raw=110 mods=0x0 bytes=1 down=0
+15783645572 map mapped=1 sym=110 mods=0x40000000 modifier=0
+15784390719 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15785303511 raw key=46 raw=105 mods=0x0 bytes=1 down=1
+15785303674 map mapped=1 sym=105 mods=0x0 modifier=0
+15785311288 result key=105 consumed=1 actions=1
+15785311481 raw key=46 raw=105 mods=0x0 bytes=1 down=0
+15785311571 map mapped=1 sym=105 mods=0x40000000 modifier=0
+15785395903 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15786412870 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15787032061 raw key=65 raw=104 mods=0x0 bytes=1 down=1
+15787032220 map mapped=1 sym=104 mods=0x0 modifier=0
+15787040187 result key=104 consumed=1 actions=1
+15787040373 raw key=65 raw=104 mods=0x0 bytes=1 down=0
+15787040457 map mapped=1 sym=104 mods=0x40000000 modifier=0
+15787434587 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15788435904 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15788803027 raw key=60 raw=97 mods=0x0 bytes=1 down=1
+15788803183 map mapped=1 sym=97 mods=0x0 modifier=0
+15788809080 result key=97 consumed=1 actions=1
+15788809275 raw key=60 raw=97 mods=0x0 bytes=1 down=0
+15788810397 map mapped=1 sym=97 mods=0x40000000 modifier=0
+15789732700 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15790536848 raw key=47 raw=111 mods=0x0 bytes=1 down=1
+15790537001 map mapped=1 sym=111 mods=0x0 modifier=0
+15790543060 result key=111 consumed=1 actions=1
+15790543276 raw key=47 raw=111 mods=0x0 bytes=1 down=0
+15790543365 map mapped=1 sym=111 mods=0x40000000 modifier=0
+15790739749 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15791741213 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15792742718 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15793744109 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15794746546 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15795494395 raw key=18 raw=49 mods=0x0 bytes=1 down=1
+15795494551 map mapped=1 sym=49 mods=0x0 modifier=0
+15795495700 result key=49 consumed=1 actions=2
+15795497174 raw key=18 raw=49 mods=0x0 bytes=1 down=0
+15795497871 map mapped=1 sym=49 mods=0x40000000 modifier=0
+15795748053 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15796749391 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15797756141 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15798757636 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15799763882 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15800356526 raw key=76 raw=122 mods=0x0 bytes=1 down=1
+15800356693 map mapped=1 sym=122 mods=0x0 modifier=0
+15800366190 result key=122 consumed=1 actions=2
+15800368326 raw key=76 raw=122 mods=0x0 bytes=1 down=0
+15800368492 map mapped=1 sym=122 mods=0x40000000 modifier=0
+15800775885 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15801779023 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15802079677 raw key=65 raw=104 mods=0x0 bytes=1 down=1
+15802079843 map mapped=1 sym=104 mods=0x0 modifier=0
+15802090430 result key=104 consumed=1 actions=1
+15802090619 raw key=65 raw=104 mods=0x0 bytes=1 down=0
+15802090707 map mapped=1 sym=104 mods=0x40000000 modifier=0
+15802780478 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15803781920 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15803817973 raw key=47 raw=111 mods=0x0 bytes=1 down=1
+15803818137 map mapped=1 sym=111 mods=0x0 modifier=0
+15803825750 result key=111 consumed=1 actions=1
+15803825944 raw key=47 raw=111 mods=0x0 bytes=1 down=0
+15803826033 map mapped=1 sym=111 mods=0x40000000 modifier=0
+15804792540 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15805556387 raw key=81 raw=110 mods=0x0 bytes=1 down=1
+15805556562 map mapped=1 sym=110 mods=0x0 modifier=0
+15805561747 result key=110 consumed=1 actions=1
+15805561944 raw key=81 raw=110 mods=0x0 bytes=1 down=0
+15805562035 map mapped=1 sym=110 mods=0x40000000 modifier=0
+15805793992 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15806810872 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15807285879 raw key=64 raw=103 mods=0x0 bytes=1 down=1
+15807286060 map mapped=1 sym=103 mods=0x0 modifier=0
+15807291328 result key=103 consumed=1 actions=1
+15807291522 raw key=64 raw=103 mods=0x0 bytes=1 down=0
+15807291632 map mapped=1 sym=103 mods=0x40000000 modifier=0
+15807812412 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15808814239 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15809008765 raw key=64 raw=103 mods=0x0 bytes=1 down=1
+15809008936 map mapped=1 sym=103 mods=0x0 modifier=0
+15809021112 result key=103 consumed=1 actions=1
+15809021310 raw key=64 raw=103 mods=0x0 bytes=1 down=0
+15809021400 map mapped=1 sym=103 mods=0x40000000 modifier=0
+15809815651 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15810732726 raw key=45 raw=117 mods=0x0 bytes=1 down=1
+15810732893 map mapped=1 sym=117 mods=0x0 modifier=0
+15810738192 result key=117 consumed=1 actions=1
+15810738385 raw key=45 raw=117 mods=0x0 bytes=1 down=0
+15810738475 map mapped=1 sym=117 mods=0x40000000 modifier=0
+15810817254 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15811818625 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15812455457 raw key=47 raw=111 mods=0x0 bytes=1 down=1
+15812455630 map mapped=1 sym=111 mods=0x0 modifier=0
+15812461803 result key=111 consumed=1 actions=1
+15812461995 raw key=47 raw=111 mods=0x0 bytes=1 down=0
+15812462083 map mapped=1 sym=111 mods=0x40000000 modifier=0
+15812826227 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15813828785 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15814832724 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15815237813 raw key=54 raw=12 mods=0x0 bytes=1 down=1
+15815237986 map mapped=1 sym=65366 mods=0x0 modifier=0
+15815239671 result key=65366 consumed=1 actions=1
+15815239903 raw key=54 raw=12 mods=0x0 bytes=1 down=0
+15815239996 map mapped=1 sym=65366 mods=0x40000000 modifier=0
+15815834066 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15816851270 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15817855236 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15818861672 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15819863287 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15820864640 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15821866028 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15822867309 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15823868630 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15824869970 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15825878228 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15826879594 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15827880833 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15828887727 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15829888976 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15830890330 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15831891613 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15832892838 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15833894075 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15835170539 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15836171847 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15837178567 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15838179786 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15839181166 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15840190908 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15840415050 raw key=81 raw=110 mods=0x0 bytes=1 down=1
+15840415233 map mapped=1 sym=110 mods=0x0 modifier=0
+15840425785 result key=110 consumed=1 actions=1
+15840425983 raw key=81 raw=110 mods=0x0 bytes=1 down=0
+15840426076 map mapped=1 sym=110 mods=0x40000000 modifier=0
+15841195223 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15842131917 raw key=46 raw=105 mods=0x0 bytes=1 down=1
+15842132103 map mapped=1 sym=105 mods=0x0 modifier=0
+15842141209 result key=105 consumed=1 actions=1
+15842141407 raw key=46 raw=105 mods=0x0 bytes=1 down=0
+15842141506 map mapped=1 sym=105 mods=0x40000000 modifier=0
+15842197110 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15843200259 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15843864490 raw key=65 raw=104 mods=0x0 bytes=1 down=1
+15843864661 map mapped=1 sym=104 mods=0x0 modifier=0
+15843881460 result key=104 consumed=1 actions=1
+15843881656 raw key=65 raw=104 mods=0x0 bytes=1 down=0
+15843881749 map mapped=1 sym=104 mods=0x40000000 modifier=0
+15844202152 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15845204865 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15845591056 raw key=60 raw=97 mods=0x0 bytes=1 down=1
+15845591244 map mapped=1 sym=97 mods=0x0 modifier=0
+15845600049 result key=97 consumed=1 actions=1
+15845600252 raw key=60 raw=97 mods=0x0 bytes=1 down=0
+15845600347 map mapped=1 sym=97 mods=0x40000000 modifier=0
+15846206333 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15847208758 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15847349039 raw key=47 raw=111 mods=0x0 bytes=1 down=1
+15847349219 map mapped=1 sym=111 mods=0x0 modifier=0
+15847356939 result key=111 consumed=1 actions=1
+15847357155 raw key=47 raw=111 mods=0x0 bytes=1 down=0
+15847357905 map mapped=1 sym=111 mods=0x40000000 modifier=0
+15848213525 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15849214816 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15850216183 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15851217941 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15852219647 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15853222449 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15854223803 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15855225257 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15856771802 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15857774028 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15858775362 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15859776781 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15860784004 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15861785892 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15862787166 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15863788582 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15864789985 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15865791346 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15866792537 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15867793850 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15868795101 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15869796473 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15870797851 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15871809802 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15872811068 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15873812386 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15874818942 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15875820830 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15876822714 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15877824590 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15878825867 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15879827266 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15880828930 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15881830331 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15882832808 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15883840637 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15884842232 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15885845112 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15886846543 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15887847933 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15888850034 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
+15889853852 connection hello error=0 ready=1 gen=42793635165727 activated=1 activeGen=42793635165727
