@@ -39,6 +39,9 @@ public:
 	static void PostAnchor(const BMessenger& target, const BPoint& point,
 		float lineHeight);
 
+	/*! Registers the add-on transaction owner for candidate clicks. */
+	void SetFrontend(const BMessenger& frontend);
+
 	void MessageReceived(BMessage* message) override;
 
 private:

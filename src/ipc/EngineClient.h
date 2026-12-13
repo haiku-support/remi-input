@@ -37,6 +37,10 @@ public:
 	Error SetAnchor(const wire::Anchor& anchor, int64_t timeoutMicros);
 	Error CancelComposition(uint64_t sessionToken, int64_t timeoutMicros);
 
+	Error SelectCandidate(uint64_t methodGeneration, uint64_t sessionToken,
+		int32_t pageNumber, int32_t index, EngineResult* result,
+		int64_t timeoutMicros);
+
 	Error ProcessKey(uint64_t methodGeneration, uint64_t sessionToken,
 		uint32_t sequence, const KeyEvent& key, EngineResult* result,
 		int64_t timeoutMicros);

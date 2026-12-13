@@ -1,0 +1,42 @@
+harness: view opcode=0 string="" sel=0,0 confirmed=0
+harness: ready
+harness: view opcode=0 string="" sel=0,0 confirmed=0
+harness: view opcode=0 string="" sel=0,0 confirmed=0
+harness: window opcode=0 string="" sel=0,0 confirmed=0
+harness: view opcode=0 string="" sel=0,0 confirmed=0
+harness: view opcode=0 string="" sel=0,0 confirmed=0
+harness: view opcode=0 string="" sel=0,0 confirmed=0
+harness: view opcode=0 string="" sel=0,0 confirmed=0
+harness: window opcode=0 string="" sel=0,0 confirmed=0
+harness: view opcode=2 string="你好" sel=0,0 confirmed=1
+harness: view opcode=3 string="" sel=0,0 confirmed=0
+harness: view opcode=1 string="" sel=0,0 confirmed=0
+harness: view opcode=0 string="" sel=0,0 confirmed=0
+harness: view opcode=0 string="" sel=0,0 confirmed=0
+harness: view opcode=3 string="" sel=0,0 confirmed=0
+harness: view opcode=2 string="n" sel=0,1 confirmed=0
+harness: inserted "n" at 0
+harness: view opcode=3 string="" sel=0,0 confirmed=0
+harness: view opcode=0 string="" sel=0,0 confirmed=0
+harness: view opcode=2 string="ni" sel=0,2 confirmed=0
+harness: deleted 0..1
+harness: inserted "ni" at 0
+harness: view opcode=3 string="" sel=0,0 confirmed=0
+harness: view opcode=2 string="ni h" sel=0,4 confirmed=0
+harness: deleted 0..2
+harness: inserted "ni h" at 0
+harness: view opcode=3 string="" sel=0,0 confirmed=0
+harness: view opcode=2 string="ni ha" sel=0,5 confirmed=0
+harness: deleted 0..4
+harness: inserted "ni ha" at 0
+harness: view opcode=3 string="" sel=0,0 confirmed=0
+harness: view opcode=2 string="ni hao" sel=0,6 confirmed=0
+harness: deleted 0..5
+harness: inserted "ni hao" at 0
+harness: view opcode=3 string="" sel=0,0 confirmed=0
+harness: view opcode=2 string="你好" sel=0,0 confirmed=1
+harness: deleted 0..6
+harness: inserted "你" at 0
+harness: inserted "好" at 3
+harness: view opcode=3 string="" sel=0,0 confirmed=0
+harness: view opcode=1 string="" sel=0,0 confirmed=0

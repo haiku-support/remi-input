@@ -18,6 +18,7 @@ cd "$root"
 
 librime_version=1.18.0
 librime_sha=5768b3ac14b9b033891771d48d78fdb399860672cb864a937c5a1050068ab72c
+librime_lua_commit=2b8cc62539541207137926234fabf78e82dfffda
 yaml_version=0.8.0
 yaml_sha=fbe74bbdcee21d656715688706da3c8becfd946d92cd44705cc6098bb23b3a16
 spdlog_version=1.15.3
@@ -78,6 +79,19 @@ if [ ! -f "$prefix/lib/libyaml-cpp.so" ]; then
 	cmake --install build/deps/yaml-cpp
 fi
 
+# librime-lua is a merged plugin; pin the exact commit.
+if [ ! -d "$vendor/librime-lua/.git" ]; then
+	git clone --depth 1 https://github.com/hchunhui/librime-lua.git \
+		"$vendor/librime-lua"
+fi
+if ! git -C "$vendor/librime-lua" rev-parse --verify \
+		"$librime_lua_commit^{commit}" >/dev/null 2>&1; then
+	git -C "$vendor/librime-lua" fetch --depth 1 origin "$librime_lua_commit"
+fi
+git -C "$vendor/librime-lua" checkout --detach "$librime_lua_commit"
+ln -sfn "$vendor/librime-lua" \
+	"$vendor/librime-$librime_version/plugins/lua"
+
 # librime requires its bundled spdlog.
 if [ ! -f "$vendor/librime-$librime_version/deps/spdlog/CMakeLists.txt" ]; then
 	mkdir -p "$vendor/librime-$librime_version/deps/spdlog"
@@ -111,7 +125,7 @@ cmake --build build/librime --parallel 2
 cmake --install build/librime
 
 echo
-echo "librime built and installed into $prefix."
+echo "librime + librime-lua built and installed into $prefix."
 echo "Upstream tests (the death test may hang on Haiku):"
 echo "  ctest --test-dir build/librime --output-on-failure"
 echo "  build/librime/test/rime_test"

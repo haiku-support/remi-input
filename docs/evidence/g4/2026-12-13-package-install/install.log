@@ -1,0 +1,8 @@
+The following changes will be made:
+  in system:
+    install package haikurime-0.0.1-1 from local file
+Continue? [yes/no] (yes) : yes
+[system] Applying changes ...
+[system] Changes applied. Old activation state backed up in "state_2026-12-13_18:58:39"
+[system] Cleaning up ...
+[system] Done.

@@ -1,0 +1,13 @@
+# Build and unit/protocol tests
+cmake -S . -B build/cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+  -DHAIKURIME_WITH_RIME=ON -DCMAKE_PREFIX_PATH=$PWD/build/deps/prefix
+cmake --build build/cmake --parallel 2
+ctest --test-dir build/cmake --output-on-failure
+
+# Headless luna_pinyin and rime_ice/Lua smoke
+./scripts/verify-headless.sh --record 2026-12-13-headless-lua-fixture
+
+# Real input_server + VNC inline/Bottomline/candidate test
+# Preconditions: Rime is selected in Deskbar; VNC is running with
+# ScreenReaderBDirect=0; the engine has UI enabled.
+./scripts/gui-ime-test.sh --record 2026-12-13-gui-final

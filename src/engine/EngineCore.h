@@ -29,6 +29,9 @@ public:
 	uint64_t SessionToken() const { return fSessionToken; }
 
 	bool TakeAnchor(wire::Anchor* anchor);
+	Error SetOption(const std::string& name, bool value);
+	Error GetSchemaList(std::vector<SchemaInfo>* schemas);
+	Error SelectSchema(const std::string& schemaId);
 
 	/*! Handles one decoded request and fills a reply. |shouldQuit| is set
 		for a clean shutdown request. Never throws. */
@@ -38,7 +41,10 @@ public:
 private:
 	Error _HandleKey(const wire::Message& request,
 		wire::Message* reply);
+	Error _HandleSelect(const wire::Message& request,
+		wire::Message* reply);
 	Error _FailKey(wire::Message* reply, Error error);
+	Error _FailSelect(wire::Message* reply, Error error);
 	Error _FailPong(wire::Message* reply, Error error);
 
 	Engine&		fEngine;

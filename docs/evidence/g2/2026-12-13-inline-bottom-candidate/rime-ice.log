@@ -1,0 +1,13 @@
+initializing librime...
+librime ready: librime
+deploying...
+deployed
+selected schema: rime_ice
+key 114: consumed=1 commit=(none) preedit=r
+key 113: consumed=1 commit=(none) preedit=rq
+candidate 0: 2026-12-13
+candidate 1: 2026/12/13
+candidate 2: 2026.12.13
+candidate 3: 20261213
+candidate 4: 2026年12月13日
+PASS: commit= schema=rime_ice

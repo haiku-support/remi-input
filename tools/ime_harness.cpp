@@ -12,6 +12,7 @@
 #include <Message.h>
 #include <Messenger.h>
 #include <OS.h>
+#include <Roster.h>
 #include <TextView.h>
 #include <Window.h>
 
@@ -50,6 +51,7 @@ public:
 
 	virtual void MessageReceived(BMessage* message)
 	{
+		LogMessage("view", message);
 		BTextView::MessageReceived(message);
 	}
 
@@ -80,6 +82,9 @@ public:
 		fTextView = new LoggingTextView("text");
 		fTextView->SetTextRect(BRect(8, 8, 584, 284));
 		fTextView->MakeFocus(true);
+		const char* noIme = getenv("HARNESS_NO_IME");
+		if (noIme != NULL && noIme[0] != '\0')
+			fTextView->SetFlags(fTextView->Flags() & ~B_INPUT_METHOD_AWARE);
 		BLayoutBuilder::Group<>(this, B_VERTICAL, 0)
 			.Add(fTextView)
 			.End();
@@ -119,16 +124,35 @@ SendKey(char character, bool down)
 }
 
 
+static HarnessWindow* gWindow = NULL;
+
+
 static int32
 InjectThread(void*)
 {
-	snooze(3000000);
-	const char* text = "nihao";
+	snooze(1000000);
+	if (gWindow != NULL) {
+		be_roster->ActivateApp(be_app->Team());
+		gWindow->Activate(true);
+		gWindow->Lock();
+		gWindow->ChildAt(0)->MakeFocus(true);
+		gWindow->Unlock();
+	}
+	snooze(2000000);
+	const char* configured = getenv("HARNESS_AUTOINJECT_TEXT");
+	const char* text = configured != NULL && configured[0] != '\0'
+		? configured : "nihao";
 	for (const char* p = text; *p != '\0'; p++) {
 		SendKey(*p, true);
 		SendKey(*p, false);
 	}
-	fprintf(stderr, "harness: injected nihao\n");
+	fprintf(stderr, "harness: injected %s\n", text);
+	if (getenv("HARNESS_AUTOINJECT_HOLD") != NULL) {
+		fprintf(stderr, "harness: holding composition\n");
+		for (int i = 0; i < 30; i++)
+			snooze(1000000);
+		return 0;
+	}
 	snooze(2000000);
 	SendKey(' ', true);
 	SendKey(' ', false);
@@ -142,6 +166,7 @@ main()
 {
 	BApplication application("application/x-vnd.HaikuRime-harness");
 	HarnessWindow* window = new HarnessWindow();
+	gWindow = window;
 	window->Show();
 	fprintf(stderr, "harness: ready\n");
 	snooze(2000000);
@@ -149,9 +174,11 @@ main()
 	window->Lock();
 	window->ChildAt(0)->MakeFocus(true);
 	window->Unlock();
-	thread_id thread = spawn_thread(InjectThread, "inject", B_NORMAL_PRIORITY,
-		NULL);
-	resume_thread(thread);
+	if (getenv("HARNESS_AUTOINJECT") != NULL) {
+		thread_id thread = spawn_thread(InjectThread, "inject",
+			B_NORMAL_PRIORITY, NULL);
+		resume_thread(thread);
+	}
 	application.Run();
 	return 0;
 }

@@ -34,6 +34,8 @@ IsKnownType(MessageType type)
 		case MessageType::kStatus:
 		case MessageType::kAnchor:
 		case MessageType::kCancel:
+		case MessageType::kSelect:
+		case MessageType::kSelectReply:
 			return true;
 	}
 	return false;
@@ -450,6 +452,36 @@ DecodeAnchor(const Message& message, Anchor& anchor)
 		|| anchor.height > 1000
 		|| std::fabs(anchor.x) > 100000 || std::fabs(anchor.y) > 100000) {
 		return Error::kInvalidArgument;
+	}
+	return Error::kOk;
+}
+
+
+Error
+EncodeSelectRequest(const SelectRequest& request, std::vector<uint8_t>& out)
+{
+	if (request.pageNumber < 0 || request.index < 0
+		|| request.index > static_cast<int32_t>(limits::kMaxCandidates)) {
+		return Error::kInvalidArgument;
+	}
+	Writer writer;
+	writer.I32(request.pageNumber);
+	writer.I32(request.index);
+	out = writer.Data();
+	return Error::kOk;
+}
+
+
+Error
+DecodeSelectRequest(const Message& message, SelectRequest& out)
+{
+	Reader reader(message.payload.data(), message.payload.size());
+	if (reader.I32(out.pageNumber) != Error::kOk
+		|| reader.I32(out.index) != Error::kOk
+		|| out.pageNumber < 0 || out.index < 0
+		|| out.index > static_cast<int32_t>(limits::kMaxCandidates)
+		|| !reader.AtEnd()) {
+		return Error::kProtocolError;
 	}
 	return Error::kOk;
 }

@@ -1,12 +1,11 @@
 /* Development-only: ask input_server to activate methods by cookie. */
-#include <Application.h>
 #include <Message.h>
 #include <Messenger.h>
 #include <OS.h>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 int main(int argc, char** argv) {
-	BApplication app("application/x-vnd.HaikuRime-setmethod");
 	BMessenger target("application/x-vnd.Be-input_server");
 	if (!target.IsValid()) { fprintf(stderr, "no input_server\n"); return 1; }
 	int first = argc > 1 ? atoi(argv[1]) : 1;

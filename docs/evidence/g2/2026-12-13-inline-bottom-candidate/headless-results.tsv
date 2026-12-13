@@ -1,0 +1,4 @@
+ctest	0	build/verify/2026-12-13-headless-lua-fixture/ctest.log
+luna_pinyin	0	build/verify/2026-12-13-headless-lua-fixture/rime-luna.log
+rime_ice_lua	0	build/verify/2026-12-13-headless-lua-fixture/rime-ice.log
+engine_ping	0	build/verify/2026-12-13-headless-lua-fixture/engine-ping.log

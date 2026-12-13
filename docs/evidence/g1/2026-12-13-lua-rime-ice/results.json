@@ -1,0 +1,16 @@
+{
+  "gate": "G1",
+  "date": "2026-12-13",
+  "librime": "1.18.0",
+  "librime_lua_commit": "2b8cc62539541207137926234fabf78e82dfffda",
+  "rime_ice_commit": "31ab2d1b4d0b12e94ec7346d9994998c4b02ff25",
+  "status": "pass",
+  "expected": "librime-lua module registers; rime_ice schema deploys; smoke commits text",
+  "observed": "rime_smoke with LD_PRELOAD of plugin-enabled librime: deploy succeeded; lua module registered; rime_ice commit \u4f60; engine_type rq returned Lua date candidates (2026-12-13 ...) through the engine service",
+  "limitations": [
+    "not yet packaged into HPKG or installed data layout",
+    "Lua date candidate proven; lunar/calculator/filter cases still need individual assertions",
+    "rime-ice license audit not complete",
+    "not an F06/F07 acceptance result"
+  ]
+}

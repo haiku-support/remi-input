@@ -296,10 +296,25 @@ HAR_TEST(EngineRoundTripWithFakeEngine)
 		KeyEvent{ 'i', 0, false, 2 }, &result, 1000) == Error::kOk);
 	HAR_CHECK_EQ(std::string("ni"), result.snapshot.composition.preedit);
 
-	HAR_CHECK(client.ProcessKey(11, session, 3,
-		KeyEvent{ ' ', 0, false, 3 }, &result, 1000) == Error::kOk);
+	/* A stale page must not select a row. */
+	HAR_CHECK(client.SelectCandidate(11, session, 1, 0, &result, 1000)
+		== Error::kStale);
+
+	/* Candidate selection returns the commit through the same reply
+	   structure as the key path. */
+	HAR_CHECK(client.SelectCandidate(11, session, 0, 0, &result, 1000)
+		== Error::kOk);
+	HAR_CHECK(result.consumed);
 	HAR_CHECK(result.hasCommit);
-	HAR_CHECK_EQ(std::string("ni"), result.commit);
+	HAR_CHECK_EQ(std::string("\xe7\x94\xb2"), result.commit);
+	HAR_CHECK(result.snapshot.composition.preedit.empty());
+
+	HAR_CHECK(client.ProcessKey(11, session, 3,
+		KeyEvent{ 'n', 0, false, 3 }, &result, 1000) == Error::kOk);
+	HAR_CHECK(client.ProcessKey(11, session, 4,
+		KeyEvent{ ' ', 0, false, 4 }, &result, 1000) == Error::kOk);
+	HAR_CHECK(result.hasCommit);
+	HAR_CHECK_EQ(std::string("n"), result.commit);
 	HAR_CHECK(result.snapshot.composition.preedit.empty());
 
 	/* Old session token is rejected after re-activation. */
@@ -332,6 +347,15 @@ HAR_TEST(EngineCoreWithoutEngineIsHonest)
 			{ return Error::kUnavailable; }
 		Error ClearComposition(uint64_t) override
 			{ return Error::kUnavailable; }
+		Error SetOption(const std::string&, bool) override
+			{ return Error::kUnavailable; }
+		Error SelectCandidate(uint64_t, int32_t, int32_t,
+			EngineResult*) override
+			{ return Error::kUnavailable; }
+		Error GetSchemaList(std::vector<SchemaInfo>*) override
+			{ return Error::kUnavailable; }
+		Error SelectSchema(const std::string&) override
+			{ return Error::kUnavailable; }
 	};
 
 	MissingEngine engine;
@@ -360,4 +384,16 @@ HAR_TEST(EngineCoreWithoutEngineIsHonest)
 	Error error;
 	HAR_CHECK(wire::DecodePong(reply, error) == Error::kOk);
 	HAR_CHECK(error == Error::kUnavailable);
+}
+
+
+HAR_TEST(FakeEngineSchemaList)
+{
+	FakeEngine engine(1);
+	std::vector<SchemaInfo> schemas;
+	HAR_CHECK(engine.GetSchemaList(&schemas) == Error::kOk);
+	HAR_CHECK_EQ(static_cast<size_t>(1), schemas.size());
+	HAR_CHECK_EQ(std::string("luna_pinyin"), schemas[0].id);
+	HAR_CHECK(engine.SelectSchema("luna_pinyin") == Error::kOk);
+	HAR_CHECK(engine.SelectSchema("missing") != Error::kOk);
 }

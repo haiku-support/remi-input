@@ -116,6 +116,12 @@ struct SchemaStatus {
 };
 
 
+struct SchemaInfo {
+	std::string	id;
+	std::string	name;
+};
+
+
 struct Snapshot {
 	Composition	composition;
 	Menu		menu;

@@ -53,6 +53,8 @@ HaikuRimeEngine (BApplication, one per session)
 
 ## Decisions
 
+- `docs/adr/0005-ui-ownership.md` (approved exception: UI may live in the
+  engine or a dedicated UI process; inline is protocol-only)
 - `docs/adr/0001-thin-addon-and-engine-process.md`
 - `docs/adr/0002-ipc-protocol.md`
 - `docs/adr/0003-key-mapping.md`

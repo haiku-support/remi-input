@@ -35,6 +35,8 @@ enum class MessageType : uint8_t {
 	kStatus			= 10,
 	kAnchor			= 11,
 	kCancel			= 12,
+	kSelect			= 13,
+	kSelectReply	= 14,
 };
 
 enum WireFlags : uint8_t {
@@ -77,6 +79,12 @@ struct Anchor {
 	float	x = 0;
 	float	y = 0;
 	float	height = 0;
+};
+
+
+struct SelectRequest {
+	int32_t	pageNumber = 0;
+	int32_t	index = 0;
 };
 
 
@@ -163,6 +171,10 @@ Error DecodePong(const Message& message, Error& error);
 
 Error EncodeAnchor(const Anchor& anchor, std::vector<uint8_t>& out);
 Error DecodeAnchor(const Message& message, Anchor& anchor);
+
+Error EncodeSelectRequest(const SelectRequest& request,
+	std::vector<uint8_t>& out);
+Error DecodeSelectRequest(const Message& message, SelectRequest& out);
 
 Error EncodeSnapshot(const Snapshot& snapshot, Writer& writer);
 Error DecodeSnapshot(Reader& reader, Snapshot& snapshot);

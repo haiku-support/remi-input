@@ -6,7 +6,6 @@
  * input_server so the method pipeline can be exercised without a physical
  * keyboard. Never part of the installed product.
  */
-#include <Application.h>
 #include <AppDefs.h>
 #include <Message.h>
 #include <Messenger.h>
@@ -54,7 +53,6 @@ SendKey(BMessenger& target, const Key& key, bool down)
 int
 main(int argc, char** argv)
 {
-	BApplication application("application/x-vnd.HaikuRime-keyinject");
 	BMessenger target("application/x-vnd.Be-input_server");
 	if (!target.IsValid()) {
 		fprintf(stderr, "input_server messenger invalid\n");

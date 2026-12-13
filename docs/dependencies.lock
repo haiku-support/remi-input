@@ -83,9 +83,21 @@ vendor_sources:
 
   librime_lua:
     repository: https://github.com/hchunhui/librime-lua
-    master_inspected: 40a921789af817afbd8691a2f2a08b63812f1cc0
-    status: not_built
-    note: required for rime-ice Lua before G3
+    commit: 2b8cc62539541207137926234fabf78e82dfffda
+    commit_date: 2026-12-12
+    build: merged into librime 1.18.0 via plugins/lua symlink
+    build_dir: build/librime-lua
+    lua: system Lua 5.4.9 via pkg-config
+    status: built and module registration verified
+    evidence: docs/evidence/g1/2026-12-13-lua-rime-ice/
+  rime_ice:
+    repository: https://github.com/iDvel/rime-ice
+    commit: 31ab2d1b4d0b12e94ec7346d9994998c4b02ff25
+    commit_date: 2026-12-08
+    local_copy: build/data/rime-ice (build-only, not committed)
+    license: repository licenses must be audited before redistribution
+    status: rime_ice schema deployed; lua_processor/translator/filter registered
+    evidence: docs/evidence/g1/2026-12-13-lua-rime-ice/
 
 reference_snapshots:
   haiku:
@@ -135,8 +147,9 @@ runtime_dependencies:
 unverified:
   - death test LoggingTest.FatalFlushesAndAborts hangs on Haiku
   - full upstream suite repeatability
-  - 雾凇 + Lua, double pinyin and Wubi data
-  - librime-lua + rime-ice compatibility
+  - 雾凇完整功能矩阵（日期/农历/计算器/Lua 过滤等逐项）
+  - 双拼和五笔数据
+  - rime-ice 逐项许可审计
   - input_server add-on load/unload and focus behaviour
   - password field detection capability
   - Haiku coding guidelines full text (site access was limited)

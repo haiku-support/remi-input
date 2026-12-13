@@ -8,6 +8,7 @@
 #include <Roster.h>
 
 #include <new>
+#include <unistd.h>
 #include <vector>
 
 #include "../../common/Utf8.h"
@@ -60,7 +61,17 @@ LocalTransport::EnsureEngineRunning()
 	if (messenger.IsValid())
 		return B_OK;
 
-	status_t status = be_roster->Launch(kEngineSignature);
+	/* Development builds live in non-packaged/servers. Prefer that exact
+	   binary over a stale build registered by the registrar. */
+	const char* development = "/boot/system/non-packaged/servers/rime_engine";
+	const char* packaged = "/boot/system/servers/rime_engine";
+	status_t status;
+	if (access(development, X_OK) == 0)
+		status = be_roster->Launch(development);
+	else if (access(packaged, X_OK) == 0)
+		status = be_roster->Launch(packaged);
+	else
+		status = be_roster->Launch(kEngineSignature);
 	if (status == B_OK || status == B_ALREADY_RUNNING)
 		return B_OK;
 	return status;

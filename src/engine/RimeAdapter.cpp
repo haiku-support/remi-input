@@ -164,7 +164,7 @@ RimeAdapter::CreateSession(uint64_t* sessionToken)
 	   management, so use the configured development default. */
 	const char* schema = getenv("HAIKURIME_SCHEMA");
 	if (schema == NULL || schema[0] == '\0')
-		schema = "luna_pinyin";
+		schema = "rime_ice";
 	if (RIME_API_AVAILABLE(api, select_schema)
 		&& !api->select_schema(fSessionId, schema)) {
 		fLastError = "select_schema failed for the default schema";
@@ -218,6 +218,14 @@ RimeAdapter::ProcessKey(uint64_t sessionToken, uint32_t sequence,
 	result->consumed = api->process_key(fSessionId, key.keycode,
 		key.modifiers) != 0;
 
+	return _CaptureResult(result);
+}
+
+
+Error
+RimeAdapter::_CaptureResult(EngineResult* result)
+{
+	RimeApi* api = fApi->api;
 	RIME_STRUCT(RimeCommit, commit);
 	if (api->get_commit(fSessionId, &commit)) {
 		if (commit.text != NULL && commit.text[0] != '\0') {
@@ -305,6 +313,38 @@ RimeAdapter::ProcessKey(uint64_t sessionToken, uint32_t sequence,
 
 
 Error
+RimeAdapter::SelectCandidate(uint64_t sessionToken, int32_t pageNumber,
+	int32_t index, EngineResult* result)
+{
+	if (result == NULL)
+		return Error::kInvalidArgument;
+	if (!fReady || fSessionId == 0 || fApi == NULL || fApi->api == NULL)
+		return Error::kUnavailable;
+	if (sessionToken != fSessionToken)
+		return Error::kStale;
+	RimeApi* api = fApi->api;
+	if (!RIME_API_AVAILABLE(api, select_candidate_on_current_page))
+		return Error::kUnavailable;
+
+	RIME_STRUCT(RimeContext, context);
+	int32_t currentPage = -1;
+	if (api->get_context(fSessionId, &context)) {
+		currentPage = context.menu.page_no;
+		api->free_context(&context);
+	}
+	if (currentPage < 0 || currentPage != pageNumber)
+		return Error::kStale;
+	if (index < 0 || !api->select_candidate_on_current_page(fSessionId,
+			static_cast<size_t>(index))) {
+		return Error::kInvalidArgument;
+	}
+
+	result->consumed = true;
+	return _CaptureResult(result);
+}
+
+
+Error
 RimeAdapter::ClearComposition(uint64_t sessionToken)
 {
 	if (fApi == NULL || fApi->api == NULL || fSessionId == 0)
@@ -315,6 +355,48 @@ RimeAdapter::ClearComposition(uint64_t sessionToken)
 	if (!RIME_API_AVAILABLE(api, clear_composition))
 		return Error::kUnavailable;
 	api->clear_composition(fSessionId);
+	return Error::kOk;
+}
+
+
+Error
+RimeAdapter::SetOption(const std::string& name, bool value)
+{
+	if (fApi == NULL || fApi->api == NULL || fSessionId == 0)
+		return Error::kUnavailable;
+	if (!RIME_API_AVAILABLE(fApi->api, set_option))
+		return Error::kUnavailable;
+	fApi->api->set_option(fSessionId, name.c_str(), value);
+	return Error::kOk;
+}
+
+
+Error
+RimeAdapter::GetSchemaList(std::vector<SchemaInfo>* schemas)
+{
+	if (schemas == NULL)
+		return Error::kInvalidArgument;
+	if (fApi == NULL || fApi->api == NULL)
+		return Error::kUnavailable;
+	RimeApi* api = fApi->api;
+	if (!RIME_API_AVAILABLE(api, get_schema_list)
+		|| !RIME_API_AVAILABLE(api, free_schema_list))
+		return Error::kUnavailable;
+
+	RimeSchemaList list = {};
+	if (!api->get_schema_list(&list))
+		return Error::kEngineError;
+	schemas->clear();
+	for (size_t i = 0; i < list.size; i++) {
+		SchemaInfo info;
+		if (list.list[i].schema_id != NULL)
+			info.id = list.list[i].schema_id;
+		if (list.list[i].name != NULL)
+			info.name = list.list[i].name;
+		if (!info.id.empty())
+			schemas->push_back(info);
+	}
+	api->free_schema_list(&list);
 	return Error::kOk;
 }
 

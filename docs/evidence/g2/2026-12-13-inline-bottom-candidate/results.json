@@ -1,0 +1,32 @@
+{
+  "gate": "G2",
+  "commit": "f4facf693cce008eaf8161655e22e58706cbfc7b",
+  "haiku_revision": "Haiku shredder R1~beta6 hrev59866+101 Nov 13 2026 16:49 x86_64 x86_64 Haiku",
+  "target": "Haiku x86_64, user VNC test session",
+  "engine_revision": "librime 1.18.0 + librime-lua 2b8cc62539541207137926234fabf78e82dfffda",
+  "test_id": "G2-IME-INLINE-BOTTOM-CANDIDATE",
+  "status": "pass",
+  "expected": "inline preedit appears only in an IME-aware BTextView; non-IME-aware client uses system Bottomline; commit happens once; candidate window shows labels/words and click selection commits the first row",
+  "observed": "scripts/gui-ime-test.sh produced six pass rows: inline preedit, inline commit 你好, Bottomline no inline, Bottomline commit 你好, candidate window visible, candidate click committed 你好. The harness log records one confirmed CHANGED event per commit.",
+  "exit_code": 0,
+  "artifact_sha256": null,
+  "evidence": [
+    "results.tsv",
+    "harness.log",
+    "noime.log",
+    "engine.log",
+    "screenshots/inline-preedit.png",
+    "screenshots/inline-commit.png",
+    "screenshots/bottomline-preedit.png",
+    "screenshots/bottomline-commit.png",
+    "screenshots/candidate.png",
+    "headless-results.tsv"
+  ],
+  "limitations": [
+    "single harness scenario, not the full U04 1000-transaction matrix",
+    "candidate click tested for row 0 only; paging, comments, multi-screen and stale-page races remain",
+    "test requires Rime to be selected manually before the script; selection uses native Deskbar/Alt+Space, no cookie guess",
+    "fresh rime_ice user-data deployment is currently slow/blocked in this environment; the Lua smoke uses a copied predeployed fixture",
+    "not a release gate pass"
+  ]
+}

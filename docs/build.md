@@ -87,3 +87,22 @@ Do not load the add-on into a working input_server until:
    has run.
 
 The current binary has never been loaded by input_server.
+
+## Lua plugin and rime-ice probe
+
+`scripts/build-librime.sh` now pins and merges
+`librime-lua` (commit in `docs/dependencies.lock`) into librime via
+`plugins/lua`. The merged library registers the `lua` module.
+
+For local rime-ice testing:
+
+```sh
+scripts/fetch-rime-ice.sh
+RIME_KEYS=rq ./build/cmake/rime_smoke \
+  build/data/rime-ice build/data/user-lua3 rime_ice
+```
+
+Expected: candidates such as `2026-12-13`, `2026年12月13日`, proving the
+`date_translator` Lua component loaded. This is a probe, not an F06/F07
+acceptance result; rime-ice licensing and the full Lua component matrix
+remain open.

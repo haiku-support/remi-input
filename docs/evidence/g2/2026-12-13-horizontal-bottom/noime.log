@@ -1,0 +1,15 @@
+harness: ready
+harness: view opcode=0 string="" sel=0,0 confirmed=0
+harness: view opcode=0 string="" sel=0,0 confirmed=0
+harness: view opcode=0 string="" sel=0,0 confirmed=0
+harness: view opcode=0 string="" sel=0,0 confirmed=0
+harness: window opcode=0 string="" sel=0,0 confirmed=0
+harness: view opcode=0 string="" sel=0,0 confirmed=0
+harness: inserted " " at 0
+harness: view opcode=0 string="" sel=0,0 confirmed=0
+harness: view opcode=0 string="" sel=0,0 confirmed=0
+harness: view opcode=0 string="" sel=0,0 confirmed=0
+harness: view opcode=0 string="" sel=0,0 confirmed=0
+harness: inserted "你" at 1
+harness: view opcode=0 string="" sel=0,0 confirmed=0
+harness: inserted "好" at 4

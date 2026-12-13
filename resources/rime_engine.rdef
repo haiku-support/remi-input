@@ -1,0 +1,6 @@
+/*
+ * Engine service is a background application: it owns the native candidate
+ * window but must not get a Deskbar entry of its own.
+ */
+resource app_signature "application/x-vnd.HaikuRime-engine";
+resource app_flags B_BACKGROUND_APP;

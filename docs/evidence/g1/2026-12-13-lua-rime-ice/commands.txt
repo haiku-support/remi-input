@@ -1,0 +1,23 @@
+# librime-lua + rime-ice G1 probe
+# date: 2026-12-13
+
+ln -sfn $PWD/build/vendor/librime-lua \
+  build/vendor/librime-1.18.0/plugins/lua
+cmake -S build/vendor/librime-1.18.0 -B build/librime-lua \
+  -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TEST=OFF \
+  -DCMAKE_PREFIX_PATH=$PWD/build/deps/prefix
+cmake --build build/librime-lua --parallel 2
+
+git -c http.proxy=http://192.168.2.100:8117 clone --depth 1 \
+  https://github.com/iDvel/rime-ice.git build/data/rime-ice
+
+rm -rf build/data/user-ice2 && mkdir -p build/data/user-ice2
+LD_PRELOAD=$PWD/build/librime-lua/lib/librime.so.1 \
+  ./build/cmake/rime_smoke build/data/rime-ice build/data/user-ice2 rime_ice
+
+# Engine service integration probe (librime-lua + rime-ice)
+# engine started with:
+# HAIKURIME_SHARED_DATA_DIR=build/data/rime-ice
+# HAIKURIME_USER_DATA_DIR=build/data/user-lua3
+# HAIKURIME_SCHEMA=rime_ice
+./build/cmake/engine_type rq

@@ -1,0 +1,571 @@
+engine: ts=68516481353 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68516735927 req=5 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68517737775 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68517739621 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68518740639 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68518742434 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68519743178 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68519744715 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68520746619 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68520748099 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68521748799 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68521750341 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68522100675 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68522751077 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68522752691 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68523753588 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68523754106 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68524754851 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68524756368 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68525757206 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68525758794 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68526760303 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68526762248 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68527763051 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68527765288 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68528765979 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68528767547 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68529780829 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68529782316 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68530783518 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68530784141 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68531785024 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68531785512 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68532786302 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68532788020 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68533788785 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68533790038 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68534790948 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68534792407 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68535793205 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68535795001 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: snapshot preedit=1 candidates=5 messenger=1
+candidate window: posted bytes=145 status=No error
+engine: ts=68536860852 req=3 reqid=1 gen=385477405125983 session=1 -> reply=4
+engine: key=110 mods=0x0 consumed=1 preedit=1 commit=0
+engine: ts=68536860964 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68536864610 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+candidate window: preedit=1 candidates=5
+candidate window: first label="1" text="你"
+engine: snapshot preedit=2 candidates=5 messenger=1
+candidate window: posted bytes=146 status=No error
+engine: ts=68536872521 req=3 reqid=1 gen=385477405125983 session=1 -> reply=4
+engine: key=105 mods=0x0 consumed=1 preedit=2 commit=0
+engine: ts=68536872636 req=11 reqid=1 gen=385477405125983 session=0 -> reply=8
+engine: ts=68536873949 req=11 reqid=1 gen=385477405125983 session=0 -> reply=8
+candidate window: place anchor=0 x=0.0 y=0.0
+candidate window: show hidden=0 frame=(1149,731,1353,755)
+candidate window: preedit=2 candidates=5
+candidate window: first label="1" text="你"
+candidate window: place anchor=0 x=0.0 y=0.0
+candidate window: show hidden=0 frame=(1149,731,1353,755)
+candidate window: place anchor=1 x=102.0 y=504.0
+candidate window: place anchor=1 x=102.0 y=504.0
+engine: snapshot preedit=4 candidates=5 messenger=1
+candidate window: posted bytes=161 status=No error
+engine: ts=68536945482 req=3 reqid=1 gen=385477405125983 session=1 -> reply=4
+candidate window: preedit=4 candidates=5
+engine: key=104 mods=0x0 consumed=1 preedit=4 commit=0
+candidate window: first label="1" text="你好"
+engine: ts=68536949572 req=11 reqid=1 gen=385477405125983 session=0 -> reply=8
+candidate window: place anchor=1 x=102.0 y=504.0
+candidate window: show hidden=0 frame=(102,529,366,553)
+candidate window: place anchor=1 x=102.0 y=504.0
+engine: snapshot preedit=5 candidates=5 messenger=1
+candidate window: posted bytes=152 status=No error
+engine: ts=68537023235 req=3 reqid=1 gen=385477405125983 session=1 -> reply=4
+engine: key=97 mods=0x0 consumed=1 preedit=5 commit=0
+candidate window: preedit=5 candidates=5
+candidate window: first label="1" text="你哈"
+engine: ts=68537029380 req=11 reqid=1 gen=385477405125983 session=0 -> reply=8
+candidate window: place anchor=1 x=102.0 y=504.0
+candidate window: show hidden=0 frame=(102,529,320,553)
+candidate window: place anchor=1 x=102.0 y=504.0
+engine: snapshot preedit=6 candidates=5 messenger=1
+candidate window: posted bytes=157 status=No error
+engine: ts=68537103988 req=3 reqid=1 gen=385477405125983 session=1 -> reply=4
+engine: key=111 mods=0x0 consumed=1 preedit=6 commit=0
+engine: ts=68537106101 req=11 reqid=1 gen=385477405125983 session=0 -> reply=8
+candidate window: preedit=6 candidates=5
+candidate window: first label="1" text="你好"
+candidate window: place anchor=1 x=102.0 y=504.0
+candidate window: show hidden=0 frame=(102,529,338,553)
+candidate window: place anchor=1 x=102.0 y=504.0
+engine: ts=68537865350 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68537866285 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68538867218 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68538867865 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68539868797 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68539870213 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68540880777 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68540882365 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68541883390 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68541884814 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68542885597 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68542887002 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68543887859 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68543888427 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68544889424 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68544890320 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68545891267 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68545892865 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68546893807 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68546895592 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68547896348 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68547896918 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68548898497 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68548900066 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68549901859 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68549907074 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68550910476 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68550912282 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68551913167 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68551913739 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68552914475 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68552916193 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68553917124 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68553919515 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68554920393 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68554921796 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68555922739 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68555923226 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68556923968 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68556925485 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68557926255 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68557928111 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68558929580 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68558931336 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68559932348 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68559933825 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68560934674 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68560936459 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68561940051 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68561941743 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68562944451 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68562946028 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68563946824 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68563948420 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68564949608 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68564950105 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68565956576 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68565958250 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68566960300 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68566961798 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68567962510 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68567964110 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68568964856 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68568965353 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68569966827 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68569968400 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68570969156 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68570970807 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: snapshot preedit=0 candidates=0 messenger=1
+candidate window: posted bytes=64 status=No error
+engine: ts=68571759346 req=3 reqid=1 gen=385477405125983 session=1 -> reply=4
+engine: key=32 mods=0x0 consumed=1 preedit=0 commit=6
+candidate window: preedit=0 candidates=0
+candidate window: posted bytes=44 status=No error
+engine: ts=68571760075 req=12 reqid=1 gen=385477405125983 session=1 -> reply=8
+candidate window: hide hidden=1 frame=(102,529)
+candidate window: preedit=0 candidates=0
+candidate window: hide hidden=1 frame=(102,529)
+engine: ts=68571971539 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68571973115 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68572973863 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68572975367 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68573976118 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68573977627 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68574981472 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68574982943 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68575983883 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68575992802 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68576993528 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68576995113 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68577995860 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68577998580 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68578999559 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68579000746 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68580001453 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68580002972 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68581003706 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68581005197 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68582006096 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68582007630 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68583008506 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68583010110 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68584010992 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68584012477 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68585013375 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68585014870 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68586015669 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68586016175 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68587017869 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68587019414 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68588020394 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68588021880 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68589022656 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68589024144 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68590032023 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68590033618 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68591034536 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68591035956 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68592037511 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68592039979 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68593040732 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68593042411 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: snapshot preedit=1 candidates=5 messenger=1
+candidate window: posted bytes=145 status=No error
+engine: ts=68593423387 req=3 reqid=1 gen=385477405125983 session=1 -> reply=4
+candidate window: preedit=1 candidates=5
+engine: key=110 mods=0x0 consumed=1 preedit=1 commit=0
+candidate window: first label="1" text="你"
+engine: ts=68593425451 req=11 reqid=1 gen=385477405125983 session=0 -> reply=8
+candidate window: place anchor=1 x=102.0 y=504.0
+candidate window: show hidden=0 frame=(102,529,306,553)
+candidate window: place anchor=1 x=168.0 y=168.0
+engine: snapshot preedit=2 candidates=5 messenger=1
+candidate window: posted bytes=146 status=No error
+engine: ts=68593501273 req=3 reqid=1 gen=385477405125983 session=1 -> reply=4
+candidate window: preedit=2 candidates=5
+engine: key=105 mods=0x0 consumed=1 preedit=2 commit=0
+candidate window: first label="1" text="你"
+candidate window: place anchor=1 x=168.0 y=168.0
+candidate window: show hidden=0 frame=(168,193,372,217)
+engine: ts=68593504493 req=11 reqid=1 gen=385477405125983 session=0 -> reply=8
+candidate window: place anchor=1 x=168.0 y=168.0
+engine: snapshot preedit=4 candidates=5 messenger=1
+candidate window: posted bytes=161 status=No error
+engine: ts=68593581828 req=3 reqid=1 gen=385477405125983 session=1 -> reply=4
+candidate window: preedit=4 candidates=5
+engine: key=104 mods=0x0 consumed=1 preedit=4 commit=0
+candidate window: first label="1" text="你好"
+engine: ts=68593584209 req=11 reqid=1 gen=385477405125983 session=0 -> reply=8
+candidate window: place anchor=1 x=168.0 y=168.0
+candidate window: show hidden=0 frame=(168,193,432,217)
+candidate window: place anchor=1 x=168.0 y=168.0
+engine: snapshot preedit=5 candidates=5 messenger=1
+candidate window: posted bytes=152 status=No error
+engine: ts=68593660230 req=3 reqid=1 gen=385477405125983 session=1 -> reply=4
+candidate window: preedit=5 candidates=5
+engine: key=97 mods=0x0 consumed=1 preedit=5 commit=0
+candidate window: first label="1" text="你哈"
+candidate window: place anchor=1 x=168.0 y=168.0
+engine: ts=68593662974 req=11 reqid=1 gen=385477405125983 session=0 -> reply=8
+candidate window: show hidden=0 frame=(168,193,386,217)
+candidate window: place anchor=1 x=168.0 y=168.0
+engine: snapshot preedit=6 candidates=5 messenger=1
+candidate window: posted bytes=157 status=No error
+engine: ts=68593740423 req=3 reqid=1 gen=385477405125983 session=1 -> reply=4
+candidate window: preedit=6 candidates=5
+engine: key=111 mods=0x0 consumed=1 preedit=6 commit=0
+candidate window: first label="1" text="你好"
+candidate window: place anchor=1 x=168.0 y=168.0
+engine: ts=68593744437 req=11 reqid=1 gen=385477405125983 session=0 -> reply=8
+candidate window: show hidden=0 frame=(168,193,404,217)
+candidate window: place anchor=1 x=168.0 y=168.0
+engine: ts=68594043328 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68594043857 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68595044564 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68595046118 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68596046871 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68596047350 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68597052951 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68597054642 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68598056780 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68598059149 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: snapshot preedit=0 candidates=0 messenger=1
+candidate window: posted bytes=64 status=No error
+candidate window: preedit=0 candidates=0
+engine: ts=68598192329 req=3 reqid=1 gen=385477405125983 session=1 -> reply=4
+engine: key=32 mods=0x0 consumed=1 preedit=0 commit=6
+candidate window: hide hidden=1 frame=(168,193)
+candidate window: posted bytes=44 status=No error
+engine: ts=68598195672 req=12 reqid=1 gen=385477405125983 session=1 -> reply=8
+candidate window: preedit=0 candidates=0
+candidate window: hide hidden=1 frame=(168,193)
+engine: ts=68599060009 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68599061046 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68600061812 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68600063490 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68601074813 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68601075386 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68602076083 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68602077598 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68603078420 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68603080279 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68604081107 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68604083982 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68605084802 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68605086313 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68606087943 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68606088481 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68607090184 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68607091991 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68608095169 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68608096907 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: snapshot preedit=0 candidates=0 messenger=1
+candidate window: posted bytes=64 status=No error
+candidate window: preedit=0 candidates=0
+engine: ts=68608574449 req=3 reqid=1 gen=385477405125983 session=1 -> reply=4
+engine: key=32 mods=0x0 consumed=0 preedit=0 commit=0
+candidate window: hide hidden=1 frame=(168,193)
+engine: ts=68609097835 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68609099359 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68610100356 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68610101850 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68611102647 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68611104094 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68612104917 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68612106434 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68613107342 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68613108432 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68614109181 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68614110682 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68615111830 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68615113352 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68616114163 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68616114671 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68617116513 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68617117042 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68618117769 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68618119285 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68619120037 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68619121855 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68620122744 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68620124248 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68621125153 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68621126631 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68622127364 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68622127875 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68623128607 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68623130121 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68624130902 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68624132413 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68625133576 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68625134701 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68626135729 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68626136227 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68627136957 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68627138476 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68628139678 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68628141159 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68629141936 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68629143565 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68630144322 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68630146104 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: snapshot preedit=1 candidates=5 messenger=1
+candidate window: posted bytes=145 status=No error
+engine: ts=68630238325 req=3 reqid=1 gen=385477405125983 session=1 -> reply=4
+engine: key=110 mods=0x0 consumed=1 preedit=1 commit=0
+candidate window: preedit=1 candidates=5
+candidate window: first label="1" text="你"
+engine: ts=68630241406 req=11 reqid=1 gen=385477405125983 session=0 -> reply=8
+candidate window: place anchor=1 x=168.0 y=168.0
+candidate window: show hidden=0 frame=(168,193,372,217)
+candidate window: place anchor=1 x=144.0 y=504.0
+engine: snapshot preedit=2 candidates=5 messenger=1
+candidate window: posted bytes=146 status=No error
+engine: ts=68630315726 req=3 reqid=1 gen=385477405125983 session=1 -> reply=4
+candidate window: preedit=2 candidates=5
+engine: key=105 mods=0x0 consumed=1 preedit=2 commit=0
+candidate window: first label="1" text="你"
+engine: ts=68630317728 req=11 reqid=1 gen=385477405125983 session=0 -> reply=8
+candidate window: place anchor=1 x=144.0 y=504.0
+candidate window: show hidden=0 frame=(144,529,348,553)
+candidate window: place anchor=1 x=144.0 y=504.0
+engine: snapshot preedit=4 candidates=5 messenger=1
+candidate window: posted bytes=161 status=No error
+engine: ts=68630396610 req=3 reqid=1 gen=385477405125983 session=1 -> reply=4
+candidate window: preedit=4 candidates=5
+engine: key=104 mods=0x0 consumed=1 preedit=4 commit=0
+candidate window: first label="1" text="你好"
+candidate window: place anchor=1 x=144.0 y=504.0
+engine: ts=68630399129 req=11 reqid=1 gen=385477405125983 session=0 -> reply=8
+candidate window: show hidden=0 frame=(144,529,408,553)
+candidate window: place anchor=1 x=144.0 y=504.0
+engine: snapshot preedit=5 candidates=5 messenger=1
+candidate window: posted bytes=152 status=No error
+engine: ts=68630474803 req=3 reqid=1 gen=385477405125983 session=1 -> reply=4
+candidate window: preedit=5 candidates=5
+engine: key=97 mods=0x0 consumed=1 preedit=5 commit=0
+candidate window: first label="1" text="你哈"
+candidate window: place anchor=1 x=144.0 y=504.0
+engine: ts=68630477453 req=11 reqid=1 gen=385477405125983 session=0 -> reply=8
+candidate window: show hidden=0 frame=(144,529,362,553)
+candidate window: place anchor=1 x=144.0 y=504.0
+engine: snapshot preedit=6 candidates=5 messenger=1
+candidate window: posted bytes=157 status=No error
+engine: ts=68630554493 req=3 reqid=1 gen=385477405125983 session=1 -> reply=4
+candidate window: preedit=6 candidates=5
+engine: key=111 mods=0x0 consumed=1 preedit=6 commit=0
+candidate window: first label="1" text="你好"
+engine: ts=68630556176 req=11 reqid=1 gen=385477405125983 session=0 -> reply=8
+candidate window: place anchor=1 x=144.0 y=504.0
+candidate window: show hidden=0 frame=(144,529,380,553)
+candidate window: place anchor=1 x=144.0 y=504.0
+engine: ts=68631147020 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68631147525 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68632148214 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68632149749 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68633150820 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68633152419 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68634153258 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68634155138 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: snapshot preedit=0 candidates=0 messenger=1
+candidate window: posted bytes=64 status=No error
+candidate window: preedit=0 candidates=0
+engine: ts=68635014789 req=3 reqid=1 gen=385477405125983 session=1 -> reply=4
+engine: key=32 mods=0x0 consumed=1 preedit=0 commit=6
+candidate window: hide hidden=1 frame=(144,529)
+candidate window: posted bytes=44 status=No error
+candidate window: preedit=0 candidates=0
+engine: ts=68635017022 req=12 reqid=1 gen=385477405125983 session=1 -> reply=8
+candidate window: hide hidden=1 frame=(144,529)
+engine: ts=68635155914 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68635157493 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68636158286 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68636159861 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68637160680 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68637164664 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68638165518 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68638166023 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68639171187 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68639172895 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68640177073 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68640178739 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68641179695 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68641181212 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68642182434 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68642183913 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68643184831 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68643185436 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68644186257 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68644188002 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68645188799 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68645190548 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: snapshot preedit=0 candidates=0 messenger=1
+candidate window: posted bytes=64 status=No error
+engine: ts=68645475969 req=3 reqid=1 gen=385477405125983 session=1 -> reply=4
+engine: key=32 mods=0x0 consumed=0 preedit=0 commit=0
+candidate window: preedit=0 candidates=0
+candidate window: hide hidden=1 frame=(144,529)
+engine: ts=68646191517 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68646192947 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68647193891 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68647195392 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68648196321 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68648197742 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68649198657 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68649207759 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68650208553 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68650210032 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68651210809 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68651211724 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68652212626 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68652214234 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68653214965 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68653216512 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68654217264 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68654219328 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68655220323 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68655221822 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68656222750 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68656224300 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68657225179 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68657226635 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68658227595 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68658228096 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68659228849 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68659229376 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68660230142 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68660231660 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68661232381 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68661233802 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68662234949 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68662236386 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68663243914 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68663245350 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68664246430 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68664247960 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68665248867 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68665250414 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68666253897 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68666255589 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: snapshot preedit=1 candidates=5 messenger=1
+candidate window: posted bytes=145 status=No error
+engine: ts=68667137140 req=3 reqid=1 gen=385477405125983 session=1 -> reply=4
+engine: key=110 mods=0x0 consumed=1 preedit=1 commit=0
+candidate window: preedit=1 candidates=5
+candidate window: first label="1" text="你"
+engine: ts=68667139554 req=11 reqid=1 gen=385477405125983 session=0 -> reply=8
+candidate window: place anchor=1 x=144.0 y=504.0
+candidate window: show hidden=0 frame=(144,529,348,553)
+candidate window: place anchor=1 x=172.0 y=168.0
+engine: snapshot preedit=2 candidates=5 messenger=1
+candidate window: posted bytes=146 status=No error
+engine: ts=68667216426 req=3 reqid=1 gen=385477405125983 session=1 -> reply=4
+candidate window: preedit=2 candidates=5
+engine: key=105 mods=0x0 consumed=1 preedit=2 commit=0
+candidate window: first label="1" text="你"
+candidate window: place anchor=1 x=172.0 y=168.0
+engine: ts=68667219300 req=11 reqid=1 gen=385477405125983 session=0 -> reply=8
+candidate window: show hidden=0 frame=(172,193,376,217)
+candidate window: place anchor=1 x=172.0 y=168.0
+engine: ts=68667256509 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68667257489 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: snapshot preedit=4 candidates=5 messenger=1
+candidate window: posted bytes=161 status=No error
+engine: ts=68667297065 req=3 reqid=1 gen=385477405125983 session=1 -> reply=4
+candidate window: preedit=4 candidates=5
+engine: key=104 mods=0x0 consumed=1 preedit=4 commit=0
+candidate window: first label="1" text="你好"
+engine: ts=68667300052 req=11 reqid=1 gen=385477405125983 session=0 -> reply=8
+candidate window: place anchor=1 x=172.0 y=168.0
+candidate window: show hidden=0 frame=(172,193,436,217)
+candidate window: place anchor=1 x=172.0 y=168.0
+engine: snapshot preedit=5 candidates=5 messenger=1
+candidate window: posted bytes=152 status=No error
+candidate window: preedit=5 candidates=5
+engine: ts=68667375231 req=3 reqid=1 gen=385477405125983 session=1 -> reply=4
+candidate window: first label="1" text="你哈"
+engine: key=97 mods=0x0 consumed=1 preedit=5 commit=0
+candidate window: place anchor=1 x=172.0 y=168.0
+candidate window: show hidden=0 frame=(172,193,390,217)
+engine: ts=68667378861 req=11 reqid=1 gen=385477405125983 session=0 -> reply=8
+candidate window: place anchor=1 x=172.0 y=168.0
+engine: snapshot preedit=6 candidates=5 messenger=1
+candidate window: posted bytes=157 status=No error
+engine: ts=68667455577 req=3 reqid=1 gen=385477405125983 session=1 -> reply=4
+candidate window: preedit=6 candidates=5
+engine: key=111 mods=0x0 consumed=1 preedit=6 commit=0
+candidate window: first label="1" text="你好"
+engine: ts=68667457419 req=11 reqid=1 gen=385477405125983 session=0 -> reply=8
+candidate window: place anchor=1 x=172.0 y=168.0
+candidate window: show hidden=0 frame=(172,193,408,217)
+candidate window: place anchor=1 x=172.0 y=168.0
+engine: ts=68668258875 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68668260402 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68669261353 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68669261836 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68670269073 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68670270680 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68671276206 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68671277928 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68672280136 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68672281644 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68673282712 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68673284232 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+candidate window: click x=12.0 y=12.0 item=0 items=5
+engine: snapshot preedit=0 candidates=0 messenger=1
+candidate window: posted bytes=64 status=No error
+engine: ts=68673308105 req=13 reqid=1 gen=385477405125983 session=1 -> reply=14
+candidate window: preedit=0 candidates=0
+candidate window: posted bytes=44 status=No error
+engine: ts=68673309165 req=12 reqid=1 gen=385477405125983 session=1 -> reply=8
+candidate window: hide hidden=1 frame=(172,193)
+candidate window: preedit=0 candidates=0
+candidate window: hide hidden=1 frame=(172,193)
+engine: ts=68674284978 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68674286457 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8
+engine: ts=68675287255 req=1 reqid=1 gen=0 session=0 -> reply=2
+engine: ts=68675288770 req=7 reqid=2 gen=385477405125983 session=0 -> reply=8

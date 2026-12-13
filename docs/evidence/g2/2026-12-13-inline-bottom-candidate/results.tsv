@@ -1,0 +1,6 @@
+inline_preedit	pass	build/verify/gui-2026-12-13-gui-final/inline-preedit.png
+inline_commit	pass	build/verify/gui-2026-12-13-gui-final/inline-commit.png
+bottomline_no_inline	pass	build/verify/gui-2026-12-13-gui-final/bottomline-preedit.png
+bottomline_commit	pass	build/verify/gui-2026-12-13-gui-final/bottomline-commit.png
+candidate_window	pass	build/verify/gui-2026-12-13-gui-final/candidate.png
+candidate_click	pass	build/verify/gui-2026-12-13-gui-final/candidate.png

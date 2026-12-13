@@ -8,6 +8,7 @@
  * Usage: rime_smoke <shared-data-dir> <user-data-dir> [schema-id]
  */
 #include <cstdio>
+#include <cstdlib>
 #include <string>
 
 #include "../src/engine/RimeAdapter.h"
@@ -89,14 +90,19 @@ main(int argc, char** argv)
 	fprintf(stderr, "selected schema: %s\n", schema);
 
 	uint32_t sequence = 0;
-	const uint32_t keys[] = { 'n', 'i', 0x20 };
+	std::string keyString = "ni ";
+	if (const char* overrideKeys = getenv("RIME_KEYS"))
+		keyString = overrideKeys;
 	EngineResult result;
-	for (size_t i = 0; i < sizeof(keys) / sizeof(keys[0]); i++) {
+	for (size_t i = 0; i < keyString.size(); i++) {
 		result = EngineResult();
 		error = engine.ProcessKey(token, ++sequence,
-			KeyEvent{ keys[i], 0, false, sequence }, &result);
+			KeyEvent{ static_cast<uint32_t>(
+				static_cast<unsigned char>(keyString[i])), 0, false,
+				sequence }, &result);
 		char label[32];
-		snprintf(label, sizeof(label), "key %u", keys[i]);
+		snprintf(label, sizeof(label), "key %u",
+			static_cast<unsigned char>(keyString[i]));
 		PrintResult(label, result);
 		if (error != Error::kOk) {
 			fprintf(stderr, "process key failed: %s\n", ErrorName(error));
@@ -104,8 +110,14 @@ main(int argc, char** argv)
 		}
 	}
 
-	if (!result.hasCommit || result.commit.empty()) {
-		fprintf(stderr, "FAIL: no commit produced\n");
+	for (size_t i = 0; i < result.snapshot.menu.candidates.size()
+			&& i < 10; i++) {
+		fprintf(stderr, "candidate %zu: %s\n", i,
+			result.snapshot.menu.candidates[i].text.c_str());
+	}
+	if ((!result.hasCommit || result.commit.empty())
+		&& result.snapshot.menu.candidates.empty()) {
+		fprintf(stderr, "FAIL: no commit or candidates produced\n");
 		return 1;
 	}
 

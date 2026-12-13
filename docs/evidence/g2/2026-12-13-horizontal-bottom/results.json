@@ -1,0 +1,14 @@
+{
+  "gate": "G2",
+  "commit": "f4facf693cce008eaf8161655e22e58706cbfc7b",
+  "haiku_revision": "Haiku shredder R1~beta6 hrev59866+101 Nov 13 2026 16:49 x86_64 x86_64 Haiku",
+  "target": "Haiku x86_64, VNC user session",
+  "test_id": "G2-CANDIDATE-HORIZONTAL-BOTTOM",
+  "status": "pass",
+  "expected": "candidate list horizontal by default; placed below the system Bottomline when it fits; inline and Bottomline paths still commit exactly once",
+  "observed": "harness frames are one row high (e.g. 172,193,376,217); Pe candidate frame is below the 350x16 Bottomline (102,529,338,553); click item 0 commits; all six GUI checks pass",
+  "exit_code": 0,
+  "artifact_sha256": null,
+  "evidence": ["results.tsv", "screenshots/pe-horizontal.png", "screenshots/harness-candidate.png", "screenshots/harness-inline.png", "harness.log", "noime.log", "engine.log"],
+  "limitations": ["single Pe screenshot; candidate paging and multi-screen not covered", "system Bottomline remains fixed 350x16", "inline is frozen but still system-driven for BTextView", "not a release gate"]
+}

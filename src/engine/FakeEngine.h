@@ -32,6 +32,11 @@ public:
 	Error ProcessKey(uint64_t sessionToken, uint32_t sequence,
 		const KeyEvent& key, EngineResult* result) override;
 	Error ClearComposition(uint64_t sessionToken) override;
+	Error SetOption(const std::string& name, bool value) override;
+	Error SelectCandidate(uint64_t sessionToken, int32_t pageNumber,
+		int32_t index, EngineResult* result) override;
+	Error GetSchemaList(std::vector<SchemaInfo>* schemas) override;
+	Error SelectSchema(const std::string& schemaId) override;
 
 	void SetReady(bool ready) { fReady = ready; }
 	void SetGeneration(uint64_t generation) { fGeneration = generation; }
@@ -44,6 +49,7 @@ private:
 	uint64_t	fSessionToken;
 	uint64_t	fNextSessionToken;
 	std::string	fPreedit;
+	bool		fAsciiMode;
 };
 
 

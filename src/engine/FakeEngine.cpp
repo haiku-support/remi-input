@@ -76,7 +76,7 @@ FakeEngine::_MakeSnapshot() const
 	snapshot.status.schemaId = "fake";
 	snapshot.status.schemaName = "Fake";
 	snapshot.status.isComposing = !fPreedit.empty();
-	snapshot.status.isAsciiMode = false;
+	snapshot.status.isAsciiMode = fAsciiMode;
 
 	if (!fPreedit.empty()) {
 		snapshot.menu.pageSize = 2;
@@ -105,6 +105,17 @@ FakeEngine::ClearComposition(uint64_t sessionToken)
 	if (fSessionToken == 0 || sessionToken != fSessionToken)
 		return Error::kStale;
 	fPreedit.clear();
+	return Error::kOk;
+}
+
+
+Error
+FakeEngine::SetOption(const std::string& name, bool value)
+{
+	if (fSessionToken == 0)
+		return Error::kUnavailable;
+	if (name == "ascii_mode")
+		fAsciiMode = value;
 	return Error::kOk;
 }
 
@@ -162,6 +173,48 @@ FakeEngine::ProcessKey(uint64_t sessionToken, uint32_t sequence,
 		}
 	}
 
+	result->snapshot = _MakeSnapshot();
+	return Error::kOk;
+}
+
+
+Error
+FakeEngine::GetSchemaList(std::vector<SchemaInfo>* schemas)
+{
+	if (schemas == NULL)
+		return Error::kInvalidArgument;
+	schemas->clear();
+	schemas->push_back(SchemaInfo{"luna_pinyin", "Luna Pinyin"});
+	return Error::kOk;
+}
+
+
+Error
+FakeEngine::SelectSchema(const std::string& schemaId)
+{
+	return schemaId == "luna_pinyin" ? Error::kOk : Error::kInvalidArgument;
+}
+
+
+Error
+FakeEngine::SelectCandidate(uint64_t sessionToken, int32_t pageNumber,
+	int32_t index, EngineResult* result)
+{
+	if (result == NULL)
+		return Error::kInvalidArgument;
+	if (!fReady)
+		return Error::kUnavailable;
+	if (fSessionToken == 0 || sessionToken != fSessionToken
+		|| pageNumber != 0)
+		return Error::kStale;
+	if (fPreedit.empty() || index < 0 || index > 1)
+		return Error::kInvalidArgument;
+
+	result->consumed = true;
+	result->hasCommit = true;
+	result->commit = index == 0
+		? "\xe7\x94\xb2" : "\xe4\xb9\x99";
+	fPreedit.clear();
 	result->snapshot = _MakeSnapshot();
 	return Error::kOk;
 }

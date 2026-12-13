@@ -29,6 +29,31 @@ EngineCore::Initialize(std::string* version)
 }
 
 
+Error
+EngineCore::SetOption(const std::string& name, bool value)
+{
+	if (fSessionToken == 0)
+		return Error::kStale;
+	return fEngine.SetOption(name, value);
+}
+
+
+Error
+EngineCore::GetSchemaList(std::vector<SchemaInfo>* schemas)
+{
+	return fEngine.GetSchemaList(schemas);
+}
+
+
+Error
+EngineCore::SelectSchema(const std::string& schemaId)
+{
+	if (!IsReady() || fSessionToken == 0)
+		return Error::kUnavailable;
+	return fEngine.SelectSchema(schemaId);
+}
+
+
 bool
 EngineCore::TakeAnchor(wire::Anchor* anchor)
 {
@@ -50,6 +75,19 @@ EngineCore::_FailKey(wire::Message* reply, Error error)
 	keyReply.hasCommit = false;
 	keyReply.hasSnapshot = false;
 	return wire::EncodeKeyReply(keyReply, reply->payload);
+}
+
+
+Error
+EngineCore::_FailSelect(wire::Message* reply, Error error)
+{
+	reply->type = wire::MessageType::kSelectReply;
+	wire::KeyReply selectReply;
+	selectReply.error = error;
+	selectReply.consumed = false;
+	selectReply.hasCommit = false;
+	selectReply.hasSnapshot = false;
+	return wire::EncodeKeyReply(selectReply, reply->payload);
 }
 
 
@@ -99,6 +137,42 @@ EngineCore::_HandleKey(const wire::Message& request, wire::Message* reply)
 	keyReply.snapshot = result.snapshot;
 	reply->type = wire::MessageType::kKeyReply;
 	return wire::EncodeKeyReply(keyReply, reply->payload);
+}
+
+
+Error
+EngineCore::_HandleSelect(const wire::Message& request, wire::Message* reply)
+{
+	wire::SelectRequest selectRequest;
+	Error error = wire::DecodeSelectRequest(request, selectRequest);
+	if (error != Error::kOk)
+		return _FailSelect(reply, Error::kProtocolError);
+
+	if (!IsReady())
+		return _FailSelect(reply, Error::kUnavailable);
+	if (fSessionToken == 0 || request.sessionToken != fSessionToken)
+		return _FailSelect(reply, Error::kStale);
+
+	EngineResult result;
+	error = fEngine.SelectCandidate(fSessionToken, selectRequest.pageNumber,
+		selectRequest.index, &result);
+	if (error != Error::kOk)
+		return _FailSelect(reply, error);
+	if (result.hasCommit
+		&& (result.commit.empty() || result.commit.size()
+			> limits::kMaxCommitBytes)) {
+		return _FailSelect(reply, Error::kEngineError);
+	}
+
+	wire::KeyReply selectReply;
+	selectReply.error = Error::kOk;
+	selectReply.consumed = result.consumed;
+	selectReply.hasCommit = result.hasCommit;
+	selectReply.commit = result.commit;
+	selectReply.hasSnapshot = true;
+	selectReply.snapshot = result.snapshot;
+	reply->type = wire::MessageType::kSelectReply;
+	return wire::EncodeKeyReply(selectReply, reply->payload);
 }
 
 
@@ -167,6 +241,9 @@ EngineCore::Handle(const wire::Message& request, wire::Message* reply,
 
 		case wire::MessageType::kKey:
 			return _HandleKey(request, reply);
+
+		case wire::MessageType::kSelect:
+			return _HandleSelect(request, reply);
 
 		case wire::MessageType::kCancel:
 		{

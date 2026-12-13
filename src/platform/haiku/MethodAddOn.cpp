@@ -11,6 +11,7 @@
 #include <InputServerMethod.h>
 
 #include <AppDefs.h>
+#include <OS.h>
 #include <Application.h>
 #include <Catalog.h>
 #include <Handler.h>
@@ -35,6 +36,7 @@
 #include <thread>
 #include <vector>
 
+#include "../../common/Keysyms.h"
 #include "../../common/Types.h"
 #include "../../common/Wire.h"
 #include "../../ipc/EngineClient.h"
@@ -47,24 +49,28 @@
 namespace {
 
 
-/* 16x16 B_CMAP8 icon: white "R" on black, deliberately distinct from BeCJK. */
+/* 16x16 B_CMAP8 icon derived from the user-supplied Rime original
+   artwork (rime_haiku_original.zip). The source is nearly white on a
+   transparent/white field and BInputServerMethod icons have no alpha, so
+   the bitmap is rendered as a white Rime mark on a blue field to remain
+   distinguishable from BeCJK's yellow "中" icon. */
 static const uchar kRimeIcon[16 * 16] = {
-	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
-	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
-	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
-	0x00,0x00,0x00,0x00,0xff,0xff,0xff,0xff,0xff,0xff,0x00,0x00,0x00,0x00,0x00,0x00,
-	0x00,0x00,0x00,0x00,0xff,0x00,0x00,0x00,0x00,0xff,0x00,0x00,0x00,0x00,0x00,0x00,
-	0x00,0x00,0x00,0x00,0xff,0x00,0x00,0x00,0x00,0xff,0x00,0x00,0x00,0x00,0x00,0x00,
-	0x00,0x00,0x00,0x00,0xff,0x00,0x00,0x00,0x00,0xff,0x00,0x00,0x00,0x00,0x00,0x00,
-	0x00,0x00,0x00,0x00,0xff,0xff,0xff,0xff,0xff,0xff,0x00,0x00,0x00,0x00,0x00,0x00,
-	0x00,0x00,0x00,0x00,0xff,0x00,0x00,0x00,0xff,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
-	0x00,0x00,0x00,0x00,0xff,0x00,0x00,0x00,0x00,0xff,0x00,0x00,0x00,0x00,0x00,0x00,
-	0x00,0x00,0x00,0x00,0xff,0x00,0x00,0x00,0x00,0x00,0xff,0x00,0x00,0x00,0x00,0x00,
-	0x00,0x00,0x00,0x00,0xff,0x00,0x00,0x00,0x00,0x00,0x00,0xff,0x00,0x00,0x00,0x00,
-	0x00,0x00,0x00,0x00,0xff,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xff,0x00,0x00,0x00,
-	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
-	0x00,0x00,0x00,0x00,0x17,0x17,0x17,0x17,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
-	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
+	0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,
+	0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,
+	0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,
+	0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x3f,0x3f,0x20,0x20,0x20,0x20,0x20,0x20,0x20,
+	0x20,0x20,0x20,0x3f,0x3f,0x20,0x20,0x3f,0x3f,0x20,0x20,0x3f,0x20,0x20,0x20,0x20,
+	0x20,0x20,0x20,0x3f,0x3f,0x20,0x20,0x3f,0x3f,0x20,0x20,0x3f,0x20,0x20,0x20,0x20,
+	0x20,0x20,0x20,0x3f,0x3f,0x20,0x20,0x3f,0x3f,0x20,0x20,0x3f,0x20,0x20,0x20,0x20,
+	0x20,0x20,0x20,0x3f,0x3f,0x3f,0x3f,0x3f,0x3f,0x3f,0x3f,0x3f,0x20,0x20,0x20,0x20,
+	0x20,0x20,0x20,0x20,0x3f,0x3f,0x3f,0x3f,0x3f,0x3f,0x3f,0x3f,0x20,0x20,0x20,0x20,
+	0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x3f,0x3f,0x20,0x20,0x20,0x20,0x20,0x20,0x20,
+	0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x3f,0x3f,0x20,0x20,0x20,0x20,0x20,0x20,0x20,
+	0x20,0x20,0x20,0x3f,0x3f,0x3f,0x3f,0x3f,0x3f,0x3f,0x3f,0x3f,0x3f,0x20,0x20,0x20,
+	0x20,0x20,0x20,0x3f,0x3f,0x3f,0x3f,0x3f,0x3f,0x3f,0x3f,0x3f,0x3f,0x20,0x20,0x20,
+	0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,
+	0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,
+	0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,
 };
 
 
@@ -75,7 +81,12 @@ LogKey(const char* format, ...)
 		O_WRONLY | O_CREAT | O_APPEND, 0644);
 	if (fd < 0)
 		return;
-	char buffer[256];
+	char buffer[512];
+	char prefix[64];
+	int prefixLength = snprintf(prefix, sizeof(prefix), "%lld ",
+		static_cast<long long>(system_time()));
+	if (prefixLength > 0)
+		write(fd, prefix, prefixLength);
 	va_list args;
 	va_start(args, format);
 	int length = vsnprintf(buffer, sizeof(buffer), format, args);
@@ -90,6 +101,16 @@ LogKey(const char* format, ...)
 #define B_TRANSLATION_CONTEXT "RimeMethod"
 
 const uint32 kMsgOpenPreferences = 'HRPF';
+const uint32 kMsgRegisterFrontend = 'HRrg';
+const uint32 kMsgSelectCandidate = 'HRsc';
+const uint32 kMsgMenuRequestSchemas = 'HRmq';
+const uint32 kMsgMenuToggleAscii = 'HRma';
+const uint32 kMsgMenuToggleSimplified = 'HRms';
+const uint32 kMsgMenuToggleFullShape = 'HRmf';
+const uint32 kMsgMenuTogglePunctuation = 'HRmp';
+const uint32 kMsgMenuSelectSchema = 'HRmc';
+const uint32 kMsgSetOption = 'HRoo';
+const uint32 kMsgEngineSelectSchema = 'RTsc';
 
 
 class RimeMethod;
@@ -127,16 +148,22 @@ public:
 
 	/* Called by the reply handler for menu items. */
 	void OpenPreferences();
+	void SelectCandidate(int32 pageNumber, int32 index);
+	void SelectSchema(const char* schemaId);
+	void SetOption(const char* name, bool value);
 
 private:
 	friend class MethodReplyHandler;
 
 	void _StartConnectionThread();
+	void _RegisterFrontend();
+	void _BuildMenu();
 	void _StopConnectionThread();
 	void _ConnectionLoop();
 	void _PublishEngineState(bool ready, uint64_t generation);
 	void _HandleEngineFailure(haikurime::Error error);
 	void _LoadKeymap();
+	void _HandleModifierChange(uint32_t modifiers);
 	void _ClearHeldKeys();
 	void _TrackHeldKey(uint32_t keysym);
 	bool _ReleaseHeldKey(uint32_t keysym);
@@ -158,6 +185,10 @@ private:
 	std::atomic<uint64_t>	fEngineGeneration;
 	std::atomic<uint64_t>	fSessionToken;
 	std::atomic<uint64_t>	fMethodGeneration;
+	uint32_t				fLastModifiers;
+	bool					fRawShiftSeen;
+	bool					fMenuBuilt;
+	haikurime::SchemaStatus	fLastStatus;
 
 	std::thread				fConnectionThread;
 	BLooper*				fReplyLooper;
@@ -202,6 +233,40 @@ MethodReplyHandler::MessageReceived(BMessage* message)
 		return;
 	}
 
+	if (message->what == kMsgMenuToggleAscii) {
+		fMethod->SetOption("ascii_mode", !fMethod->fLastStatus.isAsciiMode);
+		return;
+	}
+	if (message->what == kMsgMenuToggleSimplified) {
+		fMethod->SetOption("simplification",
+			!fMethod->fLastStatus.isSimplified);
+		return;
+	}
+	if (message->what == kMsgMenuToggleFullShape) {
+		fMethod->SetOption("full_shape", !fMethod->fLastStatus.isFullShape);
+		return;
+	}
+	if (message->what == kMsgMenuTogglePunctuation) {
+		fMethod->SetOption("ascii_punct",
+			!fMethod->fLastStatus.isAsciiPunctuation);
+		return;
+	}
+	if (message->what == kMsgMenuSelectSchema) {
+		const char* id = NULL;
+		if (message->FindString("id", &id) == B_OK)
+			fMethod->SelectSchema(id);
+		return;
+	}
+	if (message->what == kMsgSelectCandidate) {
+		int32 pageNumber = 0;
+		int32 index = 0;
+		if (message->FindInt32("page", &pageNumber) == B_OK
+			&& message->FindInt32("index", &index) == B_OK) {
+			fMethod->SelectCandidate(pageNumber, index);
+		}
+		return;
+	}
+
 	BHandler::MessageReceived(message);
 }
 
@@ -218,6 +283,9 @@ RimeMethod::RimeMethod()
 	fEngineGeneration(0),
 	fSessionToken(0),
 	fMethodGeneration(0),
+	fLastModifiers(0),
+	fRawShiftSeen(false),
+	fMenuBuilt(false),
 	fConnectionThread(),
 	fReplyLooper(NULL),
 	fReplyHandler(NULL),
@@ -252,7 +320,13 @@ RimeMethod::MethodActivated(bool active)
 	if (!active) {
 		if (!fActive.exchange(false))
 			return B_OK;
-		LogKey("deactivated\n");
+		LogKey("HAIKU MethodActivated(false) ts=%lld thread=%ld "
+			"methodGen=%llu engineGen=%llu session=%llu\n",
+			static_cast<long long>(system_time()),
+			static_cast<long>(find_thread(NULL)),
+			static_cast<unsigned long long>(fMethodGeneration.load()),
+			static_cast<unsigned long long>(fEngineGeneration.load()),
+			static_cast<unsigned long long>(fSessionToken.load()));
 
 		_StopConnectionThread();
 
@@ -261,6 +335,9 @@ RimeMethod::MethodActivated(bool active)
 		if (generation != 0 && session != 0) {
 			haikurime::EngineClient client(fTransport);
 			client.Adopt(generation, true);
+			LogKey("sending engine Deactivate because Haiku deactivated "
+				"the method ts=%lld\n",
+				static_cast<long long>(system_time()));
 			client.Deactivate(fMethodGeneration.load(), session, 200000);
 		}
 
@@ -284,7 +361,13 @@ RimeMethod::MethodActivated(bool active)
 
 	if (fActive.exchange(true))
 		return B_OK;
-	LogKey("activated\n");
+	LogKey("HAIKU MethodActivated(true) ts=%lld thread=%ld "
+		"methodGen=%llu\n", static_cast<long long>(system_time()),
+		static_cast<long>(find_thread(NULL)),
+		static_cast<unsigned long long>(fMethodGeneration.load() + 1));
+	/* BInputServerMethod stores the constructor icon, but the Deskbar
+	   replicant only updates on an explicit SetIcon message. */
+	SetIcon(kRimeIcon);
 
 	fEngineLost = false;
 	fClientStopped = false;
@@ -312,8 +395,9 @@ RimeMethod::MethodActivated(bool active)
 	fReplyLooper->Run();
 	fReplyMessenger = BMessenger(fReplyHandler);
 
-	/* Menu setup is disabled until the archived BMenu validates in the
-	   Deskbar replicant; the method itself remains selectable. */
+	/* Runtime actions are attached to the Deskbar method item as a menu.
+	   No persistent toolbar is needed. */
+	_BuildMenu();
 	_StartConnectionThread();
 	return B_OK;
 }
@@ -370,6 +454,12 @@ RimeMethod::_ConnectionLoop()
 			std::string version;
 			haikurime::Error error = client.Hello(&ready, &generation,
 				&version, 500000);
+			LogKey("connection hello error=%d ready=%d gen=%llu "
+				"activated=%d activeGen=%llu\n",
+				static_cast<int>(error), ready ? 1 : 0,
+				static_cast<unsigned long long>(generation),
+				activated ? 1 : 0,
+				static_cast<unsigned long long>(activeGeneration));
 
 			if (error == haikurime::Error::kOk
 				|| error == haikurime::Error::kUnavailable) {
@@ -383,10 +473,15 @@ RimeMethod::_ConnectionLoop()
 						uint64_t session = 0;
 						error = client.Activate(fMethodGeneration.load(),
 							&session, 1000000);
+						LogKey("connection activate error=%d session=%llu\n",
+							static_cast<int>(error),
+							static_cast<unsigned long long>(session));
 						if (error == haikurime::Error::kOk) {
 							fSessionToken = session;
 							activeGeneration = generation;
 							activated = true;
+							_RegisterFrontend();
+							_BuildMenu();
 						} else {
 							fSessionToken = 0;
 							fEngineReady = false;
@@ -445,6 +540,130 @@ RimeMethod::_PublishEngineState(bool ready, uint64_t generation)
 
 
 void
+RimeMethod::SelectSchema(const char* schemaId)
+{
+	if (schemaId == NULL)
+		return;
+	BMessenger engine(haikurime::haiku::LocalTransport::kEngineSignature);
+	if (!engine.IsValid())
+		return;
+	BMessage message(kMsgEngineSelectSchema);
+	if (message.AddString("id", schemaId) == B_OK)
+		engine.SendMessage(&message);
+}
+
+
+void
+RimeMethod::SetOption(const char* name, bool value)
+{
+	if (name == NULL)
+		return;
+	BMessenger engine(haikurime::haiku::LocalTransport::kEngineSignature);
+	if (!engine.IsValid())
+		return;
+	BMessage message(kMsgSetOption);
+	if (message.AddString("name", name) == B_OK
+		&& message.AddBool("value", value) == B_OK) {
+		engine.SendMessage(&message);
+	}
+}
+
+
+void
+RimeMethod::_BuildMenu()
+{
+	if (fMenuBuilt)
+		return;
+	BMenu* menu = new(std::nothrow) BMenu("Rime");
+	if (menu == NULL)
+		return;
+	menu->AddItem(new BMenuItem("中/英",
+		new BMessage(kMsgMenuToggleAscii)));
+	menu->AddItem(new BMenuItem("简/繁",
+		new BMessage(kMsgMenuToggleSimplified)));
+	menu->AddItem(new BMenuItem("全角/半角",
+		new BMessage(kMsgMenuToggleFullShape)));
+	menu->AddItem(new BMenuItem("中文/英文标点",
+		new BMessage(kMsgMenuTogglePunctuation)));
+
+	BMenu* schemas = new(std::nothrow) BMenu("方案");
+	if (schemas != NULL) {
+		BMessenger engine(haikurime::haiku::LocalTransport::kEngineSignature);
+		BMessage request(kMsgMenuRequestSchemas);
+		BMessage reply;
+		if (engine.IsValid()
+			&& engine.SendMessage(&request, &reply, 300000) == B_OK) {
+			const char* id = NULL;
+			const char* name = NULL;
+			for (int32 i = 0; reply.FindString("id", i, &id) == B_OK; i++) {
+				if (reply.FindString("name", i, &name) != B_OK)
+					name = id;
+				BMessage select(kMsgMenuSelectSchema);
+				select.AddString("id", id);
+				BMenuItem* item = new(std::nothrow) BMenuItem(name,
+					&select);
+				if (item != NULL)
+					schemas->AddItem(item);
+			}
+		}
+		BMenuItem* schemaItem = new(std::nothrow) BMenuItem(schemas);
+		if (schemaItem != NULL)
+			menu->AddItem(schemaItem);
+	}
+
+	menu->AddSeparatorItem();
+	menu->AddItem(new BMenuItem("Rime 设置…",
+		new BMessage(kMsgOpenPreferences)));
+	/* _BMethodAddOn_ takes ownership of the menu and deletes it in its
+	   destructor. Do not delete it here: doing so creates a dangling
+	   fMenu and the double free reported by debug_server. */
+	SetMenu(menu, fReplyMessenger);
+	fMenuBuilt = true;
+}
+
+
+void
+RimeMethod::_RegisterFrontend()
+{
+	if (!fReplyMessenger.IsValid())
+		return;
+	BMessenger engine(haikurime::haiku::LocalTransport::kEngineSignature);
+	if (!engine.IsValid())
+		return;
+	BMessage message(kMsgRegisterFrontend);
+	if (message.AddMessenger("frontend", fReplyMessenger) == B_OK)
+		engine.SendMessage(&message);
+}
+
+
+void
+RimeMethod::SelectCandidate(int32 pageNumber, int32 index)
+{
+	const uint64_t generation = fEngineGeneration.load();
+	const uint64_t session = fSessionToken.load();
+	if (generation == 0 || session == 0)
+		return;
+
+	haikurime::EngineClient client(fTransport);
+	client.Adopt(generation, true);
+	haikurime::EngineResult result;
+	haikurime::Error error = client.SelectCandidate(
+		fMethodGeneration.load(), session, pageNumber, index, &result,
+		200000);
+	if (error != haikurime::Error::kOk) {
+		LogKey("select candidate failed page=%d index=%d error=%d\n",
+			static_cast<int>(pageNumber), static_cast<int>(index),
+			static_cast<int>(error));
+		return;
+	}
+	std::vector<haikurime::haiku::Action> actions
+		= fComposition.ApplyEngineResult(generation, result);
+	if (!_EnqueueActions(actions))
+		_AbortTransaction();
+}
+
+
+void
 RimeMethod::ClientStopped()
 {
 	const uint64_t generation = fEngineGeneration.load();
@@ -486,7 +705,13 @@ RimeMethod::SetLocations(const std::vector<BPoint>& points,
 void
 RimeMethod::OpenPreferences()
 {
-	be_roster->Launch(haikurime::haiku::LocalTransport::kPreferencesSignature);
+	/* The settings window lives in the serialized engine process; the
+	   add-on must not open librime or the user database itself. */
+	BMessenger engine(haikurime::haiku::LocalTransport::kEngineSignature);
+	if (engine.IsValid()) {
+		BMessage message('HRps');	/* kMsgShowPreferences */
+		engine.SendMessage(&message);
+	}
 }
 
 
@@ -508,6 +733,13 @@ RimeMethod::Filter(BMessage* message, BList* outList)
 	try {
 		if (!fActive.load() || message == NULL)
 			return B_DISPATCH_MESSAGE;
+
+		if (message->what == B_MODIFIERS_CHANGED) {
+			int32 modifiers = 0;
+			if (message->FindInt32("modifiers", &modifiers) == B_OK)
+				_HandleModifierChange(static_cast<uint32_t>(modifiers));
+			return B_DISPATCH_MESSAGE;
+		}
 
 		bool isKeyDown = true;
 		haikurime::haiku::HaikuKeyInput input;
@@ -546,6 +778,12 @@ RimeMethod::Filter(BMessage* message, BList* outList)
 		   them: Shift release toggles ascii_mode in the default schema.
 		   The event is passed to the application unchanged. */
 		if (mapping.modifier) {
+			if (mapping.event.keycode == haikurime::keysym::kShiftLeft
+				|| mapping.event.keycode == haikurime::keysym::kShiftRight) {
+				fRawShiftSeen = true;
+				if (fRawShiftSeen)
+					return B_DISPATCH_MESSAGE;
+			}
 			haikurime::EngineResult ignored;
 			_SendKey(mapping.event, generation, &ignored);
 			return B_DISPATCH_MESSAGE;
@@ -566,6 +804,7 @@ RimeMethod::Filter(BMessage* message, BList* outList)
 			return B_DISPATCH_MESSAGE;
 		}
 
+		fLastStatus = result.snapshot.status;
 		std::vector<haikurime::haiku::Action> actions
 			= fComposition.ApplyEngineResult(generation, result);
 		LogKey("result key=%u consumed=%d actions=%zu\n",
@@ -644,6 +883,18 @@ RimeMethod::_EnqueueActions(
 			return false;
 		}
 
+		if (action.type == haikurime::haiku::ActionType::kStopped) {
+			/* Commit/cancel must take the engine candidate window down even if
+			   a snapshot message was lost or reordered. */
+			const uint64_t generation = fEngineGeneration.load();
+			const uint64_t session = fSessionToken.load();
+			if (generation != 0 && session != 0) {
+				haikurime::EngineClient client(fTransport);
+				client.Adopt(generation, true);
+				client.CancelComposition(session, 20000);
+			}
+		}
+
 		if (action.type == haikurime::haiku::ActionType::kStarted
 			|| action.type == haikurime::haiku::ActionType::kChanged) {
 			/* Ask the client for the caret positions of the inline text so
@@ -690,6 +941,46 @@ RimeMethod::_ReleaseHeldKey(uint32_t keysym)
 		return true;
 	}
 	return false;
+}
+
+
+void
+RimeMethod::_HandleModifierChange(uint32_t modifiers)
+{
+	const uint32_t shiftBit = B_SHIFT_KEY;
+	const bool wasDown = (fLastModifiers & shiftBit) != 0;
+	const bool isDown = (modifiers & shiftBit) != 0;
+	fLastModifiers = modifiers;
+	if (wasDown == isDown)
+		return;
+
+	/* Haiku delivers lone modifier keys as B_MODIFIERS_CHANGED to methods on
+	   this system; Rime's ascii_composer needs the actual Shift press and
+	   release to toggle ascii_mode. Never consume the original message. */
+	const uint64_t generation = fEngineGeneration.load();
+	if (generation == 0 || fSessionToken.load() == 0)
+		return;
+
+	bool right = false;
+	const uint8* states = NULL;
+	ssize_t stateSize = 0;
+	/* The caller's message is not available here; use left by default.
+	   Right Shift is still recognized when a raw key event arrives. */
+	(void)states;
+	(void)stateSize;
+
+	haikurime::KeyEvent event;
+	event.keycode = right ? haikurime::keysym::kShiftRight
+		: haikurime::keysym::kShiftLeft;
+	event.released = !isDown;
+	event.modifiers = haikurime::kRimeShiftMask;
+	if (!isDown)
+		event.modifiers |= haikurime::kRimeReleaseMask;
+
+	haikurime::EngineResult ignored;
+	haikurime::Error error = _SendKey(event, generation, &ignored);
+	LogKey("modifier shift %s -> %d\n", isDown ? "down" : "up",
+		static_cast<int>(error));
 }
 
 

@@ -42,6 +42,16 @@ public:
 		const KeyEvent& key, EngineResult* result) = 0;
 
 	virtual Error ClearComposition(uint64_t sessionToken) = 0;
+	virtual Error SetOption(const std::string& name, bool value) = 0;
+
+	/*! Selects a candidate by index on the current page. The page number
+		comes from the snapshot that produced the click and is validated by
+		the adapter; stale clicks must not select a different row. */
+	virtual Error SelectCandidate(uint64_t sessionToken, int32_t pageNumber,
+		int32_t index, EngineResult* result) = 0;
+
+	virtual Error GetSchemaList(std::vector<SchemaInfo>* schemas) = 0;
+	virtual Error SelectSchema(const std::string& schemaId) = 0;
 };
 
 

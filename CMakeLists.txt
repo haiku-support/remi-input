@@ -83,7 +83,9 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Haiku")
 	# undefined symbols there are resolved by the host process.
 
 	add_executable(rime_engine src/engine/EngineService.cpp
-		src/ui/CandidateWindow.cpp)
+		src/ui/CandidateWindow.cpp
+		src/ui/PreferencesWindow.cpp
+		src/ui/ToolbarWindow.cpp)
 	if(HAIKURIME_WITH_RIME)
 		target_link_libraries(rime_engine PRIVATE haikurime_rime
 			haikurime_platform be)
@@ -95,8 +97,18 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Haiku")
 	add_executable(engine_ping tools/engine_ping.cpp)
 	target_link_libraries(engine_ping PRIVATE haikurime_platform be)
 
+	add_executable(engine_type tools/engine_type.cpp)
+	target_link_libraries(engine_type PRIVATE haikurime_platform be)
+
 	add_executable(ime_harness tools/ime_harness.cpp)
 	target_link_libraries(ime_harness PRIVATE be)
+
+	add_executable(keyinject tools/keyinject.cpp)
+	target_link_libraries(keyinject PRIVATE be)
+
+	add_library(testkeyboard MODULE tools/testkeyboard.cpp)
+	target_link_libraries(testkeyboard PRIVATE be)
+	set_target_properties(testkeyboard PROPERTIES PREFIX "")
 endif()
 
 if(HAIKURIME_WITH_RIME)
@@ -129,6 +141,13 @@ endif()
 include(GNUInstallDirs)
 
 if(CMAKE_SYSTEM_NAME STREQUAL "Haiku")
+	add_custom_command(TARGET rime_engine POST_BUILD
+		COMMAND rc -o ${CMAKE_BINARY_DIR}/rime_engine.rsrc
+			${CMAKE_SOURCE_DIR}/resources/rime_engine.rdef
+		COMMAND xres -o $<TARGET_FILE:rime_engine>
+			${CMAKE_BINARY_DIR}/rime_engine.rsrc
+		COMMENT "Adding background-app flag to rime_engine")
+
 	install(TARGETS rime_method
 		DESTINATION add-ons/input_server/methods)
 	install(TARGETS rime_engine

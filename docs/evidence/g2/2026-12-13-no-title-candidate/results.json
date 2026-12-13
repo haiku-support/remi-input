@@ -1,0 +1,14 @@
+{
+  "gate": "G2",
+  "commit": "f4facf693cce008eaf8161655e22e58706cbfc7b",
+  "haiku_revision": "Haiku shredder R1~beta6 hrev59866+101 Nov 13 2026 16:49 x86_64 x86_64 Haiku",
+  "target": "Haiku x86_64, VNC user session",
+  "test_id": "G2-CANDIDATE-NO-TITLE",
+  "status": "pass",
+  "expected": "candidate panel has no separate title strip; horizontal candidates are below the Bottomline; Bottomline preedit remains visible",
+  "observed": "Pe screenshot shows Bottomline at y=504 with ni hao and candidate frame y=529..553 with no Rime title tab; six GUI checks pass including horizontal click selection",
+  "exit_code": 0,
+  "artifact_sha256": null,
+  "evidence": ["results.tsv", "screenshots/pe-bottom-visible.png", "screenshots/harness-candidate.png", "screenshots/harness-inline.png", "harness.log", "noime.log", "engine.log"],
+  "limitations": ["single Pe screenshot; system Bottomline remains 350x16", "inline frozen but still system-driven for BTextView", "paging/multi-screen not covered", "not a release gate"]
+}

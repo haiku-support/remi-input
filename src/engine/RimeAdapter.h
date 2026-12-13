@@ -56,8 +56,12 @@ public:
 	Error ProcessKey(uint64_t sessionToken, uint32_t sequence,
 		const KeyEvent& key, EngineResult* result) override;
 
-	Error SelectSchema(const std::string& schemaId);
+	Error SelectSchema(const std::string& schemaId) override;
+	Error GetSchemaList(std::vector<SchemaInfo>* schemas) override;
 	Error ClearComposition(uint64_t sessionToken) override;
+	Error SetOption(const std::string& name, bool value) override;
+	Error SelectCandidate(uint64_t sessionToken, int32_t pageNumber,
+		int32_t index, EngineResult* result) override;
 
 	/*! Deployment/synchronisation must be invoked only while no session is
 		active (the coordinator enforces this). */
@@ -78,6 +82,8 @@ private:
 	uint64_t	fSessionToken;
 	uint64_t	fNextSessionToken;
 	std::string	fLastError;
+
+	Error _CaptureResult(EngineResult* result);
 };
 
 

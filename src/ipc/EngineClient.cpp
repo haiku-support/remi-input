@@ -254,6 +254,59 @@ EngineClient::ProcessKey(uint64_t methodGeneration, uint64_t sessionToken,
 
 
 Error
+EngineClient::SelectCandidate(uint64_t methodGeneration, uint64_t sessionToken,
+	int32_t pageNumber, int32_t index, EngineResult* result,
+	int64_t timeoutMicros)
+{
+	if (result == NULL)
+		return Error::kInvalidArgument;
+	if (fGeneration == 0 || !fReady)
+		return Error::kUnavailable;
+
+	wire::SelectRequest selectRequest;
+	selectRequest.pageNumber = pageNumber;
+	selectRequest.index = index;
+	wire::Message request;
+	request.type = wire::MessageType::kSelect;
+	request.requestId = _NextRequestId();
+	request.generation = fGeneration;
+	request.methodGeneration = methodGeneration;
+	request.sessionToken = sessionToken;
+	Error error = wire::EncodeSelectRequest(selectRequest, request.payload);
+	if (error != Error::kOk)
+		return error;
+
+	wire::Message reply;
+	uint64_t requestId;
+	error = _Call(request, &reply, &requestId, timeoutMicros);
+	if (error != Error::kOk)
+		return error;
+	error = wire::ValidateReply(reply, requestId, fGeneration);
+	if (error != Error::kOk)
+		return error == Error::kStale ? error : Error::kProtocolError;
+	if (reply.type != wire::MessageType::kSelectReply
+		|| reply.methodGeneration != methodGeneration
+		|| reply.sessionToken != sessionToken) {
+		return Error::kStale;
+	}
+
+	wire::KeyReply keyReply;
+	error = wire::DecodeKeyReply(reply, keyReply);
+	if (error != Error::kOk)
+		return error;
+	if (keyReply.error != Error::kOk)
+		return keyReply.error;
+	*result = EngineResult();
+	result->consumed = keyReply.consumed;
+	result->hasCommit = keyReply.hasCommit;
+	result->commit = keyReply.commit;
+	if (keyReply.hasSnapshot)
+		result->snapshot = keyReply.snapshot;
+	return Error::kOk;
+}
+
+
+Error
 EngineClient::Activate(uint64_t methodGeneration, uint64_t* sessionToken,
 	int64_t timeoutMicros)
 {
