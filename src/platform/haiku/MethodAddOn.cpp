@@ -604,12 +604,17 @@ RimeMethod::_BuildMenu()
 			for (int32 i = 0; reply.FindString("id", i, &id) == B_OK; i++) {
 				if (reply.FindString("name", i, &name) != B_OK)
 					name = id;
-				BMessage select(kMsgMenuSelectSchema);
-				select.AddString("id", id);
+				BMessage* select = new(std::nothrow)
+					BMessage(kMsgMenuSelectSchema);
+				if (select == NULL)
+					continue;
+				select->AddString("id", id);
 				BMenuItem* item = new(std::nothrow) BMenuItem(name,
-					&select);
+					select);
 				if (item != NULL)
 					schemas->AddItem(item);
+				else
+					delete select;
 			}
 		}
 		BMenuItem* schemaItem = new(std::nothrow) BMenuItem(schemas);

@@ -143,11 +143,16 @@ ToolbarWindow::MessageReceived(BMessage* message)
 		for (int32 i = 0; message->FindString("id", i, &id) == B_OK; i++) {
 			if (message->FindString("name", i, &name) != B_OK)
 				name = id;
-			BMessage select(kMsgToolbarSelectSchema);
-			select.AddString("id", id);
-			BMenuItem* item = new(std::nothrow) BMenuItem(name, &select);
+			BMessage* select = new(std::nothrow)
+				BMessage(kMsgToolbarSelectSchema);
+			if (select == NULL)
+				continue;
+			select->AddString("id", id);
+			BMenuItem* item = new(std::nothrow) BMenuItem(name, select);
 			if (item != NULL)
 				fSchemaMenu->AddItem(item);
+			else
+				delete select;
 		}
 		if (fSchemaMenu->CountItems() > 0)
 			fSchemaMenu->ItemAt(0)->SetMarked(true);

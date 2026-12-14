@@ -15,7 +15,7 @@ vncdo=build/gui-test/.venv/bin/vncdo
 vnc_ok=0
 status=0
 engine_log=${ENGINE_LOG:-$out/engine.log}
-pkg=$(ls build/packages/haikurime-0.0.1-3-x86_64.hpkg 2>/dev/null | head -1)
+pkg=$(ls -1t build/packages/haikurime-*-x86_64.hpkg 2>/dev/null | head -1)
 
 log_result()
 {
