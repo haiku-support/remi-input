@@ -427,8 +427,10 @@ RimeAdapter::Deploy(bool fullCheck)
 		|| !RIME_API_AVAILABLE(api, join_maintenance_thread)) {
 		return Error::kUnavailable;
 	}
-	if (fSessionId != 0)
+	if (fSessionId != 0) {
 		DestroySession(fSessionToken);
+		fGeneration++;
+	}
 	if (!api->start_maintenance(fullCheck))
 		return Error::kEngineError;
 	api->join_maintenance_thread();
@@ -443,8 +445,10 @@ RimeAdapter::SyncUserData()
 		|| !RIME_API_AVAILABLE(fApi->api, sync_user_data)) {
 		return Error::kUnavailable;
 	}
-	if (fSessionId != 0)
+	if (fSessionId != 0) {
 		DestroySession(fSessionToken);
+		fGeneration++;
+	}
 	return fApi->api->sync_user_data()
 		? Error::kOk : Error::kEngineError;
 }

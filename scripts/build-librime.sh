@@ -64,6 +64,10 @@ if [ ! -f "$vendor/spdlog-$spdlog_version.tar.gz" ]; then
 fi
 check_sha "$vendor/spdlog-$spdlog_version.tar.gz" "$spdlog_sha"
 
+if [ ! -d "$vendor/spdlog-$spdlog_version" ]; then
+	tar xzf "$vendor/spdlog-$spdlog_version.tar.gz" -C "$vendor"
+fi
+
 # yaml-cpp is not packaged in the HaikuPorts snapshot; build it locally.
 if [ ! -f "$prefix/lib/libyaml-cpp.so" ]; then
 	cmake -S "$vendor/yaml-cpp-$yaml_version" -B build/deps/yaml-cpp \
@@ -89,7 +93,7 @@ if ! git -C "$vendor/librime-lua" rev-parse --verify \
 	git -C "$vendor/librime-lua" fetch --depth 1 origin "$librime_lua_commit"
 fi
 git -C "$vendor/librime-lua" checkout --detach "$librime_lua_commit"
-ln -sfn "$vendor/librime-lua" \
+ln -sfn "$PWD/$vendor/librime-lua" \
 	"$vendor/librime-$librime_version/plugins/lua"
 
 # librime requires its bundled spdlog.
