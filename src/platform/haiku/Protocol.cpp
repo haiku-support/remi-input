@@ -5,6 +5,7 @@
 #include "Protocol.h"
 
 #include <math.h>
+#include <OS.h>
 
 #include <new>
 
@@ -38,6 +39,38 @@ _CreateEvent(int32 opcode)
 		return NULL;
 	}
 	return message;
+}
+
+
+BMessage*
+_CreateCommitKey(const std::string& text)
+{
+	BMessage* key = new(std::nothrow) BMessage(B_KEY_DOWN);
+	if (key == NULL)
+		return NULL;
+	if (key->AddInt64("when", system_time()) != B_OK
+		|| key->AddInt32("key", 0) != B_OK
+		|| key->AddInt32("modifiers", 0) != B_OK) {
+		delete key;
+		return NULL;
+	}
+	uint8 states[16] = {};
+	if (key->AddData("states", B_UINT8_TYPE, states, sizeof(states)) != B_OK
+		|| key->AddString("bytes", text.c_str()) != B_OK) {
+		delete key;
+		return NULL;
+	}
+	for (size_t i = 0; i < text.size(); i++) {
+		if (key->AddInt8("byte", static_cast<int8>(text[i])) != B_OK) {
+			delete key;
+			return NULL;
+		}
+	}
+	if (!text.empty()) {
+		key->AddInt32("raw_char", static_cast<uint32>(
+			static_cast<uint8>(text[0]) & 0x7f));
+	}
+	return key;
 }
 
 
@@ -134,7 +167,22 @@ CreateChanged(const Action& action)
 		clauseCount++;
 	}
 
-	if (action.inlineOnly
+	if (action.confirmed) {
+		/* InputServer's non-input-method-aware path only forwards a
+		   confirmed change as a translated key event. Without this,
+		   web/Qt controls show the bottomline but never receive the
+		   committed text. BTextView ignores be:translated and handles
+		   be:string as before. */
+		BMessage* translated = _CreateCommitKey(action.text);
+		if (translated == NULL
+			|| message->AddMessage("be:translated", translated) != B_OK) {
+			delete translated;
+			delete message;
+			return NULL;
+		}
+		delete translated;
+	}
+	if ((action.confirmed || action.inlineOnly)
 		&& message->AddBool("be:inline_only", true) != B_OK) {
 		delete message;
 		return NULL;

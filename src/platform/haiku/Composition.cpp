@@ -86,6 +86,7 @@ CompositionManager::ApplyEngineResult(uint64_t generation,
 		changed.type = ActionType::kChanged;
 		changed.confirmed = true;
 		changed.text = result.commit;
+		changed.inlineOnly = true;
 		changed.selectionStart = 0;
 		changed.selectionEnd = 0;
 		changed.cursor = static_cast<int32_t>(changed.text.size());
