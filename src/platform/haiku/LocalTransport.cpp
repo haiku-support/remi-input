@@ -5,6 +5,7 @@
 #include "LocalTransport.h"
 
 #include <AppFileInfo.h>
+#include <Entry.h>
 #include <Roster.h>
 
 #include <new>
@@ -27,6 +28,19 @@ namespace {
 
 const char* kPayloadField = "payload";
 const uint32 kTransportMessage = 'HRIM';
+
+/* BRoster::Launch(const char*) takes a MIME type, not a path: passing a
+   path there fails with B_BAD_VALUE. Resolve the executable to an entry_ref
+   first so the engine can be started on demand. */
+status_t
+LaunchExecutable(const char* path)
+{
+	entry_ref ref;
+	status_t status = get_ref_for_path(path, &ref);
+	if (status != B_OK)
+		return status;
+	return be_roster->Launch(&ref);
+}
 
 
 } // namespace
@@ -67,9 +81,9 @@ LocalTransport::EnsureEngineRunning()
 	const char* packaged = "/boot/system/servers/rime_engine";
 	status_t status;
 	if (access(development, X_OK) == 0)
-		status = be_roster->Launch(development);
+		status = LaunchExecutable(development);
 	else if (access(packaged, X_OK) == 0)
-		status = be_roster->Launch(packaged);
+		status = LaunchExecutable(packaged);
 	else
 		status = be_roster->Launch(kEngineSignature);
 	if (status == B_OK || status == B_ALREADY_RUNNING)
