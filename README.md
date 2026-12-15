@@ -1,16 +1,19 @@
 # HaikuRime
 
-Rime (中州韵) input method for Haiku, implemented as a native
+**HaikuRime is a native Haiku OS port of Rime (中州韵), not an upstream
+Rime repository.** It brings the Rime input engine to Haiku as a native
 `BInputServerMethod` add-on with an out-of-process engine service.
 
-> **Status: experimental, not usable for daily input yet.**
-> The portable core, native add-on, IPC protocol and engine service build
-> and pass their own tests on Haiku x86_64 (hrev59866+101). librime 1.18.0
-> now builds unmodified on this machine, its upstream suite passes (201/201
-> in one run; 200/200 excluding one flaky gtest death test), and the real
-> engine codes Chinese through the IPC service. **Nothing has been loaded
-> into a real input_server or real applications yet.** Do not install this
-> add-on on a working system. See `docs/evidence/` for what was executed.
+> **Status: 0.0.1 initial release (experimental).**
+> The packaged 0.0.1 release installs the native add-on, the engine
+> service, and a complete rime-ice data set with 9 schemas. Basic Chinese
+> input has been exercised on Haiku x86_64 through the real input_server:
+> preedit, candidate selection, commit, candidate paging/clicking, schema
+> switching, and commit delivery to Firefox native controls and web input
+> fields. The full U01–U18 release gate and the complete application matrix
+> have not been completed, so this remains an early release rather than a
+> claim of full production readiness. See `docs/evidence/` for what was
+> actually executed.
 
 ## What exists
 
