@@ -437,6 +437,9 @@ RimeMethod::_ConnectionLoop()
 		int64_t backoff = 1000000;	/* 1 s */
 		bool activated = false;
 		uint64_t activeGeneration = 0;
+		int lastHelloError = -1;
+		bool lastHelloReady = false;
+		uint64_t lastHelloGeneration = 0;
 		while (!fStopThread.load()) {
 			if (!fTransport.IsEngineRunning()) {
 				status_t status = fTransport.EnsureEngineRunning();
@@ -460,12 +463,19 @@ RimeMethod::_ConnectionLoop()
 			std::string version;
 			haikurime::Error error = client.Hello(&ready, &generation,
 				&version, 500000);
-			LogKey("connection hello error=%d ready=%d gen=%llu "
-				"activated=%d activeGen=%llu\n",
-				static_cast<int>(error), ready ? 1 : 0,
-				static_cast<unsigned long long>(generation),
-				activated ? 1 : 0,
-				static_cast<unsigned long long>(activeGeneration));
+			if (static_cast<int>(error) != lastHelloError
+				|| ready != lastHelloReady
+				|| generation != lastHelloGeneration) {
+				LogKey("connection hello error=%d ready=%d gen=%llu "
+					"activated=%d activeGen=%llu\n",
+					static_cast<int>(error), ready ? 1 : 0,
+					static_cast<unsigned long long>(generation),
+					activated ? 1 : 0,
+					static_cast<unsigned long long>(activeGeneration));
+				lastHelloError = static_cast<int>(error);
+				lastHelloReady = ready;
+				lastHelloGeneration = generation;
+			}
 
 			if (error == haikurime::Error::kOk
 				|| error == haikurime::Error::kUnavailable) {
@@ -617,6 +627,8 @@ RimeMethod::_BuildMenu()
 					delete select;
 			}
 		}
+		if (fReplyMessenger.IsValid())
+			schemas->SetTargetForItems(fReplyMessenger);
 		BMenuItem* schemaItem = new(std::nothrow) BMenuItem(schemas);
 		if (schemaItem != NULL)
 			menu->AddItem(schemaItem);

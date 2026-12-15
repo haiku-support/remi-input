@@ -1,0 +1,29 @@
+date: 2026-12-15T18:14:39+08:00
+input_server md5:
+d1bfef058851f2fbaa475f78297d9ee6  /boot/system/servers/input_server
+deskbar:
+         Name  Type     State    Enabled
+----------------------------------------
+[;1mx-vnd.be-tskb[0m  service  [32;1mrunning[0m  yes    
+
+Details: BMessage(0x0) {
+replicant items:
+running=yes
+frame=0,0,148,799 width=149 height=800
+location=left-top expanded=yes alwaysOnTop=yes autoRaise=no autoHide=no
+items=4
+item[1] status=0 name=ProcessController
+item[2] status=0 name=NetworkStatus
+item[3] status=0 name=MediaReplicant
+item[4] status=0 name=MethodReplicant
+rime selections:
+1422348246 menu select schema id=t9
+1422348279 select schema id=t9
+291617472 menu select schema id=t9
+291617514 select schema id=t9
+368610358 menu select schema id=t9
+368610423 select schema id=t9
+schema target:
+18581447 menu schema target valid=1 count=9
+19596371 menu schema target valid=1 count=9
+18573206 menu schema target valid=1 count=9

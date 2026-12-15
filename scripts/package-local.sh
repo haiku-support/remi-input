@@ -9,11 +9,11 @@ set -eu
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$root"
 
-version=0.0.1-5
+version=0.0.1-9
 out=${1:-build/packages}
 if [ "${HAIKURIME_TEST_PACKAGE:-0}" = "1" ]; then
 	package_name=haikurime
-	version=0.0.1-5
+	version=0.0.1-9
 	method_binary=build/cmake-test/RimeMethod.so
 	package=$out/$package_name-$version-x86_64.hpkg
 	stage=$out/stage-haikurime-test
