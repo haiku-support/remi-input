@@ -180,6 +180,11 @@ RimeAdapter::CreateSession(uint64_t* sessionToken)
 		api->set_option(fSessionId, "zh_hant", False);
 		api->set_option(fSessionId, "zh_hans", True);
 		api->set_option(fSessionId, "simplification", True);
+		/* A newly created session must start in Chinese mode.  On a cold
+		   boot the engine can otherwise retain an ASCII option state from
+		   initialization; until the user switched away and back it looked
+		   like the IME only typed English. */
+		api->set_option(fSessionId, "ascii_mode", False);
 	}
 
 	fSessionToken = fNextSessionToken++;
