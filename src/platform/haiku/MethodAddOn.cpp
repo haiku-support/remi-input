@@ -101,8 +101,19 @@ static const uchar kRimeAsciiIcon[16 * 16] = {
 static void
 LogKey(const char* format, ...)
 {
-	int fd = open("/boot/home/workspace/project/sofware/input/build/rime-keys.log",
-		O_WRONLY | O_CREAT | O_APPEND, 0644);
+	/* Development logging is opt-in. Never embed a build-tree path in the
+	   shipped add-on: the package is installed on other machines and under
+	   other user accounts. The automated test build may provide a fallback
+	   path through HAIKURIME_KEY_LOG. */
+	const char* path = getenv("HAIKURIME_KEY_LOG");
+	if (path == NULL || path[0] == '\0') {
+#ifdef HAIKURIME_KEY_LOG
+		path = HAIKURIME_KEY_LOG;
+#else
+		return;
+#endif
+	}
+	int fd = open(path, O_WRONLY | O_CREAT | O_APPEND, 0644);
 	if (fd < 0)
 		return;
 	char buffer[512];

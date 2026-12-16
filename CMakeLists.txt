@@ -7,7 +7,7 @@
 cmake_minimum_required(VERSION 3.16)
 
 project(HaikuRime
-	VERSION 0.0.1
+	VERSION 0.0.2
 	DESCRIPTION "Rime input method for Haiku"
 	LANGUAGES CXX)
 
@@ -83,7 +83,11 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Haiku")
 	target_compile_options(rime_method PRIVATE -fno-rtti)
 	if(HAIKURIME_TEST_METHOD)
 		target_compile_definitions(rime_method PRIVATE
-			HAIKURIME_METHOD_NAME="Rime-test")
+			HAIKURIME_METHOD_NAME="Rime-test"
+			# Test-only fallback for the add-on's opt-in key trace. The
+			# release add-on has no build-tree path; production logging is
+			# disabled unless HAIKURIME_KEY_LOG is set explicitly.
+			HAIKURIME_KEY_LOG="${CMAKE_SOURCE_DIR}/build/rime-keys.log")
 	endif()
 	set_target_properties(rime_method PROPERTIES
 		PREFIX ""
@@ -102,6 +106,8 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Haiku")
 		target_link_libraries(rime_engine PRIVATE haikurime_common
 			haikurime_platform be)
 	endif()
+	target_compile_definitions(rime_engine PRIVATE
+		HAIKURIME_VERSION="${PROJECT_VERSION}")
 
 	add_executable(engine_ping tools/engine_ping.cpp)
 	target_link_libraries(engine_ping PRIVATE haikurime_platform be)

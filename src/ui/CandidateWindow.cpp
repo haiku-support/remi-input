@@ -314,11 +314,6 @@ CandidateWindow::_ApplySnapshot(const Snapshot& snapshot)
 	fprintf(stderr, "candidate window: preedit=%d candidates=%zu\n",
 		static_cast<int>(snapshot.composition.preedit.size()),
 		snapshot.menu.candidates.size());
-	if (!snapshot.menu.candidates.empty()) {
-		fprintf(stderr, "candidate window: first label=\"%s\" text=\"%s\"\n",
-			snapshot.menu.candidates[0].label.c_str(),
-			snapshot.menu.candidates[0].text.c_str());
-	}
 
 	if (snapshot.composition.preedit.empty()
 		|| snapshot.menu.candidates.empty()) {
@@ -376,8 +371,23 @@ CandidateWindow::_Place()
 
 	const float width = fView->PreferredWidth();
 	const float height = fView->PreferredHeight();
+	/* Pick the screen that actually contains the client's caret. Using the
+	   screen of this window (initially at 0,0) would place the candidate
+	   panel on the primary monitor on a multi-monitor desktop. */
 	BScreen screen(this);
 	BRect frame = screen.Frame();
+	if (fHasAnchor) {
+		BScreen candidate(B_MAIN_SCREEN_ID);
+		while (candidate.IsValid()) {
+			const BRect candidateFrame = candidate.Frame();
+			if (candidateFrame.Contains(fAnchor)) {
+				frame = candidateFrame;
+				break;
+			}
+			if (candidate.SetToNext() != B_OK)
+				break;
+		}
+	}
 
 	float x;
 	float y;

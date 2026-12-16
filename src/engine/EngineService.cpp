@@ -46,6 +46,11 @@ using namespace haikurime;
 namespace {
 
 
+#ifndef HAIKURIME_VERSION
+#define HAIKURIME_VERSION "0.0.2"
+#endif
+
+
 const uint32 kTransportMessage = 'HRIM';
 const uint32 kMsgRegisterFrontend = 'HRrg';
 const uint32 kMsgClosePreferences = 'HRpx';
@@ -96,7 +101,7 @@ MakeRimePaths()
 	paths.stagingDir = user + "/build";
 	paths.distributionName = "HaikuRime";
 	paths.distributionCodeName = "haikurime";
-	paths.distributionVersion = "0.0.1";
+	paths.distributionVersion = HAIKURIME_VERSION;
 	paths.appName = "rime.haikurime";
 	return paths;
 }

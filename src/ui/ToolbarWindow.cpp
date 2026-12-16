@@ -42,7 +42,7 @@ ToolbarWindow::ToolbarWindow(const BMessenger& engine)
 		"中/英", new BMessage(kMsgToolbarToggleAscii));
 	BButton* simplified = new(std::nothrow) BButton("简/繁",
 		"简/繁", new BMessage(kMsgToolbarToggleSimplified));
-	fSchema = new(std::nothrow) BStringView("schema", "luna_pinyin");
+	fSchema = new(std::nothrow) BStringView("schema", "rime_ice");
 	fSchemaMenu = new(std::nothrow) BMenu("方案");
 	fSchemaField = fSchemaMenu != NULL
 		? new(std::nothrow) BMenuField("schemas", NULL, fSchemaMenu) : NULL;
@@ -107,7 +107,7 @@ ToolbarWindow::_Update(const SchemaStatus& status)
 		fMode->SetText(status.isAsciiMode ? "Rime 英" : "Rime 中");
 	if (fSchema != NULL) {
 		fSchema->SetText(status.schemaId.empty()
-			? "luna_pinyin" : status.schemaId.c_str());
+			? "rime_ice" : status.schemaId.c_str());
 	}
 }
 

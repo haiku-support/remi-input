@@ -75,15 +75,17 @@ LocalTransport::EnsureEngineRunning()
 	if (messenger.IsValid())
 		return B_OK;
 
-	/* Development builds live in non-packaged/servers. Prefer that exact
-	   binary over a stale build registered by the registrar. */
-	const char* development = "/boot/system/non-packaged/servers/rime_engine";
+	/* The packaged engine is authoritative. A non-packaged engine is only a
+	   development fallback for a tree that has not installed the package;
+	   preferring it unconditionally would let a stale local build hijack a
+	   packaged installation on another machine. */
 	const char* packaged = "/boot/system/servers/rime_engine";
+	const char* development = "/boot/system/non-packaged/servers/rime_engine";
 	status_t status;
-	if (access(development, X_OK) == 0)
-		status = LaunchExecutable(development);
-	else if (access(packaged, X_OK) == 0)
+	if (access(packaged, X_OK) == 0)
 		status = LaunchExecutable(packaged);
+	else if (access(development, X_OK) == 0)
+		status = LaunchExecutable(development);
 	else
 		status = be_roster->Launch(kEngineSignature);
 	if (status == B_OK || status == B_ALREADY_RUNNING)

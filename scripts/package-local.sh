@@ -9,11 +9,11 @@ set -eu
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$root"
 
-version=0.0.1-10
+version=0.0.2-1
 out=${1:-build/packages}
 if [ "${HAIKURIME_TEST_PACKAGE:-0}" = "1" ]; then
 	package_name=haikurime
-	version=0.0.1-10
+	version=0.0.2-1
 	method_binary=build/cmake-test/RimeMethod.so
 	package=$out/$package_name-$version-x86_64.hpkg
 	stage=$out/stage-haikurime-test
@@ -56,8 +56,8 @@ cat > "$stage/.PackageInfo" <<INFO
 name			$package_name
 version			$version
 architecture		x86_64
-summary			"Rime input method for Haiku (UAT snapshot)"
-description		"HaikuRime native input method add-on, serialized engine and rime-ice data. Local UAT package, not a HaikuPorts release."
+summary			"Rime input method for Haiku (basic usable)"
+description		"HaikuRime native input method add-on, serialized engine and rime-ice data. Early release; basic usable, not a full U01-U18 production validation."
 packager		"HaikuRime project"
 vendor			"HaikuRime project"
 licenses {
@@ -68,13 +68,39 @@ copyrights {
 	"2026 HaikuRime contributors"
 }
 provides {
-	$package_name = 0.0.1
-	addon:$package_name = 0.0.1
+	$package_name = 0.0.2
+	addon:$package_name = 0.0.2
 }
 requires {
 	haiku
+	leveldb
+	marisa
+	opencc
+	lua
 }
 INFO
+
+# Never ship build-tree RPATH entries. They are harmless when absent but
+# make the package non-reproducible and can load a developer's local libs on
+# a machine that happens to have the same path.
+if command -v chrpath >/dev/null 2>&1; then
+	for binary in "$stage/add-ons/input_server/methods/RimeMethod.so" \
+			"$stage/servers/rime_engine" "$stage"/lib/*.so*; do
+		[ -e "$binary" ] || continue
+		chrpath -d "$binary" >/dev/null 2>&1 || true
+	done
+else
+	echo "warning: chrpath not found; package binaries may retain build RPATH" >&2
+fi
+# Strip local debug info so the shipped binaries do not embed build-tree
+# source paths or make the package needlessly large.
+if command -v strip >/dev/null 2>&1; then
+	for binary in "$stage/add-ons/input_server/methods/RimeMethod.so" \
+			"$stage/servers/rime_engine" "$stage"/lib/*.so*; do
+		[ -e "$binary" ] || continue
+		strip --strip-unneeded "$binary" >/dev/null 2>&1 || true
+	done
+fi
 
 # Remove the package if it already exists; package create refuses to append.
 rm -f "$package"
