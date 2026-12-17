@@ -77,6 +77,33 @@ HAR_TEST(KeyMapperShiftedSlashProducesQuestionMark)
 }
 
 
+HAR_TEST(KeyMapperAllShiftedPunctuationUsesProducedChar)
+{
+	struct Case {
+		uint32_t	raw;
+		const char*	bytes;
+		uint32_t	expected;
+	};
+	const Case cases[] = {
+		{ 39, "\"", 34 }, { 44, "<", 60 }, { 46, ">", 62 },
+		{ 47, "?", 63 }, { 59, ":", 58 }, { 61, "+", 43 },
+		{ 45, "_", 95 }, { 96, "~", 126 }, { 91, "{", 123 },
+		{ 93, "}", 125 }, { 92, "|", 124 },
+		{ 49, "!", 33 }, { 50, "@", 64 }, { 51, "#", 35 },
+		{ 52, "$", 36 }, { 53, "%", 37 }, { 54, "^", 94 },
+		{ 55, "&", 38 }, { 56, "*", 42 }, { 57, "(", 40 },
+		{ 48, ")", 41 }
+	};
+	for (size_t i = 0; i < sizeof(cases) / sizeof(cases[0]); i++) {
+		KeyMapping mapping = MapKey(MakeInput(0, cases[i].raw,
+			modifier::kShift, cases[i].bytes));
+		HAR_CHECK(mapping.mapped);
+		HAR_CHECK_EQ(cases[i].expected, mapping.event.keycode);
+		HAR_CHECK_EQ(0u, mapping.event.modifiers);
+	}
+}
+
+
 HAR_TEST(KeyMapperControlLetter)
 {
 	KeyMapping mapping = MapKey(MakeInput(0x06, 'c',
