@@ -76,3 +76,33 @@ key `vbd` -> candidates `、`, `。`, `「`, ...
 These results came from `tools/rime_smoke` against the installed
 `/boot/system/data/rime-data` and are not a substitute for the full
 punctuation/UAT matrix.
+
+## Shift punctuation verification
+
+The mapper uses the character produced by the active keymap for Shift plus
+non-letter keys; it does not contain a per-key implementation table. The
+implementation was exercised with every shifted ASCII punctuation key
+through a temporary Rime session with a temporary user directory (no user
+custom patch):
+
+| Input | Mapped character | Half-shape result |
+|---|---|---|
+| `Shift+/` | `?` | `？` |
+| `Shift+1` | `!` | `！` |
+| `Shift+;` | `:` | `：` |
+| `Shift+,` | `<` | `《` |
+| `Shift+.` | `>` | `》` |
+| `Shift+'` | `"` | `“` |
+| `Shift+-` | `_` | `——` |
+| `Shift+6` | `^` | `……` |
+| `Shift+9` / `Shift+0` | `(` / `)` | `（` / `）` |
+| `Shift+4` | `$` | `¥` |
+| `Shift+=` | `+` | `+` (upstream half-shape) |
+| `Shift+2` `Shift+3` `Shift+5` `Shift+7` `Shift+8` `Shift+\` | `@ # % & * |` | same ASCII in half-shape; full-shape has Chinese alternatives |
+
+The full-shape run produced the expected full-width forms, including
+`＋`, `＠`, `＃`, `￥`, `％`, `＊`, `～`, `＝`, `／`, `「」`, etc.
+
+`/` remains a punctuation key, not the symbol prefix. The symbol table
+still uses `v...` (for example `vbd`). The optional default patch above
+changes only the half-shape `/` punctuation entry.
