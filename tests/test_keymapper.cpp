@@ -57,14 +57,23 @@ HAR_TEST(KeyMapperShiftedLetterKeepsShiftMask)
 }
 
 
-HAR_TEST(KeyMapperShiftedDigitKeepsUnshiftedKey)
+HAR_TEST(KeyMapperShiftedDigitUsesProducedPunctuation)
 {
 	KeyMapping mapping = MapKey(MakeInput(0x1e, '1',
 		modifier::kShift, "!"));
 	HAR_CHECK(mapping.mapped);
-	HAR_CHECK_EQ(static_cast<uint32_t>('1'), mapping.event.keycode);
-	HAR_CHECK_EQ(static_cast<uint32_t>(kRimeShiftMask),
-		mapping.event.modifiers);
+	HAR_CHECK_EQ(static_cast<uint32_t>('!'), mapping.event.keycode);
+	HAR_CHECK_EQ(0u, mapping.event.modifiers);
+}
+
+
+HAR_TEST(KeyMapperShiftedSlashProducesQuestionMark)
+{
+	KeyMapping mapping = MapKey(MakeInput(0x38, '/',
+		modifier::kShift, "?"));
+	HAR_CHECK(mapping.mapped);
+	HAR_CHECK_EQ(static_cast<uint32_t>('?'), mapping.event.keycode);
+	HAR_CHECK_EQ(0u, mapping.event.modifiers);
 }
 
 

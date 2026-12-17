@@ -4,6 +4,8 @@
  */
 #include "KeyMapper.h"
 
+#include <cctype>
+
 #include "../../common/Keysyms.h"
 #include "../../common/Utf8.h"
 
@@ -265,6 +267,21 @@ MapKey(const HaikuKeyInput& input, const KeymapInfo* keymap)
 			result.event.modifiers = modifiers & ~(kRimeShiftMask
 				| kRimeLockMask | kRimeControlMask | kRimeAltMask
 				| kRimeSuperMask);
+			return result;
+		}
+		/* Shifted punctuation/digits must use the character produced by
+		   the keymap. Sending 'slash' + Shift makes Rime commit '/', not
+		   '?'; the same applies to Shift+1 -> '!' and Shift+; -> ':'.
+		   Keep the special letter behavior (raw letter + Shift) so Rime's
+		   schema can handle uppercase/inline-ASCII transitions. */
+		if ((input.modifiers & modifier::kShift) != 0
+			&& (input.modifiers & (modifier::kControl | modifier::kOption
+				| modifier::kCommand)) == 0
+			&& produced != ' '
+			&& std::isalpha(static_cast<unsigned char>(produced)) == 0) {
+			result.mapped = true;
+			result.event.keycode = KeysymForCodePoint(produced);
+			result.event.modifiers = modifiers & ~kRimeShiftMask;
 			return result;
 		}
 		if (rawPrintable) {

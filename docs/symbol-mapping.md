@@ -42,6 +42,12 @@ vbd -> 、 。 「 」 『 』 【 】 ...
 `/` is a punctuation key. This is why `/` does not open a symbol menu and
 why upstream rime-ice maps it to an ASCII slash in half-shape mode.
 
+Shift is handled from the character produced by the active keymap:
+`Shift+/` is sent as `?` (not slash plus Shift), so Rime can map it to
+`？`; `Shift+1` becomes `!`, and `Shift+;` becomes `:`. Shifted letters
+keep their existing raw-letter-plus-Shift handling so the schema's
+uppercase/inline-ASCII behavior is not changed.
+
 ## HaikuRime default
 
 On startup the engine creates a user-editable default patch only when
