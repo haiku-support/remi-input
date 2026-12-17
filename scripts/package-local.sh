@@ -9,11 +9,11 @@ set -eu
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$root"
 
-version=0.0.2-1
+version=0.0.3-1
 out=${1:-build/packages}
 if [ "${HAIKURIME_TEST_PACKAGE:-0}" = "1" ]; then
 	package_name=haikurime
-	version=0.0.2-1
+	version=0.0.3-1
 	method_binary=build/cmake-test/RimeMethod.so
 	package=$out/$package_name-$version-x86_64.hpkg
 	stage=$out/stage-haikurime-test
@@ -68,8 +68,8 @@ copyrights {
 	"2026 HaikuRime contributors"
 }
 provides {
-	$package_name = 0.0.2
-	addon:$package_name = 0.0.2
+	$package_name = 0.0.3
+	addon:$package_name = 0.0.3
 }
 requires {
 	haiku

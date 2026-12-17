@@ -7,7 +7,7 @@
 cmake_minimum_required(VERSION 3.16)
 
 project(HaikuRime
-	VERSION 0.0.2
+	VERSION 0.0.3
 	DESCRIPTION "Rime input method for Haiku"
 	LANGUAGES CXX)
 

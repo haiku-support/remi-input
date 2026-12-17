@@ -4,8 +4,8 @@
 Rime repository.** It brings the Rime input engine to Haiku as a native
 `BInputServerMethod` add-on with an out-of-process engine service.
 
-> **Status: 0.0.2 early release — basic usable.**
-> The packaged 0.0.2 release installs the native add-on, the engine
+> **Status: 0.0.3 early release — basic usable.**
+> The packaged 0.0.3 release installs the native add-on, the engine
 > service, and a complete rime-ice data set with 9 schemas. Basic Chinese
 > input has been exercised on Haiku x86_64 through the real input_server:
 > preedit, candidate selection, commit, candidate paging/clicking, schema

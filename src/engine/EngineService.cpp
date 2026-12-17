@@ -12,6 +12,7 @@
 #include <FindDirectory.h>
 #include <Handler.h>
 #include <filesystem>
+#include <fstream>
 #include <chrono>
 #include <ctime>
 #include <Looper.h>
@@ -47,7 +48,7 @@ namespace {
 
 
 #ifndef HAIKURIME_VERSION
-#define HAIKURIME_VERSION "0.0.2"
+#define HAIKURIME_VERSION "0.0.3"
 #endif
 
 
@@ -80,6 +81,36 @@ FindDirectoryPath(directory_which which, const char* fallback)
 	if (find_directory(which, &path) == B_OK)
 		return std::string(path.Path());
 	return std::string(fallback);
+}
+
+
+RimePaths MakeRimePaths();
+
+
+/* HaikuRime deliberately makes `/` in half-shape Chinese punctuation mode
+   show Chinese/ASCII choices. Upstream rime-ice maps half-shape `/` directly
+   to an ASCII slash; leaving that untouched makes the frontend look as if it
+   failed to map a Chinese symbol. This is a user-editable default: an
+   existing rime_ice.custom.yaml is never overwritten. */
+void
+EnsureDefaultRimeCustomPatch()
+{
+	const RimePaths paths = MakeRimePaths();
+	std::error_code ec;
+	std::filesystem::create_directories(paths.userDataDir, ec);
+	if (ec)
+		return;
+	const std::filesystem::path custom =
+		std::filesystem::path(paths.userDataDir) / "rime_ice.custom.yaml";
+	if (std::filesystem::exists(custom, ec))
+		return;
+	std::ofstream output(custom);
+	if (!output)
+		return;
+	output << "patch:\n"
+		<< "  punctuator:\n"
+		<< "    half_shape:\n"
+		<< "      \"/\": [\"、\", \"／\", \"/\"]\n";
 }
 
 
@@ -505,6 +536,7 @@ public:
 			fEngine.reset(new(std::nothrow) FakeEngine());
 		} else {
 #ifdef HAIKURIME_HAVE_RIME
+			EnsureDefaultRimeCustomPatch();
 			fEngine.reset(new(std::nothrow) RimeAdapter(MakeRimePaths()));
 #else
 			fEngine.reset(new(std::nothrow) UnavailableEngine());
