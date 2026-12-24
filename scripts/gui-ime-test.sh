@@ -3,7 +3,8 @@
 #
 # Preconditions:
 #   - Rime is the active input method (the script refuses to guess a cookie)
-#   - VNC server is reachable on 127.0.0.1::5900 with password abcdef
+#   - VNC server is reachable (default 127.0.0.1::5900)
+#   - set VNC_PASSWORD if the server requires authentication
 #   - the engine is running with UI enabled for the candidate check
 #
 # The script never blocks on VNC or the harness: it polls bounded logs and
@@ -16,6 +17,7 @@ run_id=${2:-$(date -u '+%Y%m%dT%H%M%SZ')}
 out="build/verify/gui-$run_id"
 mkdir -p "$out"
 vncdo=build/gui-test/.venv/bin/vncdo
+vnc_server=${VNC_SERVER:-127.0.0.1::5900}
 status=0
 vnc_pid=
 
@@ -24,15 +26,27 @@ log_result()
 	printf '%s\t%s\t%s\n' "$1" "$2" "$3" >> "$out/results.tsv"
 }
 
+vncdo_call()
+{
+	vnc_timeout=$1
+	shift
+	if [ -n "${VNC_PASSWORD:-}" ]; then
+		timeout "$vnc_timeout" "$vncdo" -s "$vnc_server" \
+			-p "$VNC_PASSWORD" "$@"
+	else
+		timeout "$vnc_timeout" "$vncdo" -s "$vnc_server" "$@"
+	fi
+}
+
 vnc()
 {
-	timeout 30 "$vncdo" -s 127.0.0.1::5900 -p abcdef -t 20 \
-		--localcursor --delay=80 "$@" >>"$out/vnc.log" 2>&1
+	vncdo_call 30 -t 20 --localcursor --delay=80 "$@" \
+		>>"$out/vnc.log" 2>&1
 }
 
 ensure_vnc()
 {
-	if timeout 15 "$vncdo" -s 127.0.0.1::5900 -p abcdef -t 8 \
+	if vncdo_call 15 -t 8 \
 			capture "$out/vnc-probe.png" >>"$out/vnc.log" 2>&1; then
 		return 0
 	fi
@@ -41,7 +55,7 @@ ensure_vnc()
 	echo $! >"$out/vnc.pid"
 	for i in 1 2 3 4 5 6 7 8 9 10; do
 		sleep 1
-		if timeout 15 "$vncdo" -s 127.0.0.1::5900 -p abcdef -t 8 \
+		if vncdo_call 15 -t 8 \
 				capture "$out/vnc-probe.png" >>"$out/vnc.log" 2>&1; then
 			return 0
 		fi

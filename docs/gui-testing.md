@@ -20,10 +20,10 @@
 
 ## VNC 服务
 
-设置密码（示例密码不应长期使用）：
+设置一次性密码（不要把真实口令写进仓库或命令历史）：
 
 ```sh
-vncpasswd -pabcdef
+vncpasswd
 ```
 
 启动时必须禁用 BDirectWindow 读取，否则截图是全黑：
@@ -36,7 +36,7 @@ vncserver portnumber=5900 ScreenReaderBDirect=0
 
 ```sh
 build/gui-test/.venv/bin/vncdo \
-  -s 127.0.0.1::5900 -p abcdef -t 10 \
+  -s "${VNC_SERVER:-127.0.0.1::5900}" -p "$VNC_PASSWORD" -t 10 \
   capture build/gui-test/results/vnc-screen.png
 ```
 
@@ -91,12 +91,14 @@ vncserver portnumber=5900 ScreenReaderBDirect=0
 ./build/cmake/ime_harness &
 
 # 3. 聚焦并输入
-build/gui-test/.venv/bin/vncdo -s 127.0.0.1::5900 -p abcdef \
+build/gui-test/.venv/bin/vncdo \
+  -s "${VNC_SERVER:-127.0.0.1::5900}" -p "$VNC_PASSWORD" \
   move 300 250 click 1 pause 0.5 \
   type "nihao" pause 1 key space pause 1
 
 # 4. 截图并保存
-build/gui-test/.venv/bin/vncdo -s 127.0.0.1::5900 -p abcdef \
+build/gui-test/.venv/bin/vncdo \
+  -s "${VNC_SERVER:-127.0.0.1::5900}" -p "$VNC_PASSWORD" \
   capture build/gui-test/results/after-commit.png
 
 # 5. 用 Pillow 做区域/差异断言

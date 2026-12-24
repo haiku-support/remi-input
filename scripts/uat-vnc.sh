@@ -12,6 +12,7 @@ mkdir -p "$out"
 rm -f "$out/results.tsv"
 : > build/rime-keys.log
 vncdo=build/gui-test/.venv/bin/vncdo
+vnc_server=${VNC_SERVER:-127.0.0.1::5900}
 vnc_ok=0
 status=0
 engine_log=${ENGINE_LOG:-$out/engine.log}
@@ -22,15 +23,26 @@ log_result()
 	printf '%s\t%s\t%s\n' "$1" "$2" "$3" >> "$out/results.tsv"
 }
 
+vncdo_call()
+{
+	vnc_timeout=$1
+	shift
+	if [ -n "${VNC_PASSWORD:-}" ]; then
+		timeout "$vnc_timeout" "$vncdo" -s "$vnc_server" \
+			-p "$VNC_PASSWORD" "$@"
+	else
+		timeout "$vnc_timeout" "$vncdo" -s "$vnc_server" "$@"
+	fi
+}
+
 vnc()
 {
-	timeout 20 "$vncdo" -s 127.0.0.1::5900 -p abcdef -t 12 \
-		--delay=80 "$@" >>"$out/vnc.log" 2>&1
+	vncdo_call 20 -t 12 --delay=80 "$@" >>"$out/vnc.log" 2>&1
 }
 
 ensure_vnc()
 {
-	if timeout 12 "$vncdo" -s 127.0.0.1::5900 -p abcdef -t 8 \
+	if vncdo_call 12 -t 8 \
 		capture "$out/vnc-probe.png" >>"$out/vnc.log" 2>&1; then
 		vnc_ok=1
 		return 0
@@ -39,7 +51,7 @@ ensure_vnc()
 		ScreenReaderBDirect=0 >>"$out/vnc.log" 2>&1 || true
 	for i in 1 2 3 4 5 6 7 8; do
 		sleep 1
-		if timeout 12 "$vncdo" -s 127.0.0.1::5900 -p abcdef -t 8 \
+		if vncdo_call 12 -t 8 \
 			capture "$out/vnc-probe.png" >>"$out/vnc.log" 2>&1; then
 			vnc_ok=1
 			return 0
@@ -52,13 +64,13 @@ key()
 {
 	# vncdo returns a timeout on a framebuffer with no damage; the key event
 	# is still sent. Do not use this return value as the assertion.
-	timeout 10 "$vncdo" -s 127.0.0.1::5900 -p abcdef -t 6 \
+	vncdo_call 10 -t 6 \
 		--delay=80 key "$1" >>"$out/vnc.log" 2>&1 || true
 }
 
 click()
 {
-	timeout 10 "$vncdo" -s 127.0.0.1::5900 -p abcdef -t 6 \
+	vncdo_call 10 -t 6 \
 		--delay=80 move "$1" "$2" pause 1 click 1 pause 1 \
 		>>"$out/vnc.log" 2>&1 || true
 }
