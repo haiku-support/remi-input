@@ -16,6 +16,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <new>
 
@@ -23,6 +24,34 @@
 
 
 namespace haikurime {
+
+
+static bool
+_DebugEnabled()
+{
+	static const bool enabled = getenv("HAIKURIME_DEBUG") != NULL;
+	return enabled;
+}
+
+
+/*! Geometry of the pre-edit line that input_server shows for views that are
+	not input-method-aware (BottomlineWindow).  Haiku creates it once per
+	composition at a fixed place on the main screen: 350x16 at (100, 2/3 H).
+	It uses B_FLOATING_ALL_WINDOW_FEEL, so it is painted above our panel
+	whenever the two overlap - and because the panel is a single row, a small
+	overlap is enough to hide the leading candidates.  The rectangle is
+	therefore treated as a keep-out area.  It is a property of the Haiku
+	input server, not of any particular client, so deriving it here keeps the
+	behaviour generic. */
+static BRect
+_BottomlineRect(const BRect& screenFrame)
+{
+	const float height = 16.0f;
+	const float top = screenFrame.top + screenFrame.Height() * 2.0f / 3.0f
+		- height / 2.0f;
+	return BRect(screenFrame.left + 100.0f, top,
+		screenFrame.left + 100.0f + 350.0f - 1.0f, top + height - 1.0f);
+}
 
 
 const uint32 kMsgSnapshot = 'HCUP';
@@ -78,8 +107,11 @@ public:
 				break;
 			}
 		}
-		fprintf(stderr, "candidate window: click x=%.1f y=%.1f item=%d items=%zu\n",
-			where.x, where.y, static_cast<int>(item), fTexts.size());
+		if (_DebugEnabled()) {
+			fprintf(stderr, "candidate window: click x=%.1f y=%.1f item=%d "
+				"items=%zu\n", where.x, where.y, static_cast<int>(item),
+				fTexts.size());
+		}
 		if (item < 0 || static_cast<size_t>(item) >= fTexts.size())
 			return;
 		fHighlighted = item;
@@ -235,8 +267,10 @@ CandidateWindow::PostSnapshot(const BMessenger& target, const Snapshot& snapshot
 		return;
 	}
 	status_t status = target.SendMessage(&message);
-	fprintf(stderr, "candidate window: posted bytes=%zu status=%s\n",
-		writer.Data().size(), strerror(status));
+	if (_DebugEnabled()) {
+		fprintf(stderr, "candidate window: posted bytes=%zu status=%s\n",
+			writer.Data().size(), strerror(status));
+	}
 }
 
 
@@ -311,9 +345,16 @@ CandidateWindow::_ApplySnapshot(const Snapshot& snapshot)
 	if (fView == NULL)
 		return;
 
-	fprintf(stderr, "candidate window: preedit=%d candidates=%zu\n",
-		static_cast<int>(snapshot.composition.preedit.size()),
-		snapshot.menu.candidates.size());
+	if (_DebugEnabled()) {
+		fprintf(stderr, "candidate window: preedit=%d candidates=%zu\n",
+			static_cast<int>(snapshot.composition.preedit.size()),
+			snapshot.menu.candidates.size());
+		if (!snapshot.menu.candidates.empty()) {
+			fprintf(stderr, "candidate window: first label=\"%s\" "
+				"text=\"%s\"\n", snapshot.menu.candidates[0].label.c_str(),
+				snapshot.menu.candidates[0].text.c_str());
+		}
+	}
 
 	if (snapshot.composition.preedit.empty()
 		|| snapshot.menu.candidates.empty()) {
@@ -338,9 +379,11 @@ CandidateWindow::_ApplySnapshot(const Snapshot& snapshot)
 	if (IsHidden())
 		Show();
 	Sync();
-	fprintf(stderr, "candidate window: show hidden=%d frame=(%.0f,%.0f,%.0f,%.0f)\n",
-		IsHidden() ? 1 : 0, Frame().left, Frame().top, Frame().right,
-		Frame().bottom);
+	if (_DebugEnabled()) {
+		fprintf(stderr, "candidate window: show hidden=%d "
+			"frame=(%.0f,%.0f,%.0f,%.0f)\n", IsHidden() ? 1 : 0,
+			Frame().left, Frame().top, Frame().right, Frame().bottom);
+	}
 }
 
 
@@ -356,16 +399,17 @@ CandidateWindow::_Hide()
 	if (!IsHidden())
 		Hide();
 	Sync();
-	fprintf(stderr, "candidate window: hide hidden=%d frame=(%.0f,%.0f)\n",
-		IsHidden() ? 1 : 0, Frame().left, Frame().top);
+	if (_DebugEnabled()) {
+		fprintf(stderr, "candidate window: hide hidden=%d "
+			"frame=(%.0f,%.0f)\n", IsHidden() ? 1 : 0, Frame().left,
+			Frame().top);
+	}
 }
 
 
 void
 CandidateWindow::_Place()
 {
-	fprintf(stderr, "candidate window: place anchor=%d x=%.1f y=%.1f\n",
-		fHasAnchor ? 1 : 0, fAnchor.x, fAnchor.y);
 	if (fView == NULL)
 		return;
 
@@ -391,16 +435,33 @@ CandidateWindow::_Place()
 
 	float x;
 	float y;
+	const float gap = 6.0f;
 	if (fHasAnchor) {
+		/* Clients report the top of the caret line plus its height
+		   (BTextView::PointAt semantics); some report a zero height, so a
+		   sane minimum is enforced.  The line itself is kept clear on both
+		   sides: the fallback BottomlineWindow is a floating window that is
+		   raised on every preedit update, so a panel that merely touches its
+		   frame ends up painted over. */
+		const float lineHeight = std::max(8.0f,
+			std::min(fLineHeight, 64.0f));
+		const float lineTop = fAnchor.y;
+		const float lineBottom = fAnchor.y + lineHeight;
+
+		const float below = lineBottom + gap;
+		const float above = lineTop - height - gap;
+
+		/* In the lower part of the screen there is rarely room below the
+		   caret and that band is exactly where the BottomlineWindow lives,
+		   so prefer the space above the caret line there. */
+		const bool lowerScreen
+			= fAnchor.y > frame.top + frame.Height() * 0.55f;
+		if (lowerScreen || below + height > frame.bottom - 4)
+			y = above;
+		else
+			y = below;
+
 		x = fAnchor.x;
-		/* The fallback BottomlineWindow sits at 2/3 of the screen and
-		   reports the caret there.  Put the candidate list above it so the
-		   preedit remains readable; a zero-height location reply must not
-		   make the list overlap the Bottomline. */
-		const float lineHeight = std::max(fLineHeight, 16.0f);
-		y = fAnchor.y + lineHeight + 4;
-		if (y + height > frame.bottom - 4)
-			y = fAnchor.y - height - 4;
 	} else {
 		x = frame.right - width - 12;
 		y = frame.bottom - height - 12;
@@ -409,8 +470,38 @@ CandidateWindow::_Place()
 	x = std::max(frame.left + 4.0f, std::min(x, frame.right - width - 4));
 	y = std::max(frame.top + 4.0f, std::min(y, frame.bottom - height - 4));
 
+	/* Keep the panel out of the pre-edit line.  When the preferred side of
+	   the caret collides with it, try the opposite side first and only then
+	   move the panel to the free side of the pre-edit line itself. */
+	BRect keepOut = _BottomlineRect(frame);
+	keepOut.InsetBy(-2.0f, -2.0f);
+	BRect panel(x, y, x + width, y + height);
+	if (panel.Intersects(keepOut)) {
+		const float lineHeight = std::max(8.0f,
+			std::min(fLineHeight, 64.0f));
+		const float otherY = y <= fAnchor.y
+			? fAnchor.y + lineHeight + gap
+			: fAnchor.y - height - gap;
+		BRect other(x, otherY, x + width, otherY + height);
+		if (!other.Intersects(keepOut))
+			y = otherY;
+		else if (fAnchor.y >= keepOut.bottom)
+			y = keepOut.top - height - gap;
+		else
+			y = keepOut.bottom + gap;
+		y = std::max(frame.top + 4.0f,
+			std::min(y, frame.bottom - height - 4));
+	}
+
 	ResizeTo(width, height);
 	MoveTo(x, y);
+
+	if (_DebugEnabled()) {
+		fprintf(stderr, "candidate window: place anchor=%d x=%.1f y=%.1f "
+			"line=%.1f panel=%.0fx%.0f rect=(%.0f,%.0f)\n",
+			fHasAnchor ? 1 : 0, fAnchor.x, fAnchor.y, fLineHeight, width,
+			height, x, y);
+	}
 }
 
 

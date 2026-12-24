@@ -358,6 +358,23 @@ RimeMethod::RimeMethod()
 RimeMethod::~RimeMethod()
 {
 	MethodActivated(false);
+
+	/* AddOnManager::_UnregisterAddOn() deletes the add-on and unloads its
+	   image as soon as this destructor returns, without deactivating the
+	   method first.  Everything that can still run inside the image must
+	   therefore be gone unconditionally: MethodActivated(false) shortcuts
+	   out when the method was already inactive, which would leave the
+	   connection thread and the reply looper executing in memory that is
+	   about to be unmapped (observed as an invalid-opcode crash in
+	   input_server). */
+	_StopConnectionThread();
+	if (fReplyLooper != NULL) {
+		fReplyLooper->Lock();
+		fReplyLooper->Quit();
+		fReplyLooper = NULL;
+		fReplyHandler = NULL;
+	}
+	fReplyMessenger = BMessenger();
 }
 
 
@@ -465,6 +482,10 @@ RimeMethod::MethodActivated(bool active)
 void
 RimeMethod::_StartConnectionThread()
 {
+	/* Re-activating a method must never replace a joinable std::thread -
+	   assigning to it would call std::terminate(). */
+	if (fConnectionThread.joinable())
+		fConnectionThread.join();
 	fStopThread = false;
 	try {
 		fConnectionThread = std::thread([this] { _ConnectionLoop(); });
