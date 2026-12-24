@@ -818,6 +818,20 @@ RimeMethod::Filter(BMessage* message, BList* outList)
 		if (!fActive.load() || message == NULL)
 			return B_DISPATCH_MESSAGE;
 
+		/* The STOPPED/LOST flags are posted from the reply looper, but the
+		 * composition state belongs to this thread.  Apply them before any
+		 * early return (modifiers, key parsing), or a STOPPED that arrives
+		 * between two keys of another window stays queued and the stale
+		 * composition leaks into the next window. */
+		if (fClientStopped.exchange(false)) {
+			fComposition.ClientStopped();
+			_ClearHeldKeys();
+		}
+		if (fEngineLost.exchange(false)) {
+			_EnqueueActions(fComposition.EngineLost());
+			_ClearHeldKeys();
+		}
+
 		if (message->what == B_MODIFIERS_CHANGED) {
 			int32 modifiers = 0;
 			if (message->FindInt32("modifiers", &modifiers) == B_OK)
@@ -832,15 +846,6 @@ RimeMethod::Filter(BMessage* message, BList* outList)
 		LogKey("raw key=%u raw=%u mods=0x%x bytes=%zu down=%d\n",
 			input.key, input.rawChar, input.modifiers, input.bytes.size(),
 			isKeyDown ? 1 : 0);
-
-		if (fClientStopped.exchange(false)) {
-			fComposition.ClientStopped();
-			_ClearHeldKeys();
-		}
-		if (fEngineLost.exchange(false)) {
-			_EnqueueActions(fComposition.EngineLost());
-			_ClearHeldKeys();
-		}
 
 		if (!fEngineReady.load() || fSessionToken.load() == 0)
 			return B_DISPATCH_MESSAGE;
