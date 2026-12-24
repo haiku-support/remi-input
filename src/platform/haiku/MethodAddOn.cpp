@@ -96,16 +96,26 @@ static const uchar kRimeAsciiIcon[16 * 16] = {
 	0x38,0x38,0x38,0x38,0x38,0x38,0x38,0x38,0x38,0x38,0x38,0x38,0x38,0x38,0x38,0x38,
 	0x38,0x38,0x38,0x38,0x38,0x38,0x38,0x38,0x38,0x38,0x38,0x38,0x38,0x38,0x38,0x38,
 };
+static bool
+DebugLogEnabled()
+{
+	static const bool enabled = getenv("HAIKURIME_DEBUG") != NULL;
+	return enabled;
+}
 
 
 static void
 LogKey(const char* format, ...)
 {
-	/* Development logging is opt-in. Never embed a build-tree path in the
-	   shipped add-on: the package is installed on other machines and under
-	   other user accounts. The automated test build may provide a fallback
-	   path through HAIKURIME_KEY_LOG. */
-	const char* path = getenv("HAIKURIME_KEY_LOG");
+	/* Key logging is diagnostic only: it opens, writes and closes the log on
+	   every call, so it stays off unless HAIKURIME_DEBUG is set.  Never embed
+	   a build-tree path in the shipped add-on; the automated test build may
+	   provide a fallback through HAIKURIME_KEY_LOG. */
+	if (!DebugLogEnabled())
+		return;
+	const char* path = getenv("HAIKURIME_LOG");
+	if (path == NULL || path[0] == '\0')
+		path = getenv("HAIKURIME_KEY_LOG");
 	if (path == NULL || path[0] == '\0') {
 #ifdef HAIKURIME_KEY_LOG
 		path = HAIKURIME_KEY_LOG;
